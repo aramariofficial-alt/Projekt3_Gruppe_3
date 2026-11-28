@@ -64,14 +64,12 @@ INSERT INTO rental_agreement
         DATE_SUB(CURDATE(), INTERVAL 5 MONTH), DATE_ADD(CURDATE(), INTERVAL 1 MONTH),  6999.00, 'LIMITED'),
     (3, 7,  3, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
         DATE_SUB(CURDATE(), INTERVAL 10 DAY),  DATE_ADD(CURDATE(), INTERVAL 3 MONTH),  2999.00, 'LIMITED'),
-
     (4, 8,  4, 2, 'FDM Aarhus',
         DATE_SUB(CURDATE(), INTERVAL 6 MONTH), DATE_SUB(CURDATE(), INTERVAL 2 DAY),    3299.00, 'LIMITED'),
     (5, 9,  5, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
         DATE_SUB(CURDATE(), INTERVAL 12 MONTH), DATE_SUB(CURDATE(), INTERVAL 7 DAY),   4199.00, 'UNLIMITED'),
     (6, 10, 6, 2, 'FDM Odense',
         DATE_SUB(CURDATE(), INTERVAL 4 MONTH), DATE_SUB(CURDATE(), INTERVAL 14 DAY),   5999.00, 'UNLIMITED'),
-
     (7, 1,  2, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
         DATE_SUB(CURDATE(), INTERVAL 15 MONTH), DATE_SUB(CURDATE(), INTERVAL 3 MONTH), 3499.00, 'LIMITED');
 
