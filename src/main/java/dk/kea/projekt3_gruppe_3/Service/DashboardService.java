@@ -2,7 +2,9 @@ package dk.kea.projekt3_gruppe_3.Service;
 
 import dk.kea.projekt3_gruppe_3.Model.Car;
 import dk.kea.projekt3_gruppe_3.Model.CarStatus;
+import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
+import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
@@ -13,24 +15,29 @@ import java.util.Map;
 public class DashboardService {
 
     private final CarRepository carRepository;
+    private final RentalAgreementRepository rentalAgreementRepository;
 
-    public DashboardService(CarRepository carRepository){
+    public DashboardService(CarRepository carRepository, RentalAgreementRepository rentalAgreementRepository) {
         this.carRepository = carRepository;
+        this.rentalAgreementRepository = rentalAgreementRepository;
     }
 
-    public Map<CarStatus, Integer> countCarsByStatus(){
-        Map<CarStatus,Integer> carCountByStatus = new LinkedHashMap<>();
+    public Map<CarStatus, Integer> countCarsByStatus() {
+        Map<CarStatus, Integer> carCountByStatus = new LinkedHashMap<>();
 
-        for (CarStatus status : CarStatus.values()){
+        for (CarStatus status : CarStatus.values()) {
             List<Car> cars = carRepository.findByStatus(status);
-            carCountByStatus.put(status,cars.size());
+            carCountByStatus.put(status, cars.size());
         }
 
         return carCountByStatus;
     }
 
-    public int countTotalCars(){
-        List<Car> cars = carRepository.findAll();
-        return cars.size();
+    public int countTotalCars() {
+        return carRepository.findAll().size();
+    }
+
+    public int countRentedCars() {
+        return rentalAgreementRepository.findActive().size();
     }
 }
