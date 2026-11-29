@@ -93,7 +93,7 @@
         </thead>
         <tbody>
         <tr th:each="entry : ${carCountByStatus}">
-            <td th:text="${entry.key}"></td>
+            <td th:text="${entry.key.displayName}"></td>
             <td th:text="${entry.value}"></td>
         </tr>
         </tbody>
