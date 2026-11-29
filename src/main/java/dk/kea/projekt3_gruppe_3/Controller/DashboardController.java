@@ -23,6 +23,10 @@ public class DashboardController {
 
         int totalCars = dashboardService.countTotalCars();
         model.addAttribute("totalCars",totalCars);
+
+        int rentedCars = dashboardService.countRentedCars();
+        model.addAttribute("rentedCars",rentedCars);
+
         return "businessEmployee";
     }
 }
