@@ -5,13 +5,15 @@ public class Car {
     private String chassisNumber;
     private String brand;
     private String model;
+    private String color;
     private CarStatus status;
 
-    public Car(int vehicleNumber, String chassisNumber, String brand, String model, CarStatus status){
+    public Car(int vehicleNumber, String chassisNumber, String brand, String model, String color, CarStatus status){
         this.vehicleNumber = vehicleNumber;
         this.chassisNumber = chassisNumber;
         this.brand = brand;
         this.model = model;
+        this.color = color;
         this.status = status;
     }
 
@@ -37,6 +39,18 @@ public class Car {
 
     public CarStatus getStatus() {
         return this.status;
+    }
+
+    public void setChassisNumber(String chassisNumber) {
+        this.chassisNumber = chassisNumber;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
     }
 
     public void setVehicleNumber(int vehicleNumber) {

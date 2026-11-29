@@ -76,7 +76,7 @@ public class CarRepository {
 
     // Gemmer en ny bil i databasen
     public void save(Car car) {
-        String sql = "INSERT INTO car (vehicle_number, chassis_number, brand, model, status) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO car (vehicle_number, chassis_number, brand, model, color, status) VALUES (?, ?, ?, ?, ?, ?)";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
@@ -86,7 +86,8 @@ public class CarRepository {
             statement.setString(2, car.getChassisNumber());
             statement.setString(3, car.getBrand());
             statement.setString(4, car.getModel());
-            statement.setString(5, car.getStatus().name());
+            statement.setString(5,car.getColor());
+            statement.setString(6, car.getStatus().name());
 
             statement.executeUpdate();
 
@@ -221,6 +222,7 @@ public class CarRepository {
                 resultSet.getString("chassis_number"),
                 resultSet.getString("brand"),
                 resultSet.getString("model"),
+                resultSet.getString("color"),
                 CarStatus.valueOf(resultSet.getString("status"))
         );
     }
