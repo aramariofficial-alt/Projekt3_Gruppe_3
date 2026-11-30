@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Biler der mangler håndtering</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid var(--border);
+        }
+        .table th, .table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .table th {
+            background: #efece7;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav class="row">
+            <a class="logo" th:href="@{/}">Bilabonnement</a>
+        </nav>
+
+        <div class="section">
+            <p class="label">Skade og udbedring</p>
+            <h1>Biler der mangler håndtering</h1>
+        </div>
+    </div>
+</header>
+
+<!-- HOVEDINDHOLD -->
+<main class="container section stack">
+
+    <!-- T3: tilbageleverede biler, der afventer gennemgang -->
+    <section>
+        <h2>Afventer gennemgang</h2>
+        <p class="text-muted" th:if="${#lists.isEmpty(returnedCars)}">Ingen biler afventer gennemgang.</p>
+        <table class="table" th:unless="${#lists.isEmpty(returnedCars)}">
+            <thead>
+            <tr>
+                <th>Vognnummer</th>
+                <th>Stelnummer</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Status</th>
+                <th>Handling</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="car : ${returnedCars}">
+                <td th:text="${car.vehicleNumber}"></td>
+                <td th:text="${car.chassisNumber}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.status.displayName}"></td>
+                <!-- T4: videre til skadesgennemgang (siden bygges i US8) -->
+                <td><a class="btn" th:href="@{/damage-reports/review/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}">Gennemgå</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- T5: biler med skader, der afventer udbedring -->
+    <section>
+        <h2>Afventer udbedring</h2>
+        <p class="text-muted" th:if="${#lists.isEmpty(damagedCars)}">Ingen biler afventer udbedring.</p>
+        <table class="table" th:unless="${#lists.isEmpty(damagedCars)}">
+            <thead>
+            <tr>
+                <th>Vognnummer</th>
+                <th>Stelnummer</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="car : ${damagedCars}">
+                <td th:text="${car.vehicleNumber}"></td>
+                <td th:text="${car.chassisNumber}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.status.displayName}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>
