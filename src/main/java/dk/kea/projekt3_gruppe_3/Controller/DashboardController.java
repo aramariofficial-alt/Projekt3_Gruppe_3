@@ -20,7 +20,7 @@ public class DashboardController {
         return "dataEmployee";
     }
 
-    @GetMapping("/dashboard")
+    @GetMapping("/dashboard/forretningsudvikler")
     public String showDashboard(Model model){
         Map<CarStatus, Integer> carCountByStatus = dashboardService.countCarsByStatus();
         model.addAttribute("carCountByStatus",carCountByStatus);
