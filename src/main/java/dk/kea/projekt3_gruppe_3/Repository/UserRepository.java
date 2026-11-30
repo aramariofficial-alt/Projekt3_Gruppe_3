@@ -74,10 +74,10 @@ public class UserRepository {
 
     // Opretter en ny user i databasen
     public void saveUser(User user) {
-        String sql = "INSERT INTO car (userId, username, password, name, role) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user (userId, username, password, name, role) VALUES (?, ?, ?, ?, ?)";
 
-        // Finder det største userId og ligger 1 til - til brug for automatisk oprettelse af brugerId
-       //  String sql2 = "SELECT max(user_id)+1 AS maxuserid FROM projekt3_gruppe_3_db.user;";
+         //Finder det største userId og ligger 1 til - til brug for automatisk oprettelse af brugerId
+         //String sql2 = "SELECT max(user_id)+1 AS maxuserid FROM projekt3_gruppe_3_db.user;";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
@@ -107,6 +107,7 @@ public class UserRepository {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
+            statement.executeUpdate();
 
         } catch (SQLException e) {
             throw new RuntimeException("Error deleting user by username", e);
