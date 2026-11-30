@@ -40,4 +40,17 @@ public class DashboardService {
     public int countRentedCars() {
         return rentalAgreementRepository.findActive().size();
     }
+
+    public double sumMonthlyPriceOfRentedCars() {
+        List<RentalAgreement> activeRentalAgreements = rentalAgreementRepository.findActive();
+        return sumMonthlyPrices(activeRentalAgreements);
+    }
+
+    public double sumMonthlyPrices(List<RentalAgreement> agreements){
+        double sum = 0;
+        for (RentalAgreement agreement : agreements){
+            sum += agreement.getMonthlyPrice();
+        }
+        return sum;
+    }
 }
