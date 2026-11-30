@@ -6,10 +6,7 @@ import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +63,7 @@ public class RentalAgreementRepository {
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
 
-            statement.setDate(1, java.sql.Date.valueOf(endDate));
+            statement.setDate(1, Date.valueOf(endDate));
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {

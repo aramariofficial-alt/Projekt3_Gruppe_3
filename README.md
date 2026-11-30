@@ -43,7 +43,7 @@ Databaseforbindelsen er sat op i `src/main/resources/application.properties` (br
 
 | Adresse | Indhold |
 |---|---|
-| `/dashboard` | Forretningsudviklernes forside med bilbestanden fordelt på status |
+| `/dashboard/forretningsudvikler` | Forretningsudviklernes forside med bilbestanden fordelt på status |
 
 ## Fejlfinding
 

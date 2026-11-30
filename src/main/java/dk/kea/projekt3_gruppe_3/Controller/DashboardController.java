@@ -2,10 +2,13 @@ package dk.kea.projekt3_gruppe_3.Controller;
 
 import dk.kea.projekt3_gruppe_3.Model.CarStatus;
 import dk.kea.projekt3_gruppe_3.Service.DashboardService;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 @Controller
@@ -15,24 +18,38 @@ public class DashboardController {
     public DashboardController(DashboardService dashboardService) {
         this.dashboardService = dashboardService;
     }
+
     @GetMapping("/dashboard/dataregistration")
     public String showDataRegistration() {
         return "dataEmployee";
     }
 
     @GetMapping("/dashboard/forretningsudvikler")
-    public String showDashboard(Model model){
+    public String showDashboard(Model model, @RequestParam(required = false)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         Map<CarStatus, Integer> carCountByStatus = dashboardService.countCarsByStatus();
-        model.addAttribute("carCountByStatus",carCountByStatus);
+        model.addAttribute("carCountByStatus", carCountByStatus);
 
         int totalCars = dashboardService.countTotalCars();
-        model.addAttribute("totalCars",totalCars);
+        model.addAttribute("totalCars", totalCars);
 
         int rentedCars = dashboardService.countRentedCars();
-        model.addAttribute("rentedCars",rentedCars);
+        model.addAttribute("rentedCars", rentedCars);
 
         double monthlyRevenue = dashboardService.sumMonthlyPriceOfRentedCars();
-        model.addAttribute("monthlyRevenue",monthlyRevenue);
+        model.addAttribute("monthlyRevenue", monthlyRevenue);
+
+        // Hvis der ikke er valgt en dato, så brug dags dato
+        if (date == null) {
+            date = LocalDate.now();
+        }
+
+        // Tæl de forventede tilbageleveringer på datoen, og læg tallet i modellen
+        int expectedReturns = dashboardService.countExpectedReturns(date);
+        model.addAttribute("expectedReturns", expectedReturns);
+
+        // Læg den valgte dato i modellen, så datovælgeren kan vise den
+        model.addAttribute("selectedDate", date);
 
         return "businessEmployee";
     }
