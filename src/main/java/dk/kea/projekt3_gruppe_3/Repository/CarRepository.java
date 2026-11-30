@@ -75,7 +75,7 @@ public class CarRepository {
 
 
     // Gemmer en ny bil i databasen
-    public void save(Car car) {
+    public void saveCar(Car car) {
         String sql = "INSERT INTO car (vehicle_number, chassis_number, brand, model, color, status) VALUES (?, ?, ?, ?, ?, ?)";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
