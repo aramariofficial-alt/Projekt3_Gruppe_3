@@ -57,9 +57,9 @@
         <!-- US13: beregnes i sprint 3 -->
         <article class="card">
             <div class="card-body">
-                <p class="label text-muted">Samlet pris</p>
-                <h3>–</h3>
-                <p class="text-small text-muted">Kommer i sprint 3</p>
+                <p class="label text-muted">Månedlig indtægt</p>
+                <h3 th:text="${#numbers.formatDecimal(monthlyRevenue, 1, 'POINT', 2, 'COMMA')} + ' kr.'"></h3>
+                <p class="text-small text-muted">Aktive lejeaftaler</p>
             </div>
         </article>
 

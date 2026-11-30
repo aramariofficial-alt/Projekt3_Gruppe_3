@@ -27,6 +27,9 @@ public class DashboardController {
         int rentedCars = dashboardService.countRentedCars();
         model.addAttribute("rentedCars",rentedCars);
 
+        double monthlyRevenue = dashboardService.sumMonthlyPriceOfRentedCars();
+        model.addAttribute("monthlyRevenue",monthlyRevenue);
+
         return "businessEmployee";
     }
 }
