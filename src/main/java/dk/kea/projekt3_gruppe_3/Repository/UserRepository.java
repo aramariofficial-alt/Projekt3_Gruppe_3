@@ -24,7 +24,7 @@ public class UserRepository {
     }
 
     // Henter alle User
-    public List<User> findAll() {
+    public List<User> findAllUsers() {
         String sql = "SELECT * FROM user";
         List<User> users = new ArrayList<>();
 
@@ -47,7 +47,7 @@ public class UserRepository {
     }
 
     // Henter en bestemt user ud fra userId
-    public User findById(int userId) {
+    public User findUserById(int userId) {
         String sql = "SELECT * FROM user WHERE userId = ?";
         User user = null;
 
