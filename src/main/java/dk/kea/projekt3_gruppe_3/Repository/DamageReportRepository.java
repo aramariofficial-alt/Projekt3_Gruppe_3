@@ -1,4 +1,96 @@
 package dk.kea.projekt3_gruppe_3.Repository;
 
+import dk.kea.projekt3_gruppe_3.Model.Damage;
+import dk.kea.projekt3_gruppe_3.Model.DamageReport;
+import org.springframework.jdbc.datasource.DataSourceUtils;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+@Repository
 public class DamageReportRepository {
+
+    private final DataSource dataSource;
+
+    public DamageReportRepository(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public int saveReport(DamageReport damageReport) {
+        String sql = "INSERT INTO damage_report (agreement_id, created_by, report_date) VALUES (?, ?, ?)";
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+            statement.setInt(1, damageReport.getRentalAgreement().getAgreementId());
+            statement.setInt(2, damageReport.getCreatedBy().getUserId());
+            statement.setObject(3, damageReport.getReportDate());
+
+            statement.executeUpdate();
+
+            ResultSet keys = statement.getGeneratedKeys();
+            if (keys.next()) {
+                return keys.getInt(1);
+            }
+            throw new RuntimeException("Intet id genereret");
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error saving damage report");
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
+
+
+
+    public void saveDamage(int reportId, Damage damage) {
+        String sql = "INSERT INTO damage (report_id, description, price) VALUES (?, ?, ?)";
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, reportId);
+            statement.setString(2, damage.getDescription());
+            statement.setDouble(3, damage.getPrice());
+
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error Saving damage");
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
+
+
+
+    public DamageReport findByAgreementId(int agreementId) {
+        String sql = "SELECT * FROM damage_report WHERE agreement_id = ?";
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, agreementId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                return new DamageReport(
+                        resultSet.getInt("report_id"),
+                        null,
+                        resultSet.getDate("report_date").toLocalDate(),
+                        null
+
+                );
+            } return null;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding agreement");
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
 }
