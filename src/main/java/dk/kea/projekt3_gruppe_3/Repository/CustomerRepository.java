@@ -21,7 +21,7 @@ public class CustomerRepository {
         this.dataSource = dataSource;
     }
 
-    public void save(Customer customer) {
+    public void saveCustomer(Customer customer) {
         String sql = """
                 INSERT INTO customer (first_name, last_name, email, phone, address)
                 VALUES (?, ?, ?, ?, ?)
@@ -65,7 +65,7 @@ public class CustomerRepository {
         }
     }
 
-    public List<Customer> findAll() {
+    public List<Customer> findAllCustomers() {
         String sql = "SELECT * FROM customer ORDER BY customer_id";
         List<Customer> customers = new ArrayList<>();
         Connection connection = DataSourceUtils.getConnection(dataSource);
