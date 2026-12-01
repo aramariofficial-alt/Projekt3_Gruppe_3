@@ -1,10 +1,7 @@
 package dk.kea.projekt3_gruppe_3.Service;
 
-
-import dk.kea.projekt3_gruppe_3.Model.Car;
-import dk.kea.projekt3_gruppe_3.Model.CarStatus;
-import dk.kea.projekt3_gruppe_3.Model.Damage;
-import dk.kea.projekt3_gruppe_3.Model.DamageReport;
+import dk.kea.projekt3_gruppe_3.Model.*;
+import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.DamageReportRepository;
 import org.springframework.stereotype.Service;
@@ -17,10 +14,12 @@ public class DamageReportService {
 
     private final CarRepository carRepository;
     private final DamageReportRepository damageReportRepository;
+    private final RentalAgreementRepository rentalAgreementRepository;
 
-    public DamageReportService(CarRepository carRepository, DamageReportRepository damageReportRepository) {
+    public DamageReportService(CarRepository carRepository, DamageReportRepository damageReportRepository, RentalAgreementRepository rentalAgreementRepository) {
         this.carRepository = carRepository;
         this.damageReportRepository = damageReportRepository;
+        this.rentalAgreementRepository = rentalAgreementRepository;
     }
 
     // Finder biler der er returneret og mangler gennemgang
@@ -28,7 +27,7 @@ public class DamageReportService {
         return carRepository.findByStatus(CarStatus.RETURNED);
     }
 
-    // Finder biler med skader om mangler at blive fixet
+    // Finder biler med skader som mangler at blive fixet
     public List<Car> getDamagedCars() {
         return carRepository.findByStatus(CarStatus.DAMAGED);
     }
@@ -42,4 +41,30 @@ public class DamageReportService {
 
         return reportId;
     }
+    public void registerDamage(int reportId, Damage damage) {
+
+        // Finder lejeaftalens ID ud fra skadesrapportens ID
+        int agreementId = damageReportRepository.findAgreementIdByReportId(reportId);
+
+        // Finder lejeaftalen
+        RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
+
+        if (agreement == null) {
+            throw new RuntimeException("Lejeaftalen blev ikke fundet");
+        }
+
+        // Finder bilens aktuelle status
+        Car car = agreement.getCar();
+
+        // Kontrollerer om bilen er RETURNED
+        if (car.getStatus() != CarStatus.RETURNED) {
+            throw new IllegalStateException(
+                    "Der kan kun registreres skader på biler med status RETURNED"
+            );
+        }
+
+        // Gemmer skaden, hvis bilen har den korrekte status
+        damageReportRepository.saveDamage(reportId, damage);
+    }
+
 }
