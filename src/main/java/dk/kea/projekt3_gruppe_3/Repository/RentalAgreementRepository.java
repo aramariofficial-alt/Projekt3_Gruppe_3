@@ -2,6 +2,7 @@ package dk.kea.projekt3_gruppe_3.Repository;
 
 
 import dk.kea.projekt3_gruppe_3.Model.*;
+import org.springframework.data.relational.core.sql.SQL;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 
@@ -47,6 +48,28 @@ public class RentalAgreementRepository {
         return activeRentalAgreements;
     }
 
+    // Finder alle agreements
+    public List<RentalAgreement> findAllAgreements() {
+        String sql = """
+                SELECT * FROM rental_agreement
+                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+                JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                """;
+
+        List<RentalAgreement> allAgreements = new ArrayList<>();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                allAgreements.add(mapRowToRentalAgreement(resultSet));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding all rental agreements", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+        return allAgreements;
+    }
 
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
     public List<RentalAgreement> findByEndDate(LocalDate endDate) {
@@ -78,6 +101,44 @@ public class RentalAgreementRepository {
         return rentalAgreements;
     }
 
+
+    // sletter en agreement ud fra id
+    public void deleteAgreement(int agreementId) {
+        String sql = "DELETE FROM rental_agreement WHERE agreement_id = ?";
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, agreementId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error deleting agreement");
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
+
+    public void updateActiveAgreement(RentalAgreement rentalAgreement) {
+        String sql = """
+                UPDATE rental_agreement SET pickup_location = ?, start_date = ?, end_date = ?,
+                monthly_price = ?, subscription_type = ? WHERE agreement_id = ?""";
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, rentalAgreement.getPickupLocation());
+            statement.setDate(2, java.sql.Date.valueOf(rentalAgreement.getStartDate()));
+            statement.setDate(3, java.sql.Date.valueOf(rentalAgreement.getEndDate()));
+            statement.setDouble(4, rentalAgreement.getMonthlyPrice());
+            statement.setString(5, rentalAgreement.getSubscriptionType().name());
+            statement.setInt(6, rentalAgreement.getAgreementId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error updating agreement");
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
 
     public void saveRental(RentalAgreement agreement) {
         String sql = """
