@@ -121,4 +121,29 @@ public class DamageReportRepository {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
+
+    private void loadDamages(Connection connection, DamageReport report) throws SQLException {
+        String sql = """
+            SELECT damage_id, description, price
+            FROM damage
+            WHERE report_id = ?
+            ORDER BY damage_id
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, report.getReportId());
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    Damage damage = new Damage(
+                            resultSet.getInt("damage_id"),
+                            resultSet.getString("description"),
+                            resultSet.getDouble("price")
+                    );
+
+                    report.addDamage(damage);
+                }
+            }
+        }
+    }
 }
