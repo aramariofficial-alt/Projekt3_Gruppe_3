@@ -31,15 +31,15 @@ public class LoginController {
         }
 
         if (role == Role.DATA_REGISTRATION) {
-            return "data-registration";
+            return "dataEmployee";
         }
 
         if (role == Role.DAMAGE_AND_REPAIR) {
-            return "damage-and-repair";
+            return "damageEmployee";
         }
 
         if (role == Role.BUSINESS_DEVELOPER) {
-            return "business-developer";
+            return "businessEmployee";
         }
 
         return "redirect:/";

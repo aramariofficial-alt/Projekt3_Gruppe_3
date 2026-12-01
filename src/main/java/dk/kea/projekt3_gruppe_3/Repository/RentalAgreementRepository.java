@@ -47,6 +47,35 @@ public class RentalAgreementRepository {
         return activeRentalAgreements;
     }
 
+    public List<RentalAgreement> findEnded() {
+        String sql = """
+            SELECT * FROM rental_agreement
+            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+            JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
+            WHERE rental_agreement.end_date < CURDATE()
+            """;
+
+        List<RentalAgreement> endedRentalAgreements = new ArrayList<>();
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                endedRentalAgreements.add(mapRowToRentalAgreement(resultSet));
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding ended rental agreements", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+
+        return endedRentalAgreements;
+    }
+
 
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
     public List<RentalAgreement> findByEndDate(LocalDate endDate) {
@@ -76,6 +105,37 @@ public class RentalAgreementRepository {
         }
 
         return rentalAgreements;
+    }
+
+    public RentalAgreement findById(int agreementId) {
+        String sql = """
+            SELECT * FROM rental_agreement
+            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+            JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
+            WHERE rental_agreement.agreement_id = ?
+            """;
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, agreementId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return mapRowToRentalAgreement(resultSet);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding rental agreement by id", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+
+        return null;
     }
 
 
