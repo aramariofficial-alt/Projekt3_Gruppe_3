@@ -12,11 +12,10 @@ public class RentalAgreement {
     private LocalDate endDate;
     private double monthlyPrice;
     private SubscriptionType subscriptionType;
-    private User createdBy;
 
     public RentalAgreement(int agreementId, Car car, Customer customer, String pickupLocation,
                            LocalDate startDate, LocalDate endDate, double monthlyPrice,
-                           SubscriptionType subscriptionType, User createdBy) {
+                           SubscriptionType subscriptionType) {
         this.agreementId = agreementId;
         this.car = car;
         this.customer = customer;
@@ -25,7 +24,6 @@ public class RentalAgreement {
         this.endDate = endDate;
         this.monthlyPrice = monthlyPrice;
         this.subscriptionType = subscriptionType;
-        this.createdBy = createdBy;
     }
 
     // Aftalen er aktiv, når dags dato ligger mellem start- og slutdato
@@ -79,9 +77,6 @@ public class RentalAgreement {
         return subscriptionType;
     }
 
-    public User getCreatedBy() {
-        return createdBy;
-    }
 
     public void setAgreementId(int agreementId) {
         this.agreementId = agreementId;
@@ -115,7 +110,4 @@ public class RentalAgreement {
         this.subscriptionType = subscriptionType;
     }
 
-    public void setCreatedBy(User createdBy) {
-        this.createdBy = createdBy;
-    }
 }
