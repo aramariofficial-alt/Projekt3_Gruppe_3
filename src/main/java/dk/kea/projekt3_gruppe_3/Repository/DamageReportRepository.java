@@ -99,29 +99,26 @@ public class DamageReportRepository {
         }
     }
 
+    public int findAgreementIdByReportId(int reportId) {
+        String sql = "SELECT agreement_id FROM damage_report WHERE report_id = ?";
 
-    private void loadDamages(Connection connection, DamageReport report) throws SQLException {
-        String sql = """
-            SELECT damage_id, description, price
-            FROM damage
-            WHERE report_id = ?
-            ORDER BY damage_id
-            """;
+        Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, report.getReportId());
+            statement.setInt(1, reportId);
 
-            try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    Damage damage = new Damage(
-                            resultSet.getInt("damage_id"),
-                            resultSet.getString("description"),
-                            resultSet.getDouble("price")
-                    );
+            ResultSet resultSet = statement.executeQuery();
 
-                    report.addDamage(damage);
-                }
+            if (resultSet.next()) {
+                return resultSet.getInt("agreement_id");
             }
+
+            throw new RuntimeException("Skadesrapport blev ikke fundet");
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Fejl ved søgning efter lejeaftale", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
 }

@@ -26,13 +26,11 @@ public class RentalAgreement {
         this.subscriptionType = subscriptionType;
     }
 
-    // Aftalen er aktiv, når dags dato ligger mellem start- og slutdato
     public boolean isActive() {
         LocalDate today = LocalDate.now();
         return !today.isBefore(startDate) && !today.isAfter(endDate);
     }
 
-    // Lejeperioden er slut, når slutdatoen er passeret
     public boolean hasEnded() {
         return LocalDate.now().isAfter(endDate);
     }
