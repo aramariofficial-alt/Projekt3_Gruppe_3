@@ -6,9 +6,12 @@ import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.DamageReportRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
+import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
+import dk.kea.projekt3_gruppe_3.Model.User;
+import java.time.LocalDate;
 import java.util.List;
-
+import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 @Service
 public class DamageReportService {
 
@@ -31,6 +34,12 @@ public class DamageReportService {
     public List<Car> getDamagedCars() {
         return carRepository.findByStatus(CarStatus.DAMAGED);
     }
+
+    public Car findCar(int vehicleNumber) {
+        return carRepository.findById(vehicleNumber);
+    }
+
+    //gemmer én skadesrapport og alle de skader, der hører til den
     @Transactional
     public int createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
