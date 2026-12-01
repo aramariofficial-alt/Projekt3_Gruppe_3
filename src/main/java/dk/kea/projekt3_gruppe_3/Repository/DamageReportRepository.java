@@ -66,31 +66,62 @@ public class DamageReportRepository {
     }
 
 
-
     public DamageReport findByAgreementId(int agreementId) {
-        String sql = "SELECT * FROM damage_report WHERE agreement_id = ?";
-
+        String sql = "SELECT report_id, report_date FROM damage_report WHERE agreement_id = ?";
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, agreementId);
+        try {
+            DamageReport report;
 
-            ResultSet resultSet = statement.executeQuery();
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setInt(1, agreementId);
 
-            if (resultSet.next()) {
-                return new DamageReport(
-                        resultSet.getInt("report_id"),
-                        null,
-                        resultSet.getDate("report_date").toLocalDate(),
-                        null
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    if (!resultSet.next()) {
+                        return null;
+                    }
 
-                );
-            } return null;
+                    report = new DamageReport(
+                            resultSet.getInt("report_id"),
+                            null,
+                            resultSet.getDate("report_date").toLocalDate(),
+                            null
+                    );
+                }
+            }
 
+            loadDamages(connection, report);
+            return report;
         } catch (SQLException e) {
-            throw new RuntimeException("Error finding agreement");
+            throw new RuntimeException("Kunne ikke hente skadesrapporten", e);
         } finally {
             DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
+
+
+    private void loadDamages(Connection connection, DamageReport report) throws SQLException {
+        String sql = """
+            SELECT damage_id, description, price
+            FROM damage
+            WHERE report_id = ?
+            ORDER BY damage_id
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, report.getReportId());
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    Damage damage = new Damage(
+                            resultSet.getInt("damage_id"),
+                            resultSet.getString("description"),
+                            resultSet.getDouble("price")
+                    );
+
+                    report.addDamage(damage);
+                }
+            }
         }
     }
 }

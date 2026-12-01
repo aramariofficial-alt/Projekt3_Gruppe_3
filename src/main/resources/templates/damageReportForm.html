@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gennemgå bil</title>
+</head>
+<body>
+<h1>Gennemgå bil</h1>
+
+<p>Vognnummer: <span th:text="${car.vehicleNumber}"></span></p>
+<p>Mærke: <span th:text="${car.brand}"></span></p>
+<p>Model: <span th:text="${car.model}"></span></p>
+
+<a th:href="@{/damage-reports/returned-cars}">Tilbage til biloversigten</a>
+</body>
+</html>

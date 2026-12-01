@@ -166,6 +166,38 @@ public class RentalAgreementRepository {
         }
     }
 
+
+    public List<RentalAgreement> findByVehicleNumber(int vehicleNumber) {
+        String sql = """
+            SELECT *
+            FROM rental_agreement
+            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+            JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            WHERE rental_agreement.vehicle_number = ?
+            ORDER BY rental_agreement.end_date DESC, rental_agreement.agreement_id DESC
+            """;
+
+        List<RentalAgreement> agreements = new ArrayList<>();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, vehicleNumber);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    agreements.add(mapRowToRentalAgreement(resultSet));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Kunne ikke hente bilens lejeaftaler", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+
+        return agreements;
+    }
+
+
     private RentalAgreement mapRowToRentalAgreement(ResultSet resultSet) throws SQLException {
 
         return new RentalAgreement(
