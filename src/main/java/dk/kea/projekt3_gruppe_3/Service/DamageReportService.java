@@ -76,4 +76,46 @@ public class DamageReportService {
         damageReportRepository.saveDamage(reportId, damage);
     }
 
+    public List<RentalAgreement> getAgreementsForCar(int vehicleNumber) {
+        return rentalAgreementRepository.findByVehicleNumber(vehicleNumber);
+    }
+
+    @Transactional
+    public void registerDamageReport(int vehicleNumber, int agreementId, String description1, double price1,
+                                     String description2, Double price2, User employee) {
+        RentalAgreement selectedAgreement = null;
+
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            if (agreement.getAgreementId() == agreementId) {
+                selectedAgreement = agreement;
+                break;
+            }
+        }
+
+        if (selectedAgreement == null) {
+            throw new IllegalArgumentException("Select a rental agreement for this car.");
+        }
+
+        if (description1.isBlank() || description1.trim().length() > 255
+                || !Double.isFinite(price1) || price1 < 0 || price1 > 99_999_999.99) {
+            throw new IllegalArgumentException("Enter a description and a valid price for the first damage.");
+        }
+
+        DamageReport report = new DamageReport(
+                0, selectedAgreement, LocalDate.now(), employee
+        );
+        report.addDamage(new Damage(0, description1.trim(), price1));
+
+        if (!description2.isBlank() || price2 != null) {
+            if (description2.isBlank() || description2.trim().length() > 255
+                    || price2 == null || !Double.isFinite(price2)
+                    || price2 < 0 || price2 > 99_999_999.99) {
+                throw new IllegalArgumentException("Enter a description and a valid price for the second damage.");
+            }
+
+            report.addDamage(new Damage(0, description2.trim(), price2));
+        }
+
+        createDamageReport(report);
+    }
 }
