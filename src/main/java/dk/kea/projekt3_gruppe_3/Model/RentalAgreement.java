@@ -16,7 +16,7 @@ public class RentalAgreement {
 
     public RentalAgreement(int agreementId, Car car, Customer customer, String pickupLocation,
                            LocalDate startDate, LocalDate endDate, double monthlyPrice,
-                           SubscriptionType subscriptionType, User createdBy) {
+                           SubscriptionType subscriptionType) {
         this.agreementId = agreementId;
         this.car = car;
         this.customer = customer;
