@@ -82,8 +82,7 @@
                 <!-- Datovælger: sender ?date=ÅÅÅÅ-MM-DD til DashboardController -->
                 <form method="get" th:action="@{/dashboard/forretningsudvikler}">
                     <label class="text-small text-muted" for="date">Vælg dato</label>
-                    <input id="date" name="date"
-                           style="display: block; width: 100%; margin: 6px 0 10px; padding: 6px; font: inherit;"
+                    <input id="date" class="date-input" name="date"
                            th:value="${selectedDate}"
                            type="date">
                     <button class="btn" type="submit">Vis</button>
@@ -94,7 +93,7 @@
     </div>
 
     <h2>Bilbestand fordelt på status</h2>
-    <table>
+    <table class="status-table">
         <thead>
         <tr>
             <th>Status</th>
