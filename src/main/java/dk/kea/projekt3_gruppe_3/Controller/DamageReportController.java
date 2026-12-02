@@ -3,6 +3,7 @@ package dk.kea.projekt3_gruppe_3.Controller;
 import dk.kea.projekt3_gruppe_3.Service.DamageReportService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import dk.kea.projekt3_gruppe_3.Model.Car;
@@ -39,6 +40,9 @@ public class DamageReportController {
             return "redirect:/damage-reports/returned-cars";
         }
 
+        if (!model.containsAttribute("damageRowCount")) {
+            model.addAttribute("damageRowCount", 2);
+        }
         model.addAttribute("car", car);
         model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
 
@@ -54,11 +58,8 @@ public class DamageReportController {
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable("vehicleNumber") int vehicleNumber,
-            @RequestParam("agreementId") int agreementId,
-            @RequestParam("description1") String description1,
-            @RequestParam("price1") double price1,
-            @RequestParam(value = "description2", defaultValue = "") String description2,
-            @RequestParam(value = "price2", required = false) Double price2,
+            @RequestParam(value = "agreementId", required = false) Integer agreementId,
+            @RequestParam MultiValueMap<String, String> fields,
             HttpSession session,
             Model model) {
 
@@ -66,15 +67,38 @@ public class DamageReportController {
             return "redirect:/";
         }
 
+        var descriptions = fields.get("description");
+        var prices = fields.get("price");
+
+        if (fields.containsKey("addDamage")) {
+            keepDamageFields(model, agreementId, fields, 1);
+            return showDamageReportForm(vehicleNumber, model);
+        }
+
         try {
+            if (agreementId == null) {
+                throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
+            }
             damageReportService.registerDamageReport(
-                    vehicleNumber, agreementId, description1, price1,
-                    description2, price2);
+                    vehicleNumber, agreementId, descriptions, prices);
         } catch (IllegalArgumentException e) {
+            keepDamageFields(model, agreementId, fields, 0);
             model.addAttribute("error", e.getMessage());
             return showDamageReportForm(vehicleNumber, model);
         }
 
         return "redirect:/damage-reports/returned-cars";
+    }
+
+    private void keepDamageFields(Model model, Integer agreementId,
+                                  MultiValueMap<String, String> fields, int extraRows) {
+        var descriptions = fields.getOrDefault("description", java.util.List.of());
+        var prices = fields.getOrDefault("price", java.util.List.of());
+
+        model.addAttribute("selectedAgreementId", agreementId);
+        model.addAttribute("descriptions", descriptions);
+        model.addAttribute("prices", prices);
+        model.addAttribute("damageRowCount",
+                Math.max(2, Math.max(descriptions.size(), prices.size())) + extraRows);
     }
 }

@@ -80,8 +80,8 @@ public class DamageReportService {
     }
 
     @Transactional
-    public void registerDamageReport(int vehicleNumber, int agreementId, String description1, double price1,
-                                     String description2, Double price2) {
+    public void registerDamageReport(int vehicleNumber, int agreementId,
+                                     List<String> descriptions, List<String> prices) {
         RentalAgreement selectedAgreement = null;
 
         for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
@@ -92,27 +92,40 @@ public class DamageReportService {
         }
 
         if (selectedAgreement == null) {
-            throw new IllegalArgumentException("Select a rental agreement for this car.");
+            throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
         }
 
-        if (description1.isBlank() || description1.trim().length() > 255
-                || !Double.isFinite(price1) || price1 < 0 || price1 > 99_999_999.99) {
-            throw new IllegalArgumentException("Enter a description and a valid price for the first damage.");
+        if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
+            throw new IllegalArgumentException("Udfyld beskrivelse og pris for hver skade.");
         }
 
-        DamageReport report = new DamageReport(
-                0, selectedAgreement, LocalDate.now()
-        );
-        report.addDamage(new Damage(0, description1.trim(), price1));
+        DamageReport report = new DamageReport(0, selectedAgreement, LocalDate.now());
 
-        if (!description2.isBlank() || price2 != null) {
-            if (description2.isBlank() || description2.trim().length() > 255
-                    || price2 == null || !Double.isFinite(price2)
-                    || price2 < 0 || price2 > 99_999_999.99) {
-                throw new IllegalArgumentException("Enter a description and a valid price for the second damage.");
+        for (int i = 0; i < descriptions.size(); i++) {
+            String description = descriptions.get(i).trim();
+            String priceText = prices.get(i).trim();
+
+            if (description.isEmpty() && priceText.isEmpty()) {
+                continue;
             }
 
-            report.addDamage(new Damage(0, description2.trim(), price2));
+            String error = "Indtast en beskrivelse og en gyldig pris for skade " + (i + 1) + ".";
+            double price;
+            try {
+                price = Double.parseDouble(priceText);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(error, e);
+            }
+
+            if (description.isEmpty() || description.length() > 255
+                    || !Double.isFinite(price) || price < 0 || price > 99_999_999.99) {
+                throw new IllegalArgumentException(error);
+            }
+            report.addDamage(new Damage(0, description, price));
+        }
+
+        if (report.getDamages().isEmpty()) {
+            throw new IllegalArgumentException("Udfyld mindst én skade.");
         }
 
         createDamageReport(report);
