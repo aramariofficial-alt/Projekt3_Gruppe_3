@@ -2,7 +2,6 @@ package dk.kea.projekt3_gruppe_3.Repository;
 
 
 import dk.kea.projekt3_gruppe_3.Model.*;
-import org.springframework.data.relational.core.sql.SQL;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 

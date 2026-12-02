@@ -1,7 +1,6 @@
 package dk.kea.projekt3_gruppe_3.Controller;
 
 import dk.kea.projekt3_gruppe_3.Model.Role;
-import dk.kea.projekt3_gruppe_3.Model.User;
 import dk.kea.projekt3_gruppe_3.Repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -31,15 +30,15 @@ public class LoginController {
         }
 
         if (role == Role.DATA_REGISTRATION) {
-            return "dataEmployee";
+            return "redirect:/data-registration";
         }
 
         if (role == Role.DAMAGE_AND_REPAIR) {
-            return "damageEmployee";
+            return "redirect:/damage-and-repair";
         }
 
         if (role == Role.BUSINESS_DEVELOPER) {
-            return "businessEmployee";
+            return "redirect:/business-developer";
         }
 
         return "redirect:/";
@@ -47,16 +46,16 @@ public class LoginController {
 
     @GetMapping("/data-registration")
     public String dataRegistration() {
-        return "data-registration";
+        return "dataEmployee";
     }
 
     @GetMapping("/damage-and-repair")
     public String damageAndRepair() {
-        return "damage-and-repair";
+        return "damageEmployee";
     }
 
     @GetMapping("/business-developer")
     public String businessDeveloper() {
-        return "business-developer";
+        return "businessEmployee";
     }
 }

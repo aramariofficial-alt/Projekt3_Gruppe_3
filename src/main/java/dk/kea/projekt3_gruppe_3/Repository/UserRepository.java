@@ -1,10 +1,7 @@
 package dk.kea.projekt3_gruppe_3.Repository;
 
-import dk.kea.projekt3_gruppe_3.Model.Car;
 import dk.kea.projekt3_gruppe_3.Model.Role;
 import dk.kea.projekt3_gruppe_3.Model.User;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
 
@@ -13,8 +10,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 
 @Repository
 public class UserRepository {
@@ -50,16 +45,6 @@ public class UserRepository {
         }
 
         return null;
-    }
 
-    private User mapRowToUser(ResultSet resultSet) throws SQLException {
-
-        return new User(
-                resultSet.getInt("userId"),
-                resultSet.getString("username"),
-                resultSet.getString("password"),
-                resultSet.getString("name"),
-                Role.valueOf(resultSet.getString("role"))
-        );
+        }
     }
-}

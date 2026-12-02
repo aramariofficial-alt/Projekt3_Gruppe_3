@@ -2,37 +2,48 @@
 <html lang="da">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Login</title>
+  <link rel="stylesheet" href="/styles.css" th:href="@{/styles.css}">
 </head>
 <body>
 
-<h1>Login</h1>
+<main>
+  <h1>Login</h1>
 
-<form action="/login" method="post">
+  <p th:if="${param.error != null}" style="color: red;">
+    Forkert brugernavn eller kodeord.
+  </p>
 
-  <div>
-    <label for="username">Brugernavn</label>
-    <input type="text"
-           id="username"
-           name="username"
-           required>
-  </div>
+  <form th:action="@{/login}" action="/login" method="post">
 
-  <br>
+    <div>
+      <label for="username">Brugernavn</label>
+      <input type="text"
+             id="username"
+             name="username"
+             autocomplete="username"
+             required>
+    </div>
 
-  <div>
-    <label for="password">Kodeord</label>
-    <input type="password"
-           id="password"
-           name="password"
-           required>
-  </div>
+    <br>
 
-  <br>
+    <div>
+      <label for="password">Kodeord</label>
+      <input type="password"
+             id="password"
+             name="password"
+             autocomplete="current-password"
+             required>
+    </div>
 
-  <button type="submit">Log ind</button>
+    <br>
 
-</form>
+    <button type="submit">Log ind</button>
+
+  </form>
+</main>
 
 </body>
 </html>
+
