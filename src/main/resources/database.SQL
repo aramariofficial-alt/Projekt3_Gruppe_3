@@ -92,15 +92,19 @@ CREATE TABLE damage_report (
 
 
 );
-CREATE TABLE damage (
-                        damage_id INT AUTO_INCREMENT PRIMARY KEY,
-                        report_id INT NOT NULL,
-                        description VARCHAR(255) NOT NULL,
-                        price DECIMAL(10, 2) NOT NULL,
+CREATE TABLE damage
+(
+    damage_id   INT AUTO_INCREMENT PRIMARY KEY,
+    report_id   INT            NOT NULL,
+    description VARCHAR(255)   NOT NULL,
+    price       DECIMAL(10, 2) NOT NULL,
 
-                        FOREIGN KEY (report_id)
-                            REFERENCES damage_report (report_id)
-                    );
+    FOREIGN KEY (report_id)
+        REFERENCES damage_report (report_id)
+
+
+
+);
 
 
 -- ---------------------------------------------------------------------
