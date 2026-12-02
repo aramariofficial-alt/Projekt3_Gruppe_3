@@ -8,6 +8,8 @@ import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class RentalAgreementService {
 
@@ -65,5 +67,17 @@ public class RentalAgreementService {
                 vehicleNumber,
                 CarStatus.RETURNED
         );
+    }
+    public List<RentalAgreement> getAllAgreements () {
+        return rentalAgreementRepository.findAllAgreements();
+    }
+    public RentalAgreement getAgreementById(int agreementId){
+        return rentalAgreementRepository.findById(agreementId);
+    }
+    public void updateAgreement(RentalAgreement agreement){
+        rentalAgreementRepository.updateActiveAgreement(agreement);
+    }
+    public void deleteAgreement (int agreementId) {
+        rentalAgreementRepository.deleteAgreement(agreementId);
     }
 }
