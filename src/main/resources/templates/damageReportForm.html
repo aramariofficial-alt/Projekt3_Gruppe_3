@@ -2,7 +2,7 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Registrer skade</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
     <link rel="stylesheet" th:href="@{/damage-report-form.css}">
@@ -31,22 +31,22 @@
     <section class="stack" th:if="${car != null}">
         <p class="notice" th:text="${car.brand + ' ' + car.model + ' · Vognnummer ' + car.vehicleNumber}"></p>
 
-        <p class="notice" th:if="${error}" th:text="${error}" role="alert"></p>
+        <p class="notice" role="alert" th:if="${error}" th:text="${error}"></p>
 
         <p th:if="${#lists.isEmpty(agreements)}">
             Der er ingen lejeaftaler for denne bil.
         </p>
 
-        <form class="card create-box-form" th:unless="${#lists.isEmpty(agreements)}"
+        <form class="card create-box-form" method="post"
               th:action="@{/damage-reports/review/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}"
-              method="post">
+              th:unless="${#lists.isEmpty(agreements)}">
             <label class="damage-report-heading" for="agreementId">Lejeaftale</label>
             <select id="agreementId" name="agreementId" required>
                 <option value="">Vælg en lejeaftale</option>
                 <option th:each="agreement : ${agreements}"
-                        th:value="${agreement.agreementId}"
                         th:selected="${agreement.agreementId == selectedAgreementId}"
-                        th:text="${'Aftale ' + agreement.agreementId + ' · ' + agreement.startDate + ' – ' + agreement.endDate}">
+                        th:text="${'Aftale ' + agreement.agreementId + ' · ' + agreement.startDate + ' – ' + agreement.endDate}"
+                        th:value="${agreement.agreementId}">
                 </option>
             </select>
 
@@ -55,19 +55,19 @@
                     <legend th:text="${'Skade ' + number + (number == 1 ? '' : ' (valgfri)')}"></legend>
 
                     <label th:for="${'description' + number}">Beskrivelse</label>
-                    <input th:id="${'description' + number}" name="description" type="text"
-                           th:value="${descriptions != null and descriptions.size() >= number ? descriptions[number - 1] : ''}"
-                           maxlength="255" th:required="${number == 1}">
+                    <input maxlength="255" name="description" th:id="${'description' + number}"
+                           th:required="${number == 1}"
+                           th:value="${descriptions != null and descriptions.size() >= number ? descriptions[number - 1] : ''}" type="text">
 
                     <label th:for="${'price' + number}">Pris (kr.)</label>
-                    <input th:id="${'price' + number}" name="price" type="number"
-                           th:value="${prices != null and prices.size() >= number ? prices[number - 1] : ''}"
-                           min="0" max="99999999.99" step="0.01" th:required="${number == 1}">
+                    <input max="99999999.99" min="0" name="price"
+                           step="0.01"
+                           th:id="${'price' + number}" th:required="${number == 1}" th:value="${prices != null and prices.size() >= number ? prices[number - 1] : ''}" type="number">
                 </fieldset>
             </div>
 
             <div class="damage-report-actions">
-                <button class="btn" type="submit" name="addDamage" value="true" formnovalidate>Tilføj skade</button>
+                <button class="btn" formnovalidate name="addDamage" type="submit" value="true">Tilføj skade</button>
                 <button class="btn" type="submit">Gem rapport</button>
             </div>
         </form>
