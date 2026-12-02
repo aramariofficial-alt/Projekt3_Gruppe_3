@@ -96,7 +96,7 @@ public class RentalAgreementController {
             return showCreateForm(model);
         }
 
-        return "redirect:/data-registration";
+        return "redirect:/data-registration?success";
     }
 
     @PostMapping("/rental-agreements/return")

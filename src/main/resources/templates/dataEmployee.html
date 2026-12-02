@@ -13,6 +13,20 @@ l
 
 <body>
 
+<div th:if="${success}" class="success-popup" id="successPopup">
+    <div class="success-popup-content">
+        <h2>✓ Lejeaftale oprettet!</h2>
+        <p>Lejeaftalen er blevet gemt</p>
+        <button onclick="closePopup()" class="btn">OK</button>
+    </div>
+</div>
+
+<script>
+    function closePopup() {
+        document.getElementById("successPopup").style.display = "none";
+    }
+</script>
+
 <!-- HEADER -->
 <header>
     <div class="container">
