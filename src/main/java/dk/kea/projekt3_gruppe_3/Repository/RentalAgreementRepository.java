@@ -199,7 +199,7 @@ public class RentalAgreementRepository {
         String sql = """
                     INSERT INTO rental_agreement ( vehicle_number, customer_id, pickup_location,
                     start_date, end_date, monthly_price, subscription_type)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
