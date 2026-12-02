@@ -51,7 +51,6 @@ public class RentalAgreementRepository {
             SELECT * FROM rental_agreement
             JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
             JOIN customer ON rental_agreement.customer_id = customer.customer_id
-            JOIN `user` ON rental_agreement.created_by = `user`.user_id
             WHERE rental_agreement.end_date < CURDATE()
             """;
 
@@ -132,7 +131,6 @@ public class RentalAgreementRepository {
             SELECT * FROM rental_agreement
             JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
             JOIN customer ON rental_agreement.customer_id = customer.customer_id
-            JOIN `user` ON rental_agreement.created_by = `user`.user_id
             WHERE rental_agreement.agreement_id = ?
             """;
 

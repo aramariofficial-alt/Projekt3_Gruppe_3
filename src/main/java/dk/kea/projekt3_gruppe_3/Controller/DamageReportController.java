@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import dk.kea.projekt3_gruppe_3.Model.Car;
 import org.springframework.web.bind.annotation.PathVariable;
 import dk.kea.projekt3_gruppe_3.Model.Role;
-import dk.kea.projekt3_gruppe_3.Model.User;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -57,15 +56,14 @@ public class DamageReportController {
             HttpSession session,
             Model model) {
 
-        User employee = (User) session.getAttribute("loggedInUser");
-        if (employee == null || employee.getRole() != Role.DAMAGE_AND_REPAIR) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
             return "redirect:/";
         }
 
         try {
             damageReportService.registerDamageReport(
                     vehicleNumber, agreementId, description1, price1,
-                    description2, price2, employee);
+                    description2, price2);
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
             return showDamageReportForm(vehicleNumber, model);

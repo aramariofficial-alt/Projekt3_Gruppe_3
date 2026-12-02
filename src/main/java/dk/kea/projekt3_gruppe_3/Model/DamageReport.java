@@ -9,13 +9,11 @@ public class DamageReport {
     private RentalAgreement rentalAgreement;
     private LocalDate reportDate;
     private List<Damage> damages;
-    private User createdBy;
 
-    public DamageReport(int reportId, RentalAgreement rentalAgreement, LocalDate reportDate, User createdBy) {
+    public DamageReport(int reportId, RentalAgreement rentalAgreement, LocalDate reportDate) {
         this.reportId = reportId;
         this.rentalAgreement = rentalAgreement;
         this.reportDate = reportDate;
-        this.createdBy = createdBy;
         this.damages = new ArrayList<>();
     }
 
@@ -47,10 +45,6 @@ public class DamageReport {
         return damages;
     }
 
-    public User getCreatedBy() {
-        return createdBy;
-    }
-
     public void setReportId(int reportId) {
         this.reportId = reportId;
     }
@@ -67,7 +61,4 @@ public class DamageReport {
         this.damages = damages;
     }
 
-    public void setCreatedBy(User createdBy) {
-        this.createdBy = createdBy;
-    }
 }

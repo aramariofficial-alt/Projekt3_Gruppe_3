@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
-import dk.kea.projekt3_gruppe_3.Model.User;
 import java.time.LocalDate;
 import java.util.List;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
@@ -82,7 +81,7 @@ public class DamageReportService {
 
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, String description1, double price1,
-                                     String description2, Double price2, User employee) {
+                                     String description2, Double price2) {
         RentalAgreement selectedAgreement = null;
 
         for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
@@ -102,7 +101,7 @@ public class DamageReportService {
         }
 
         DamageReport report = new DamageReport(
-                0, selectedAgreement, LocalDate.now(), employee
+                0, selectedAgreement, LocalDate.now()
         );
         report.addDamage(new Damage(0, description1.trim(), price1));
 

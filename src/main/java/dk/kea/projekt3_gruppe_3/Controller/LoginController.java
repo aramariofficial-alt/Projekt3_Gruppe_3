@@ -2,6 +2,7 @@ package dk.kea.projekt3_gruppe_3.Controller;
 
 import dk.kea.projekt3_gruppe_3.Model.Role;
 import dk.kea.projekt3_gruppe_3.Repository.UserRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,13 +22,17 @@ public class LoginController {
 
     @PostMapping("/login")
     public String getRole(@RequestParam String username,
-                        @RequestParam String password) {
+                        @RequestParam String password,
+                        HttpSession session) {
 
+        session.removeAttribute("role");
         Role role = userRepository.getUserRole(username, password);
 
         if (role == null) {
             return "redirect:/?error";
         }
+
+        session.setAttribute("role", role);
 
         if (role == Role.DATA_REGISTRATION) {
             return "redirect:/data-registration";

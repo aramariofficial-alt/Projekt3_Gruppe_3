@@ -21,14 +21,13 @@ public class DamageReportRepository {
     }
 
     public int saveReport(DamageReport damageReport) {
-        String sql = "INSERT INTO damage_report (agreement_id, created_by, report_date) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO damage_report (agreement_id, report_date) VALUES (?, ?)";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
             statement.setInt(1, damageReport.getRentalAgreement().getAgreementId());
-            statement.setInt(2, damageReport.getCreatedBy().getUserId());
-            statement.setObject(3, damageReport.getReportDate());
+            statement.setObject(2, damageReport.getReportDate());
 
             statement.executeUpdate();
 
@@ -84,8 +83,7 @@ public class DamageReportRepository {
                     report = new DamageReport(
                             resultSet.getInt("report_id"),
                             null,
-                            resultSet.getDate("report_date").toLocalDate(),
-                            null
+                            resultSet.getDate("report_date").toLocalDate()
                     );
                 }
             }
