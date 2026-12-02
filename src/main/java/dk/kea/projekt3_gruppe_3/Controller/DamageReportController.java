@@ -45,6 +45,12 @@ public class DamageReportController {
         return "damageReportForm";
     }
 
+    @GetMapping("/new")
+    public String startDamageReport(Model model) {
+        model.addAttribute("returnedCars", damageReportService.getReturnedCars());
+        return "damageReportForm";
+
+    }
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable("vehicleNumber") int vehicleNumber,
