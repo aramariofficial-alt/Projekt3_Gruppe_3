@@ -40,7 +40,7 @@
             Der er ingen lejeaftaler for denne bil.
         </p>
 
-        <form class="card create-box-form" th:unless="${#lists.isEmpty(agreements)}"
+        <form class="card create-box-form"
               th:action="@{/damage-reports/review/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}"
               method="post">
             <label class="damage-report-heading" for="agreementId">Lejeaftale</label>
