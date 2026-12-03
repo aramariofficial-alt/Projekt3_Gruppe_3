@@ -81,7 +81,7 @@ public class DamageReportService {
 
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId,
-                                     List<String> descriptions, List<String> prices) {
+                                     List<String> descriptions, List<String> prices, User employee) {
         RentalAgreement selectedAgreement = null;
 
         for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
@@ -99,7 +99,7 @@ public class DamageReportService {
             throw new IllegalArgumentException("Udfyld beskrivelse og pris for hver skade.");
         }
 
-        DamageReport report = new DamageReport(0, selectedAgreement, LocalDate.now());
+        DamageReport report = new DamageReport(0, selectedAgreement, LocalDate.now(), employee);
 
         for (int i = 0; i < descriptions.size(); i++) {
             String description = descriptions.get(i).trim();

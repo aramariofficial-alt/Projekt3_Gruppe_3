@@ -24,6 +24,7 @@ public class RentalAgreementRepository {
                 SELECT * FROM rental_agreement
                 JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
                 JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 WHERE CURDATE() BETWEEN rental_agreement.start_date AND rental_agreement.end_date""";
 
 
@@ -51,6 +52,7 @@ public class RentalAgreementRepository {
             SELECT * FROM rental_agreement
             JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
             JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
             WHERE rental_agreement.end_date < CURDATE()
             """;
 
@@ -79,6 +81,7 @@ public class RentalAgreementRepository {
                 SELECT * FROM rental_agreement
                 JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
                 JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 """;
 
         List<RentalAgreement> allAgreements = new ArrayList<>();
@@ -102,6 +105,7 @@ public class RentalAgreementRepository {
                 SELECT * FROM rental_agreement
                 JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
                 JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 WHERE rental_agreement.end_date = ?""";
 
         List<RentalAgreement> rentalAgreements = new ArrayList<>();
@@ -131,6 +135,7 @@ public class RentalAgreementRepository {
             SELECT * FROM rental_agreement
             JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
             JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
             WHERE rental_agreement.agreement_id = ?
             """;
 
@@ -197,9 +202,9 @@ public class RentalAgreementRepository {
 
     public void saveRental(RentalAgreement agreement) {
         String sql = """
-                    INSERT INTO rental_agreement ( vehicle_number, customer_id, pickup_location,
+                    INSERT INTO rental_agreement ( vehicle_number, customer_id, created_by, pickup_location,
                     start_date, end_date, monthly_price, subscription_type)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
@@ -207,11 +212,12 @@ public class RentalAgreementRepository {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, agreement.getCar().getVehicleNumber());
             statement.setInt(2, agreement.getCustomer().getCustomerId());
-            statement.setString(3, agreement.getPickupLocation());
-            statement.setDate(4, java.sql.Date.valueOf(agreement.getStartDate()));
-            statement.setDate(5, java.sql.Date.valueOf(agreement.getEndDate()));
-            statement.setDouble(6, agreement.getMonthlyPrice());
-            statement.setString(7, agreement.getSubscriptionType().name());
+            statement.setInt(3, agreement.getCreatedBy().getUserId());
+            statement.setString(4, agreement.getPickupLocation());
+            statement.setDate(5, java.sql.Date.valueOf(agreement.getStartDate()));
+            statement.setDate(6, java.sql.Date.valueOf(agreement.getEndDate()));
+            statement.setDouble(7, agreement.getMonthlyPrice());
+            statement.setString(8, agreement.getSubscriptionType().name());
 
             statement.executeUpdate();
 
@@ -229,6 +235,7 @@ public class RentalAgreementRepository {
             FROM rental_agreement
             JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
             JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
             WHERE rental_agreement.vehicle_number = ?
             ORDER BY rental_agreement.end_date DESC, rental_agreement.agreement_id DESC
             """;
@@ -277,8 +284,14 @@ public class RentalAgreementRepository {
                 resultSet.getDate("start_date").toLocalDate(),
                 resultSet.getDate("end_date").toLocalDate(),
                 resultSet.getDouble("monthly_price"),
-                SubscriptionType.valueOf(resultSet.getString("subscription_type"))
-
+                SubscriptionType.valueOf(resultSet.getString("subscription_type")),
+                new User(
+                        resultSet.getInt("created_by"),
+                        resultSet.getString("username"),
+                        resultSet.getString("password"),
+                        resultSet.getString("name"),
+                        Role.valueOf(resultSet.getString("role"))
+                )
         );
     }
 }

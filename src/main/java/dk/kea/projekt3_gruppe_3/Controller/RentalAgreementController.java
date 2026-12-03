@@ -5,9 +5,11 @@ import dk.kea.projekt3_gruppe_3.Model.CarStatus;
 import dk.kea.projekt3_gruppe_3.Model.Customer;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import dk.kea.projekt3_gruppe_3.Model.SubscriptionType;
+import dk.kea.projekt3_gruppe_3.Model.User;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.CustomerRepository;
 import dk.kea.projekt3_gruppe_3.Service.RentalAgreementService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -69,7 +71,14 @@ public class RentalAgreementController {
             LocalDate endDate,
             @RequestParam double monthlyPrice,
             @RequestParam SubscriptionType subscriptionType,
+            HttpSession session,
             Model model) {
+
+        // Den indloggede medarbejder bliver gemt som created_by
+        User employee = (User) session.getAttribute("loggedInUser");
+        if (employee == null) {
+            return "redirect:/";
+        }
 
         Car car = carRepository.findById(vehicleNumber);
         Customer customer = customerRepository.findById(customerId);
@@ -87,7 +96,8 @@ public class RentalAgreementController {
                 startDate,
                 endDate,
                 monthlyPrice,
-                subscriptionType
+                subscriptionType,
+                employee
         );
 
         try {

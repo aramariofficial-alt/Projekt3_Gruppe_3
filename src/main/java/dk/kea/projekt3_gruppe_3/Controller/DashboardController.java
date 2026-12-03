@@ -1,7 +1,9 @@
 package dk.kea.projekt3_gruppe_3.Controller;
 
 import dk.kea.projekt3_gruppe_3.Model.CarStatus;
+import dk.kea.projekt3_gruppe_3.Model.Role;
 import dk.kea.projekt3_gruppe_3.Service.DashboardService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,8 +27,15 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard/forretningsudvikler")
-    public String showDashboard(Model model, @RequestParam(required = false)
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+    public String showDashboard(
+            Model model,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            HttpSession session) {
+
+        if (session.getAttribute("role") != Role.BUSINESS_DEVELOPER) {
+            return "redirect:/";
+        }
+
         Map<CarStatus, Integer> carCountByStatus = dashboardService.countCarsByStatus();
         model.addAttribute("carCountByStatus", carCountByStatus);
 

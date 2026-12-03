@@ -54,6 +54,7 @@ CREATE TABLE rental_agreement (
                                   agreement_id INT AUTO_INCREMENT PRIMARY KEY,
                                   vehicle_number int NOT NULL,
                                   customer_id int NOT NULL,
+                                  created_by int NOT NULL,
                                   pickup_location VARCHAR(100) NOT NULL,
                                   start_date DATE NOT NULL,
                                   end_date DATE NOT NULL,
@@ -68,7 +69,10 @@ CREATE TABLE rental_agreement (
                                       REFERENCES car(vehicle_number),
 
                                   FOREIGN KEY (customer_id)
-                                      REFERENCES customer(customer_id)
+                                      REFERENCES customer(customer_id),
+
+                                  FOREIGN KEY (created_by)
+                                      REFERENCES user(user_id)
 
 
 
@@ -76,10 +80,14 @@ CREATE TABLE rental_agreement (
 CREATE TABLE damage_report (
                                report_id INT AUTO_INCREMENT PRIMARY KEY,
                                agreement_id INT NOT NULL UNIQUE,
+                               created_by INT NOT NULL,
                                report_date DATE NOT NULL,
 
                                FOREIGN KEY (agreement_id)
-                                   REFERENCES rental_agreement (agreement_id)
+                                   REFERENCES rental_agreement (agreement_id),
+
+                               FOREIGN KEY (created_by)
+                                   REFERENCES user (user_id)
 
 
 

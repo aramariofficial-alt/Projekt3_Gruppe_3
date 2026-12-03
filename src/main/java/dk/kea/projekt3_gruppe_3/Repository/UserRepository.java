@@ -20,10 +20,10 @@ public class UserRepository {
         this.dataSource = dataSource;
     }
 
-    // Valider en bruger
-    public Role getUserRole(String username, String password) {
+    // Valider en bruger og hent hele brugeren (bruges til created_by)
+    public User findByUsernameAndPassword(String username, String password) {
 
-        String sql = "SELECT role FROM user WHERE username = ? AND password = ?";
+        String sql = "SELECT user_id, username, password, name, role FROM user WHERE username = ? AND password = ?";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
@@ -34,12 +34,18 @@ public class UserRepository {
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Role.valueOf(resultSet.getString("role"));
+                    return new User(
+                            resultSet.getInt("user_id"),
+                            resultSet.getString("username"),
+                            resultSet.getString("password"),
+                            resultSet.getString("name"),
+                            Role.valueOf(resultSet.getString("role"))
+                    );
                 }
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Error finding role for user", e);
+            throw new RuntimeException("Error finding user", e);
         } finally {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }

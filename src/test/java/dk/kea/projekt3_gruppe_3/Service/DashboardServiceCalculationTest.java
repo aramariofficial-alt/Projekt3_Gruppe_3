@@ -66,7 +66,8 @@ class DashboardServiceCalculationTest {
                 LocalDate.now(),
                 LocalDate.now().plusMonths(1),
                 monthlyPrice,
-                SubscriptionType.LIMITED
+                SubscriptionType.LIMITED,
+                null
         );
     }
 }
