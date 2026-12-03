@@ -85,6 +85,25 @@ public class RentalAgreementRepository {
                 JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 """;
 
+        List<RentalAgreement> agreements = new ArrayList<>();
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                agreements.add(mapRowToRentalAgreement(resultSet));
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding all rental agreements", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+
+        return agreements;
+    }
+
     public void markAsReturned(int agreementId) {
         String sql = "UPDATE rental_agreement SET is_returned = TRUE WHERE agreement_id = ?";
 
