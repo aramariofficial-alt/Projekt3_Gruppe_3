@@ -11,6 +11,7 @@ public class RentalAgreement {
     private LocalDate startDate;
     private LocalDate endDate;
     private double monthlyPrice;
+    private boolean returned;
     private SubscriptionType subscriptionType;
     private User createdBy;
 
@@ -112,8 +113,16 @@ public class RentalAgreement {
     public void setSubscriptionType(SubscriptionType subscriptionType) {
         this.subscriptionType = subscriptionType;
     }
+    public boolean isReturned() {
+        return returned;
+    }
+
 
     public void setCreatedBy(User createdBy) {
         this.createdBy = createdBy;
+    }
+    public void setReturned(boolean returned) {
+        this.returned = returned;
+
     }
 }

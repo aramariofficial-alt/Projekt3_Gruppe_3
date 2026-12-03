@@ -47,6 +47,7 @@ public class RentalAgreementRepository {
 
         return activeRentalAgreements;
     }
+
     public List<RentalAgreement> findEnded() {
         String sql = """
             SELECT * FROM rental_agreement
@@ -84,19 +85,19 @@ public class RentalAgreementRepository {
                 JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 """;
 
-        List<RentalAgreement> allAgreements = new ArrayList<>();
+    public void markAsReturned(int agreementId) {
+        String sql = "UPDATE rental_agreement SET is_returned = TRUE WHERE agreement_id = ?";
+
         Connection connection = DataSourceUtils.getConnection(dataSource);
-        try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
-            while (resultSet.next()) {
-                allAgreements.add(mapRowToRentalAgreement(resultSet));
-            }
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, agreementId);
+            statement.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Error finding all rental agreements", e);
+            throw new RuntimeException("Fejl ved markering af tilbagelevering", e);
         } finally {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
-        return allAgreements;
     }
 
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
@@ -263,7 +264,7 @@ public class RentalAgreementRepository {
 
     private RentalAgreement mapRowToRentalAgreement(ResultSet resultSet) throws SQLException {
 
-        return new RentalAgreement(
+        RentalAgreement agreement = new RentalAgreement(
                 resultSet.getInt("agreement_id"),
                 new Car(
                         resultSet.getInt("vehicle_number"),
@@ -293,5 +294,7 @@ public class RentalAgreementRepository {
                         Role.valueOf(resultSet.getString("role"))
                 )
         );
+        agreement.setReturned(resultSet.getBoolean("is_returned"));
+        return agreement;
     }
 }
