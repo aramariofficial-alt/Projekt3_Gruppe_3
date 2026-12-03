@@ -58,7 +58,7 @@ CREATE TABLE rental_agreement (
                                   start_date DATE NOT NULL,
                                   end_date DATE NOT NULL,
                                   monthly_price DECIMAL (10, 2) NOT NULL,
-
+                                  is_returned BOOLEAN NOT NULL DEFAULT FALSE,
                                   subscription_type ENUM(
                      'LIMITED',
                      'UNLIMITED'

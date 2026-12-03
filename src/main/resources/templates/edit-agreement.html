@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Rediger lejeaftale</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+
+
+<header>
+    <div class="container">
+        <nav class="row">
+            <a class="logo" th:href="@{/}">Bilabonnement</a>
+        </nav>
+        <div class="section">
+            <p class="label">Dataregistrering</p>
+            <h1>Rediger lejeaftale</h1>
+        </div>
+    </div>
+</header>
+
+
+<main class="container section stack">
+
+    <form th:action="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}" method="post">
+
+        <div>
+            <label>Afhentningssted</label>
+            <input type="text" name="pickupLocation" th:value="${agreement.pickupLocation}" required>
+        </div>
+
+        <div>
+            <label>Startdato</label>
+            <input type="date" name="startDate" th:value="${agreement.startDate}" required>
+        </div>
+
+        <div>
+            <label>Slutdato</label>
+            <input type="date" name="endDate" th:value="${agreement.endDate}" required>
+        </div>
+
+        <div>
+            <label>Pris pr. måned</label>
+            <input type="number" name="monthlyPrice" th:value="${agreement.monthlyPrice}" step="0.01" required>
+        </div>
+
+        <div>
+            <label>Abonnementstype</label>
+            <select name="subscriptionType">
+                <option th:each="type : ${subscriptionTypes}"
+                        th:value="${type}"
+                        th:text="${type}"
+                        th:selected="${type == agreement.subscriptionType}">
+                </option>
+            </select>
+        </div>
+
+        <button class="btn" type="submit">Gem ændringer</button>
+        <a class="btn" th:href="@{/rental-agreements}">Annuller</a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

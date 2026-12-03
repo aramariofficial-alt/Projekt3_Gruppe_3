@@ -110,7 +110,8 @@ public class RentalAgreementController {
 
     @GetMapping("/show-rental-agreements")
     public String showAllAgreements(Model model) {
-        model.addAttribute("agreements", rentalAgreementService.getAllAgreements());
+        model.addAttribute("activeAgreements", rentalAgreementService.getActiveAgreements());
+        model.addAttribute("endedAgreements", rentalAgreementService.getEndedAgreements());
         return "show-rental-agreements";
     }
 

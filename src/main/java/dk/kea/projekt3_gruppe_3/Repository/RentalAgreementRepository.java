@@ -46,13 +46,14 @@ public class RentalAgreementRepository {
 
         return activeRentalAgreements;
     }
+
     public List<RentalAgreement> findEnded() {
         String sql = """
-            SELECT * FROM rental_agreement
-            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
-            JOIN customer ON rental_agreement.customer_id = customer.customer_id
-            WHERE rental_agreement.end_date < CURDATE()
-            """;
+                SELECT * FROM rental_agreement
+                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+                JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                WHERE rental_agreement.end_date < CURDATE()
+                """;
 
         List<RentalAgreement> endedRentalAgreements = new ArrayList<>();
 
@@ -73,27 +74,20 @@ public class RentalAgreementRepository {
 
         return endedRentalAgreements;
     }
-    // Finder alle agreements
-    public List<RentalAgreement> findAllAgreements() {
-        String sql = """
-                SELECT * FROM rental_agreement
-                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
-                JOIN customer ON rental_agreement.customer_id = customer.customer_id
-                """;
 
-        List<RentalAgreement> allAgreements = new ArrayList<>();
+    public void markAsReturned(int agreementId) {
+        String sql = "UPDATE rental_agreement SET is_returned = TRUE WHERE agreement_id = ?";
+
         Connection connection = DataSourceUtils.getConnection(dataSource);
-        try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
-            while (resultSet.next()) {
-                allAgreements.add(mapRowToRentalAgreement(resultSet));
-            }
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, agreementId);
+            statement.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Error finding all rental agreements", e);
+            throw new RuntimeException("Fejl ved markering af tilbagelevering", e);
         } finally {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
-        return allAgreements;
     }
 
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
@@ -128,11 +122,11 @@ public class RentalAgreementRepository {
 
     public RentalAgreement findById(int agreementId) {
         String sql = """
-            SELECT * FROM rental_agreement
-            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
-            JOIN customer ON rental_agreement.customer_id = customer.customer_id
-            WHERE rental_agreement.agreement_id = ?
-            """;
+                SELECT * FROM rental_agreement
+                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+                JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                WHERE rental_agreement.agreement_id = ?
+                """;
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
@@ -225,13 +219,13 @@ public class RentalAgreementRepository {
 
     public List<RentalAgreement> findByVehicleNumber(int vehicleNumber) {
         String sql = """
-            SELECT *
-            FROM rental_agreement
-            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
-            JOIN customer ON rental_agreement.customer_id = customer.customer_id
-            WHERE rental_agreement.vehicle_number = ?
-            ORDER BY rental_agreement.end_date DESC, rental_agreement.agreement_id DESC
-            """;
+                SELECT *
+                FROM rental_agreement
+                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+                JOIN customer ON rental_agreement.customer_id = customer.customer_id
+                WHERE rental_agreement.vehicle_number = ?
+                ORDER BY rental_agreement.end_date DESC, rental_agreement.agreement_id DESC
+                """;
 
         List<RentalAgreement> agreements = new ArrayList<>();
         Connection connection = DataSourceUtils.getConnection(dataSource);
@@ -256,7 +250,7 @@ public class RentalAgreementRepository {
 
     private RentalAgreement mapRowToRentalAgreement(ResultSet resultSet) throws SQLException {
 
-        return new RentalAgreement(
+        RentalAgreement agreement = new RentalAgreement(
                 resultSet.getInt("agreement_id"),
                 new Car(
                         resultSet.getInt("vehicle_number"),
@@ -280,5 +274,7 @@ public class RentalAgreementRepository {
                 SubscriptionType.valueOf(resultSet.getString("subscription_type"))
 
         );
+        agreement.setReturned(resultSet.getBoolean("is_returned"));
+        return agreement;
     }
 }

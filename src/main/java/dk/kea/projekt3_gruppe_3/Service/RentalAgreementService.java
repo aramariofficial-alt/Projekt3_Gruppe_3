@@ -8,7 +8,11 @@ import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Arrays.stream;
 
 @Service
 public class RentalAgreementService {
@@ -67,9 +71,19 @@ public class RentalAgreementService {
                 vehicleNumber,
                 CarStatus.RETURNED
         );
+        rentalAgreementRepository.markAsReturned(agreementId);
     }
-    public List<RentalAgreement> getAllAgreements () {
-        return rentalAgreementRepository.findAllAgreements();
+
+   //Sortere listen ud fra de ældste lejeaftaler først
+    public List<RentalAgreement> getEndedAgreements(){
+        return rentalAgreementRepository.findEnded().stream()
+                .sorted(Comparator.comparing(RentalAgreement::getEndDate))
+                .collect(Collectors.toList());
+    }
+    //Sortere listen så de nyeste aktive agreements vises først
+    public List<RentalAgreement> getActiveAgreements(){
+        return rentalAgreementRepository.findActive().stream().sorted(Comparator.comparing
+                (RentalAgreement::getStartDate)).collect(Collectors.toList()).reversed();
     }
     public RentalAgreement getAgreementById(int agreementId){
         return rentalAgreementRepository.findById(agreementId);
