@@ -55,7 +55,39 @@ public class DamageReportController {
         model.addAttribute("returnedCars", damageReportService.getReturnedCars());
         return "damageReportForm";
 
+
     }
+
+    @GetMapping("/search")
+    public String searchDamageReports(
+            @RequestParam(value = "vehicleNumber", required = false) Integer vehicleNumber,
+            HttpSession session,
+            Model model) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
+        }
+
+        if (vehicleNumber == null) {
+            return "damageReportSearch";
+        }
+
+        model.addAttribute("vehicleNumber", vehicleNumber);
+        Car car = damageReportService.findCar(vehicleNumber);
+
+        if (car == null) {
+            model.addAttribute("error", "Der blev ikke fundet en bil med det vognnummer.");
+            return "damageReportSearch";
+        }
+
+        model.addAttribute("car", car);
+        model.addAttribute("reports", damageReportService.getReportsForCar(vehicleNumber));
+
+        return "damageReportSearch";
+    }
+
+
+
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable("vehicleNumber") int vehicleNumber,
@@ -103,4 +135,5 @@ public class DamageReportController {
         model.addAttribute("damageRowCount",
                 Math.max(2, Math.max(descriptions.size(), prices.size())) + extraRows);
     }
+
 }

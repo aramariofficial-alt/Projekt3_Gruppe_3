@@ -11,6 +11,8 @@ import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import java.time.LocalDate;
 import java.util.List;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
+import java.util.ArrayList;
+import java.util.Comparator;
 @Service
 public class DamageReportService {
 
@@ -129,5 +131,20 @@ public class DamageReportService {
         }
 
         createDamageReport(report);
+    }
+    public List<DamageReport> getReportsForCar(int vehicleNumber) {
+        List<DamageReport> reports = new ArrayList<>();
+
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            DamageReport report =
+                    damageReportRepository.findByAgreementId(agreement.getAgreementId());
+
+            if (report != null) {
+                reports.add(report);
+            }
+        }
+
+        reports.sort(Comparator.comparing(DamageReport::getReportDate).reversed());
+        return reports;
     }
 }

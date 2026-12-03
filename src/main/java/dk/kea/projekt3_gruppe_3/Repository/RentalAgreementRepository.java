@@ -178,6 +178,8 @@ public class RentalAgreementRepository {
         }
     }
 
+    //opdaterer en eksisterende lejeaftale i MySQL. Den bruger aftalens agreement_id til at finde rækken
+    //og gemmer nyt afhentningssted, startdato, slutdato, månedspris og abonnementstype
     public void updateActiveAgreement(RentalAgreement rentalAgreement) {
         String sql = """
                 UPDATE rental_agreement SET pickup_location = ?, start_date = ?, end_date = ?,
