@@ -4,23 +4,8 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Biler der mangler håndtering</title>
-    <link rel="stylesheet" th:href="@{/styles.css}">
-    <style>
-        .table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border: 1px solid var(--border);
-        }
-        .table th, .table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        .table th {
-            background: #efece7;
-        }
-    </style>
+    <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <link href="/returned-cars.css" rel="stylesheet" th:href="@{/returned-cars.css}">
 </head>
 
 <body>
@@ -29,7 +14,7 @@
 <header>
     <div class="container">
         <nav class="row">
-            <a class="logo" th:href="@{/}">Bilabonnement</a>
+            <a class="logo" th:href="@{/damage-and-repair}">Bilabonnement</a>
         </nav>
 
         <div class="section">
@@ -42,7 +27,7 @@
 <!-- HOVEDINDHOLD -->
 <main class="container section stack">
 
-    <!-- T3: tilbageleverede biler, der afventer gennemgang -->
+    <!-- tilbageleverede biler, der afventer gennemgang -->
     <section>
         <h2>Afventer gennemgang</h2>
         <p class="text-muted" th:if="${#lists.isEmpty(returnedCars)}">Ingen biler afventer gennemgang.</p>
@@ -64,14 +49,14 @@
                 <td th:text="${car.brand}"></td>
                 <td th:text="${car.model}"></td>
                 <td th:text="${car.status.displayName}"></td>
-                <!-- T4: videre til skadesgennemgang (siden bygges i US8) -->
+                <!-- videre til skadesgennemgang (siden bygges i US8) -->
                 <td><a class="btn" th:href="@{/damage-reports/review/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}">Gennemgå</a></td>
             </tr>
             </tbody>
         </table>
     </section>
 
-    <!-- T5: biler med skader, der afventer udbedring -->
+    <!-- biler med skader, der afventer udbedring -->
     <section>
         <h2>Afventer udbedring</h2>
         <p class="text-muted" th:if="${#lists.isEmpty(damagedCars)}">Ingen biler afventer udbedring.</p>
@@ -97,6 +82,7 @@
         </table>
     </section>
 
+    <a th:href="@{/damage-and-repair}">Tilbage til medarbejdersiden</a>
 </main>
 
 </body>

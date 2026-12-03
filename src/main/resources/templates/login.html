@@ -4,44 +4,51 @@
   <meta charset="UTF-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>Login</title>
-  <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+  <link rel="stylesheet" th:href="@{/styles.css}" href="/styles.css">
+  <link rel="stylesheet" th:href="@{/login.css}" href="/login.css">
 </head>
 <body>
 
-<main>
-  <h1>Login</h1>
+<main class="login-container">
 
-  <p style="color: red;" th:if="${param.error != null}">
-    Forkert brugernavn eller kodeord.
-  </p>
+  <div class="card login-card">
 
-  <form action="/login" method="post" th:action="@{/login}">
+    <div class="card-body">
+      <h1 class="text-center">Login</h1>
 
-    <div>
-      <label for="username">Brugernavn</label>
-      <input id="username"
-             autocomplete="username"
-             name="username"
-             type="text"
-             required>
+      <p style="color: red;" th:if="${param.error != null}">
+        Forkert brugernavn eller kodeord.
+      </p>
+
+      <form action="/login" method="post" th:action="@{/login}">
+
+        <div>
+          <label for="username">Brugernavn</label>
+          <input id="username"
+                 name="username"
+                 type="text"
+                 autocomplete="username"
+                 required>
+        </div>
+
+        <div>
+          <label for="password">Kodeord</label>
+          <input id="password"
+                 name="password"
+                 type="password"
+                 autocomplete="current-password"
+                 required>
+        </div>
+
+        <button class="btn" type="submit">
+          Log ind
+        </button>
+
+      </form>
     </div>
 
-    <br>
+  </div>
 
-    <div>
-      <label for="password">Kodeord</label>
-      <input id="password"
-             autocomplete="current-password"
-             name="password"
-             type="password"
-             required>
-    </div>
-
-    <br>
-
-    <button type="submit">Log ind</button>
-
-  </form>
 </main>
 
 </body>
