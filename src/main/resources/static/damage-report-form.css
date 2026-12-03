@@ -1,0 +1,39 @@
+.damage-report {
+    max-width: 720px;
+}
+.damage-report fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.damage-report fieldset label {
+    display: block;
+}
+.damage-report .btn {
+    align-self: flex-start;
+}
+.damage-report form.card:hover {
+    transform: none;
+}
+
+.damage-report h1,
+.damage-report h2,
+.damage-report legend,
+.damage-report-heading {
+    font-weight: 700;
+}
+.damage-report legend,
+.damage-report-heading {
+    font-size: 1.15em;
+}
+
+.damage-report-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.damage-report-actions button[type="submit"] {
+    margin-inline-start: auto;
+}
