@@ -1,11 +1,6 @@
 package dk.kea.projekt3_gruppe_3.Controller;
 
-import dk.kea.projekt3_gruppe_3.Model.Car;
-import dk.kea.projekt3_gruppe_3.Model.CarStatus;
-import dk.kea.projekt3_gruppe_3.Model.Customer;
-import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
-import dk.kea.projekt3_gruppe_3.Model.SubscriptionType;
-import dk.kea.projekt3_gruppe_3.Model.User;
+import dk.kea.projekt3_gruppe_3.Model.*;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.CustomerRepository;
 import dk.kea.projekt3_gruppe_3.Service.RentalAgreementService;
@@ -56,6 +51,15 @@ public class RentalAgreementController {
         );
 
         return "rentalForm";
+    }
+
+    @PostMapping("/rental-agreements/update-statuses")
+    public String updateStatuses(HttpSession session) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION) {
+            return "redirect:/";
+        }
+        rentalAgreementService.updateRentedCarStatuses();
+        return "redirect:/data-registration?updated";
     }
 
     @PostMapping("/rental-agreements")
