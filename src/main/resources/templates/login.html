@@ -2,27 +2,27 @@
 <html lang="da">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>Login</title>
-  <link rel="stylesheet" href="/styles.css" th:href="@{/styles.css}">
+  <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
 
 <main>
   <h1>Login</h1>
 
-  <p th:if="${param.error != null}" style="color: red;">
+  <p style="color: red;" th:if="${param.error != null}">
     Forkert brugernavn eller kodeord.
   </p>
 
-  <form th:action="@{/login}" action="/login" method="post">
+  <form action="/login" method="post" th:action="@{/login}">
 
     <div>
       <label for="username">Brugernavn</label>
-      <input type="text"
-             id="username"
-             name="username"
+      <input id="username"
              autocomplete="username"
+             name="username"
+             type="text"
              required>
     </div>
 
@@ -30,10 +30,10 @@
 
     <div>
       <label for="password">Kodeord</label>
-      <input type="password"
-             id="password"
-             name="password"
+      <input id="password"
              autocomplete="current-password"
+             name="password"
+             type="password"
              required>
     </div>
 

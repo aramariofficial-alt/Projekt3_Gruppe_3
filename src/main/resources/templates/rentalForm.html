@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
 
     <title>Opret lejeaftale</title>
 
@@ -32,17 +32,17 @@
 
     <div class="create-box-form">
 
-        <p th:if="${error}" th:text="${error}" class="notice"></p>
+        <p class="notice" th:if="${error}" th:text="${error}"></p>
 
-        <form th:action="@{/rental-agreements}" method="post">
+        <form method="post" th:action="@{/rental-agreements}">
 
             <div>
                 <label for="vehicleNumber">Vælg bil</label>
                 <select id="vehicleNumber" name="vehicleNumber" required>
                     <option value="">Vælg en bil</option>
                     <option th:each="car : ${availableCars}"
-                            th:value="${car.vehicleNumber}"
-                            th:text="${car.brand + ' ' + car.model + ' - Bil nr. ' + car.vehicleNumber}">
+                            th:text="${car.brand + ' ' + car.model + ' - Bil nr. ' + car.vehicleNumber}"
+                            th:value="${car.vehicleNumber}">
                     </option>
                 </select>
             </div>
@@ -52,43 +52,43 @@
                 <select id="customerId" name="customerId" required>
                     <option value="">Vælg en kunde</option>
                     <option th:each="customer : ${customers}"
-                            th:value="${customer.customerId}"
-                            th:text="${customer.firstName + ' ' + customer.lastName}">
+                            th:text="${customer.firstName + ' ' + customer.lastName}"
+                            th:value="${customer.customerId}">
                     </option>
                 </select>
             </div>
 
             <div>
                 <label for="pickupLocation">Afhentningssted</label>
-                <input type="text"
-                       id="pickupLocation"
+                <input id="pickupLocation"
                        name="pickupLocation"
+                       type="text"
                        required>
             </div>
 
             <div>
                 <label for="startDate">Startdato</label>
-                <input type="date"
-                       id="startDate"
+                <input id="startDate"
                        name="startDate"
+                       type="date"
                        required>
             </div>
 
             <div>
                 <label for="endDate">Slutdato</label>
-                <input type="date"
-                       id="endDate"
+                <input id="endDate"
                        name="endDate"
+                       type="date"
                        required>
             </div>
 
             <div>
                 <label for="monthlyPrice">Månedlig pris (kr.)</label>
-                <input type="number"
-                       id="monthlyPrice"
-                       name="monthlyPrice"
+                <input id="monthlyPrice"
                        min="0"
+                       name="monthlyPrice"
                        step="0.01"
+                       type="number"
                        required>
             </div>
 
@@ -99,18 +99,18 @@
                         required>
                     <option value="">Vælg abonnementstype</option>
                     <option th:each="type : ${subscriptionTypes}"
-                            th:value="${type}"
-                            th:text="${type}">
+                            th:text="${type}"
+                            th:value="${type}">
                     </option>
                 </select>
             </div>
 
             <div class="button-group">
-                <button type="submit" class="btn">
+                <button class="btn" type="submit">
                     Opret lejeaftale
                 </button>
 
-                <a th:href="@{/data-registration}" class="btn btn-light">
+                <a class="btn btn-light" th:href="@{/data-registration}">
                     Annuller
                 </a>
             </div>

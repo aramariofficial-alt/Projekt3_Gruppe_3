@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -105,5 +106,43 @@ public class RentalAgreementController {
         rentalAgreementService.registerReturn(agreementId);
 
         return "redirect:/data-registration";
+    }
+
+    @GetMapping("/show-rental-agreements")
+    public String showAllAgreements(Model model) {
+        model.addAttribute("agreements", rentalAgreementService.getAllAgreements());
+        return "show-rental-agreements";
+    }
+
+    @GetMapping("/rental-agreements/{id}/edit")
+    public String updateAgreement(@PathVariable int id, Model model) {
+        model.addAttribute("agreement", rentalAgreementService.getAgreementById(id));
+        model.addAttribute("subscriptionTypes", SubscriptionType.values());
+        return "edit-agreement";
+    }
+
+    @PostMapping("/rental-agreements/{id}/edit")
+    public String updateAgreement(@PathVariable int id,
+                                  @RequestParam String pickupLocation,
+                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+                                  @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+                                  @RequestParam double monthlyPrice,
+                                  @RequestParam SubscriptionType subscriptionType) {
+
+        RentalAgreement agreement = rentalAgreementService.getAgreementById(id);
+        agreement.setPickupLocation(pickupLocation);
+        agreement.setStartDate(startDate);
+        agreement.setEndDate(endDate);
+        agreement.setMonthlyPrice(monthlyPrice);
+        agreement.setSubscriptionType(subscriptionType);
+
+        return "redirect:/show-rental-agreements";
+    }
+
+    @PostMapping("/rental-agreements/{id}/delete")
+    public String deleteAgreeement(@PathVariable int id) {
+        rentalAgreementService.deleteAgreement(id);
+
+        return "redirect:/show-rental-agreements";
     }
 }

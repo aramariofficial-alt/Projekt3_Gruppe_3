@@ -330,3 +330,34 @@ footer {
     border-top: 1px solid var(--border);
 }
 
+
+/* 9. STATUSTABEL – bilbestand fordelt på status (forretningsudvikler-dashboard) */
+.status-table {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+    background: #fff;
+}
+.status-table th,
+.status-table td {
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+/* Antal-kolonnen højrestilles, så tallene står under hinanden */
+.status-table th:last-child,
+.status-table td:last-child {
+    text-align: right;
+}
+.status-table tfoot td {
+    font-weight: bold;
+}
+
+/* Datovælger i kortet "Forventede tilbageleveringer" */
+.date-input {
+    display: block;
+    width: 100%;
+    margin: 6px 0 10px;
+    padding: 6px;
+    font: inherit;
+}
