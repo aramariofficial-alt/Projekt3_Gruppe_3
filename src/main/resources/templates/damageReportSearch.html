@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find skadesrapporter</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main class="container section stack">
+    <h1>Find skadesrapporter</h1>
+
+    <form class="card create-box-form" method="get" th:action="@{/damage-reports/search}">
+        <label for="vehicleNumber">Vognnummer</label>
+        <input id="vehicleNumber" name="vehicleNumber" type="number"
+               min="1" required th:value="${vehicleNumber}">
+        <button class="btn" type="submit">Søg</button>
+    </form>
+
+    <p class="notice" role="alert" th:if="${error}" th:text="${error}"></p>
+
+    <section class="stack" th:if="${car != null}">
+        <h2>[[${car.brand}]] [[${car.model}]] · Vognnummer [[${car.vehicleNumber}]]</h2>
+
+        <p th:if="${#lists.isEmpty(reports)}">Der er ingen skadesrapporter for denne bil.</p>
+
+        <article class="card card-body" th:each="report : ${reports}">
+            <h3>Rapport [[${report.reportId}]]</h3>
+            <p>Dato: [[${report.reportDate}]]</p>
+
+            <p th:if="${#lists.isEmpty(report.damages)}">Ingen skader registreret.</p>
+            <ul th:unless="${#lists.isEmpty(report.damages)}">
+                <li th:each="damage : ${report.damages}">
+                    [[${damage.description}]] · [[${damage.price}]] kr.
+                </li>
+            </ul>
+
+            <p><strong>Samlet skadepris:</strong> [[${report.totalPrice}]] kr.</p>
+        </article>
+    </section>
+
+    <a th:href="@{/damage-and-repair}">Tilbage til medarbejdersiden</a>
+</main>
+</body>
+</html>
