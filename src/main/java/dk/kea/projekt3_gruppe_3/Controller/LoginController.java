@@ -25,8 +25,8 @@ public class LoginController {
 
     @PostMapping("/login")
     public String getRole(@RequestParam String username,
-                        @RequestParam String password,
-                        HttpSession session) {
+                          @RequestParam String password,
+                          HttpSession session) {
 
         session.removeAttribute("role");
         session.removeAttribute("loggedInUser");
@@ -58,12 +58,21 @@ public class LoginController {
     @GetMapping("/data-registration")
     public String dataRegistration(
             @RequestParam(required = false) String success,
-            Model model) {
+            @RequestParam(required = false) String updated,
+            Model model,
+            HttpSession session) {
+
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION) {
+            return "redirect:/";
+        }
 
         if (success != null) {
             model.addAttribute("success", true);
         }
 
+        if (updated != null) {
+            model.addAttribute("updated", true);
+        }
         return "dataEmployee";
     }
 

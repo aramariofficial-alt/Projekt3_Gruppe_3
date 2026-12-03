@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-l
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -13,20 +12,22 @@ l
 
 <body>
 
-<div th:if="${success}" class="success-popup" id="successPopup">
+<!-- OK er et link til siden uden ?success/?updated, så popup'en ikke vises igen -->
+<div th:if="${success}" class="success-popup">
     <div class="success-popup-content">
         <h2>✓ Lejeaftale oprettet!</h2>
         <p>Lejeaftalen er blevet gemt</p>
-        <button onclick="closePopup()" class="btn">OK</button>
+        <a class="btn" th:href="@{/data-registration}">OK</a>
     </div>
 </div>
 
-<script>
-    function closePopup() {
-        document.getElementById("successPopup").style.display = "none";
-    }
-</script>
-
+<div th:if="${updated}" class="success-popup">
+    <div class="success-popup-content">
+        <h2>✓ Bilstatus opdateret!</h2>
+        <p>Biler med en aktiv lejeaftale står nu som udlejet</p>
+        <a class="btn" th:href="@{/data-registration}">OK</a>
+    </div>
+</div>
 <!-- HEADER -->
 <header>
     <div class="container">
@@ -47,7 +48,6 @@ l
             <p>
                 Velkommen. God arbejdslyst
             </p>
-            </a>
         </div>
 
     </div>
@@ -60,8 +60,10 @@ l
         <div>
         </div>
 
-        <p class="text-muted text-small">
-        </p>
+        <!-- Opdaterer bilstatus: biler med en aktiv lejeaftale sættes til RENTED -->
+        <form method="post" th:action="@{/rental-agreements/update-statuses}">
+            <button type="submit" class="btn btn-icon" title="Opdater bilstatus" aria-label="Opdater bilstatus">↻</button>
+        </form>
     </div>
 
     <div class="grid-3">
