@@ -150,7 +150,7 @@ public class RentalAgreementController {
         agreement.setEndDate(endDate);
         agreement.setMonthlyPrice(monthlyPrice);
         agreement.setSubscriptionType(subscriptionType);
-
+        rentalAgreementService.updateAgreement(agreement);
         return "redirect:/show-rental-agreements";
     }
 

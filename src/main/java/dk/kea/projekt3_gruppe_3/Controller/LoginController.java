@@ -83,6 +83,6 @@ public class LoginController {
 
     @GetMapping("/business-developer")
     public String businessDeveloper() {
-        return "redirect:/dashboard/forretningsudvikler";
+        return "redirect:/dashboard/business-developer";
     }
 }

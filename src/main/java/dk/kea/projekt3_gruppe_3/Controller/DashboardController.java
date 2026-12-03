@@ -8,12 +8,14 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.util.Map;
 
 @Controller
+@RequestMapping("/dashboard")
 public class DashboardController {
     private final DashboardService dashboardService;
 
@@ -21,12 +23,12 @@ public class DashboardController {
         this.dashboardService = dashboardService;
     }
 
-    @GetMapping("/dashboard/dataregistration")
+    @GetMapping("/dataregistration")
     public String showDataRegistration() {
         return "dataEmployee";
     }
 
-    @GetMapping("/dashboard/forretningsudvikler")
+    @GetMapping("/business-developer")
     public String showDashboard(
             Model model,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,

@@ -80,7 +80,7 @@
                 <p class="stat-value" th:text="${expectedReturns}"></p>
 
                 <!-- Datovælger: sender ?date=ÅÅÅÅ-MM-DD til DashboardController -->
-                <form method="get" th:action="@{/dashboard/forretningsudvikler}">
+                <form method="get" th:action="@{/dashboard/business-developer}">
                     <label class="text-small text-muted" for="date">Vælg dato</label>
                     <input id="date" class="date-input" name="date"
                            th:value="${selectedDate}"
