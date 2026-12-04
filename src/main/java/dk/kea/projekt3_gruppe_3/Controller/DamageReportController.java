@@ -14,6 +14,8 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/damage-reports")
 public class DamageReportController {
@@ -34,7 +36,7 @@ public class DamageReportController {
 
     //åbner skadesformularen for en bestemt bil
     @GetMapping("/review/{vehicleNumber}")
-    public String showDamageReportForm(@PathVariable("vehicleNumber") int vehicleNumber, Model model) {
+    public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
         Car car = damageReportService.findCar(vehicleNumber);
 
         if (car == null) {
@@ -90,7 +92,7 @@ public class DamageReportController {
 
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
-            @PathVariable("vehicleNumber") int vehicleNumber,
+            @PathVariable int vehicleNumber,
             @RequestParam(value = "agreementId", required = false) Integer agreementId,
             @RequestParam MultiValueMap<String, String> fields,
             HttpSession session,
@@ -101,8 +103,8 @@ public class DamageReportController {
             return "redirect:/";
         }
 
-        var descriptions = fields.get("description");
-        var prices = fields.get("price");
+        List<String> descriptions = fields.get("description");
+        List<String> prices = fields.get("price");
 
         if (fields.containsKey("addDamage")) {
             keepDamageFields(model, agreementId, fields, 1);
@@ -126,8 +128,8 @@ public class DamageReportController {
 
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
-        var descriptions = fields.getOrDefault("description", java.util.List.of());
-        var prices = fields.getOrDefault("price", java.util.List.of());
+        List<String> descriptions = fields.getOrDefault("description", List.of());
+        List<String> prices = fields.getOrDefault("price", List.of());
 
         model.addAttribute("selectedAgreementId", agreementId);
         model.addAttribute("descriptions", descriptions);
