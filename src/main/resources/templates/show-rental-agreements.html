@@ -24,6 +24,12 @@
             max-height: 400px;
             overflow-y: auto;
         }
+        .table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #efece7;
+        }
     </style>
 </head>
 
@@ -86,8 +92,7 @@
 
     <!-- UDLØBNE AFTALER DER IKKE ER TILBAGELEVERET -->
     <section>
-        <h2>Afventer tilbagelevering</h2>
-        <p class="text-muted" th:if="${#lists.isEmpty(endedAgreements)}">Ingen udløbne aftaler afventer tilbagelevering.</p>
+        <h2>Afsluttede Lejeaftaler</h2>
         <div class="table-wrapper">
         <table class="table" th:unless="${#lists.isEmpty(endedAgreements)}">
             <thead>
@@ -99,6 +104,7 @@
                 <th>Slutdato</th>
                 <th>Pris/md</th>
                 <th>Abonnement</th>
+                <th>Status</th>
                 <th>Handling</th>
             </tr>
             </thead>
@@ -111,6 +117,7 @@
                 <td th:text="${agreement.endDate}"></td>
                 <td th:text="${agreement.monthlyPrice}"></td>
                 <td th:text="${agreement.subscriptionType}"></td>
+                <td th:text="${agreement.returned ? 'Tilbageleveret' : 'Ikke tilbageleveret'}"></td>
                 <td>
                     <a class="btn" th:href="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}">Rediger</a>
                     <form th:action="@{/rental-agreements/{id}/delete(id=${agreement.agreementId})}" method="post" style="display:inline">
