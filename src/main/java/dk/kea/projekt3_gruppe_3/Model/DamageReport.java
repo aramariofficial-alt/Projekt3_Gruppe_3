@@ -8,7 +8,7 @@ public class DamageReport {
     private int reportId;
     private RentalAgreement rentalAgreement;
     private LocalDate reportDate;
-    private List<Damage> damages;
+    private List<Damage> damages = new ArrayList<>();
     private User createdBy;
 
     public DamageReport(int reportId, RentalAgreement rentalAgreement, LocalDate reportDate, User createdBy) {
@@ -16,13 +16,13 @@ public class DamageReport {
         this.rentalAgreement = rentalAgreement;
         this.reportDate = reportDate;
         this.createdBy = createdBy;
-        this.damages = new ArrayList<>();
     }
 
     public void addDamage(Damage damage) {
         damages.add(damage);
     }
 
+    // Lægger priserne for alle skader i rapporten sammen.
     public double getTotalPrice() {
         double total = 0;
         for (Damage damage : damages) {

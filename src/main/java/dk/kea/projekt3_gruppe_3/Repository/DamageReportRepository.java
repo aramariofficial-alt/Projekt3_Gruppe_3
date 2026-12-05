@@ -16,10 +16,12 @@ public class DamageReportRepository {
 
     private final DataSource dataSource;
 
+    // Modtager datakilden.
     public DamageReportRepository(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 
+    // Gemmer rapporten og returnerer dens nye ID.
     public int saveReport(DamageReport damageReport) {
         String sql = "INSERT INTO damage_report (agreement_id, created_by, report_date) VALUES (?, ?, ?)";
 
@@ -32,13 +34,12 @@ public class DamageReportRepository {
 
             statement.executeUpdate();
 
-            ResultSet keys = statement.getGeneratedKeys();
-            if (keys.next()) {
-                return keys.getInt(1);
+            try (ResultSet keys = statement.getGeneratedKeys()) {  //getGeneratedKeys() er en Java-metode, der henter det ID, som databasen lige har givet den nye skadesrapport.
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+                throw new RuntimeException("Intet id genereret");
             }
-            throw new RuntimeException("Intet id genereret");
-
-
         } catch (SQLException e) {
             throw new RuntimeException("Error saving damage report");
         } finally {
@@ -46,8 +47,7 @@ public class DamageReportRepository {
         }
     }
 
-
-
+    // Gemmer en skade på den angivne rapport.
     public void saveDamage(int reportId, Damage damage) {
         String sql = "INSERT INTO damage (report_id, description, price) VALUES (?, ?, ?)";
         Connection connection = DataSourceUtils.getConnection(dataSource);
@@ -65,7 +65,7 @@ public class DamageReportRepository {
         }
     }
 
-
+    // Henter rapporten og dens skader ud fra lejeaftalens ID.
     public DamageReport findByAgreementId(int agreementId) {
         String sql = "SELECT report_id, report_date FROM damage_report WHERE agreement_id = ?";
         Connection connection = DataSourceUtils.getConnection(dataSource);
@@ -99,6 +99,7 @@ public class DamageReportRepository {
         }
     }
 
+    // Finder lejeaftalens ID ud fra rapportens ID.
     public int findAgreementIdByReportId(int reportId) {
         String sql = "SELECT agreement_id FROM damage_report WHERE report_id = ?";
 
@@ -107,14 +108,12 @@ public class DamageReportRepository {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, reportId);
 
-            ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                return resultSet.getInt("agreement_id");
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("agreement_id");
+                }
+                throw new RuntimeException("Skadesrapport blev ikke fundet");
             }
-
-            throw new RuntimeException("Skadesrapport blev ikke fundet");
-
         } catch (SQLException e) {
             throw new RuntimeException("Fejl ved søgning efter lejeaftale", e);
         } finally {
@@ -122,6 +121,7 @@ public class DamageReportRepository {
         }
     }
 
+    // Henter rapportens skader og føjer dem til rapporten.
     private void loadDamages(Connection connection, DamageReport report) throws SQLException {
         String sql = """
             SELECT damage_id, description, price
