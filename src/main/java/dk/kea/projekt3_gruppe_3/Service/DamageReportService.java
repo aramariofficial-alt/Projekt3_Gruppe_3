@@ -1,18 +1,22 @@
 package dk.kea.projekt3_gruppe_3.Service;
 
-import dk.kea.projekt3_gruppe_3.Model.*;
-import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
+import dk.kea.projekt3_gruppe_3.Model.Car;
+import dk.kea.projekt3_gruppe_3.Model.CarStatus;
+import dk.kea.projekt3_gruppe_3.Model.Damage;
+import dk.kea.projekt3_gruppe_3.Model.DamageReport;
+import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
+import dk.kea.projekt3_gruppe_3.Model.User;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.DamageReportRepository;
+import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
-import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
+
 import java.time.LocalDate;
-import java.util.List;
-import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
+
 @Service
 public class DamageReportService {
 
@@ -20,27 +24,29 @@ public class DamageReportService {
     private final DamageReportRepository damageReportRepository;
     private final RentalAgreementRepository rentalAgreementRepository;
 
+    // Modtager de repositories, som servicen bruger.
     public DamageReportService(CarRepository carRepository, DamageReportRepository damageReportRepository, RentalAgreementRepository rentalAgreementRepository) {
         this.carRepository = carRepository;
         this.damageReportRepository = damageReportRepository;
         this.rentalAgreementRepository = rentalAgreementRepository;
     }
 
-    // Finder biler der er returneret og mangler gennemgang
+    // Henter returnerede biler, der venter på gennemgang.
     public List<Car> getReturnedCars() {
         return carRepository.findByStatus(CarStatus.RETURNED);
     }
 
-    // Finder biler med skader som mangler at blive fixet
+    // Henter skadede biler, der venter på reparation.
     public List<Car> getDamagedCars() {
         return carRepository.findByStatus(CarStatus.DAMAGED);
     }
 
+    // Finder en bil ud fra dens vognnummer.
     public Car findCar(int vehicleNumber) {
         return carRepository.findById(vehicleNumber);
     }
 
-    //gemmer én skadesrapport og alle de skader, der hører til den
+    // Gemmer rapporten og dens skader i samme transaktion.
     @Transactional
     public int createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
@@ -51,6 +57,8 @@ public class DamageReportService {
 
         return reportId;
     }
+
+    // Tilføjer en skade til en eksisterende rapport for en returneret bil.
     public void registerDamage(int reportId, Damage damage) {
 
         // Finder lejeaftalens ID ud fra skadesrapportens ID
@@ -77,36 +85,43 @@ public class DamageReportService {
         damageReportRepository.saveDamage(reportId, damage);
     }
 
+    // Henter alle lejeaftaler for bilen.
     public List<RentalAgreement> getAgreementsForCar(int vehicleNumber) {
         return rentalAgreementRepository.findByVehicleNumber(vehicleNumber);
     }
 
+    // Validerer formularen og gemmer en ny skadesrapport.
     @Transactional
-    public void registerDamageReport(int vehicleNumber, int agreementId,
-                                     List<String> descriptions, List<String> prices, User employee) {
-        RentalAgreement selectedAgreement = null;
+    public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
 
-        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
-            if (agreement.getAgreementId() == agreementId) {
-                selectedAgreement = agreement;
-                break;
-            }
-        }
-
-        if (selectedAgreement == null) {
-            throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
-        }
-
+        RentalAgreement agreement = findAgreementForCar(vehicleNumber, agreementId);
         if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
+
             throw new IllegalArgumentException("Udfyld beskrivelse og pris for hver skade.");
         }
 
-        DamageReport report = new DamageReport(0, selectedAgreement, LocalDate.now(), employee);
+        DamageReport report = new DamageReport(0, agreement, LocalDate.now(), employee);
+        addDamagesFromForm(report, descriptions, prices);
+        createDamageReport(report);
+    }
 
+    // Finder den valgte lejeaftale blandt bilens aftaler.
+    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            if (agreement.getAgreementId() == agreementId) {
+                return agreement;
+            }
+        }
+        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
+    }
+
+    // Validerer formularens skaderækker og føjer skaderne til rapporten.
+    private void addDamagesFromForm(DamageReport report, List<String> descriptions, List<String> prices) {
         for (int i = 0; i < descriptions.size(); i++) {
             String description = descriptions.get(i).trim();
             String priceText = prices.get(i).trim();
 
+            // Formularen kan indeholde ekstra rækker, der ikke er udfyldt.
             if (description.isEmpty() && priceText.isEmpty()) {
                 continue;
             }
@@ -129,9 +144,9 @@ public class DamageReportService {
         if (report.getDamages().isEmpty()) {
             throw new IllegalArgumentException("Udfyld mindst én skade.");
         }
-
-        createDamageReport(report);
     }
+
+    // Henter bilens skadesrapporter med de nyeste først.
     public List<DamageReport> getReportsForCar(int vehicleNumber) {
         List<DamageReport> reports = new ArrayList<>();
 

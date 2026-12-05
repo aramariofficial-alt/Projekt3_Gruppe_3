@@ -76,8 +76,8 @@ public class CustomerRepository {
             while (resultSet.next()) {
                 customers.add(mapRowToCustomer(resultSet));
             }
-
             return customers;
+
         } catch (SQLException e) {
             throw new RuntimeException("Kunne ikke hente kunderne", e);
         } finally {
