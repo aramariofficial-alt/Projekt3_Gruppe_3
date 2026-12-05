@@ -17,16 +17,19 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 @Controller
+
+// Samler ruterne til skadesrapporter.
 @RequestMapping("/damage-reports")
 public class DamageReportController {
 
     private final DamageReportService damageReportService;
 
+    // Modtager servicen til skadesrapporter.
     public DamageReportController(DamageReportService damageReportService) {
         this.damageReportService = damageReportService;
     }
 
-    // henter biler gennem DamageReportService og sender dem til Thymeleaf
+    // Viser returnerede og skadede biler.
     @GetMapping("/returned-cars")
     public String showReturnedCars(Model model) {
         model.addAttribute("returnedCars", damageReportService.getReturnedCars());
@@ -34,7 +37,7 @@ public class DamageReportController {
         return "returned-cars";
     }
 
-    //åbner skadesformularen for en bestemt bil
+    // Åbner skadesformularen for den valgte bil.
     @GetMapping("/review/{vehicleNumber}")
     public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
         Car car = damageReportService.findCar(vehicleNumber);
@@ -52,6 +55,7 @@ public class DamageReportController {
         return "damageReportForm";
     }
 
+    // Viser formularen med de returnerede biler.
     @GetMapping("/new")
     public String startDamageReport(Model model) {
         model.addAttribute("returnedCars", damageReportService.getReturnedCars());
@@ -60,6 +64,7 @@ public class DamageReportController {
 
     }
 
+    // Søger efter bilens skadesrapporter.
     @GetMapping("/search")
     public String searchDamageReports(
             @RequestParam(value = "vehicleNumber", required = false) Integer vehicleNumber,
@@ -90,6 +95,7 @@ public class DamageReportController {
 
 
 
+    // Tilføjer en formularrække eller gemmer rapporten.
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable int vehicleNumber,
@@ -103,9 +109,6 @@ public class DamageReportController {
             return "redirect:/";
         }
 
-        List<String> descriptions = fields.get("description");
-        List<String> prices = fields.get("price");
-
         if (fields.containsKey("addDamage")) {
             keepDamageFields(model, agreementId, fields, 1);
             return showDamageReportForm(vehicleNumber, model);
@@ -115,6 +118,8 @@ public class DamageReportController {
             if (agreementId == null) {
                 throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
             }
+            List<String> descriptions = fields.get("description");
+            List<String> prices = fields.get("price");
             damageReportService.registerDamageReport(
                     vehicleNumber, agreementId, descriptions, prices, employee);
         } catch (IllegalArgumentException e) {
@@ -126,6 +131,7 @@ public class DamageReportController {
         return "redirect:/damage-reports/returned-cars";
     }
 
+    // Bevarer indtastningerne, når formularen vises igen.
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
         List<String> descriptions = fields.getOrDefault("description", List.of());
