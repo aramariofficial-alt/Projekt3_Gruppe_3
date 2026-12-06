@@ -37,24 +37,6 @@ public class DamageReportController {
         return "returned-cars";
     }
 
-    // Åbner skadesformularen for den valgte bil.
-    @GetMapping("/review/{vehicleNumber}")
-    public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
-        Car car = damageReportService.findCar(vehicleNumber);
-
-        if (car == null) {
-            return "redirect:/damage-reports/returned-cars";
-        }
-
-        if (!model.containsAttribute("damageRowCount")) {
-            model.addAttribute("damageRowCount", 2);
-        }
-        model.addAttribute("car", car);
-        model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
-
-        return "damageReportForm";
-    }
-
     // Søger efter bilens skadesrapporter.
     @GetMapping("/search")
     public String searchDamageReports(
@@ -84,6 +66,23 @@ public class DamageReportController {
         return "damageReportSearch";
     }
 
+    // Åbner skadesformularen for den valgte bil.
+    @GetMapping("/review/{vehicleNumber}")
+    public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
+        Car car = damageReportService.findCar(vehicleNumber);
+
+        if (car == null) {
+            return "redirect:/damage-reports/returned-cars";
+        }
+
+        if (!model.containsAttribute("damageRowCount")) {
+            model.addAttribute("damageRowCount", 2);
+        }
+        model.addAttribute("car", car);
+        model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
+
+        return "damageReportForm";
+    }
 
     // Tilføjer en formularrække eller gemmer rapporten.
     @PostMapping("/review/{vehicleNumber}")
