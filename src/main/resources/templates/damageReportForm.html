@@ -2,39 +2,21 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Registrer skade</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
     <link rel="stylesheet" th:href="@{/damage-report-form.css}">
 </head>
 
 
-
 <body>
 <main class="container section stack damage-report">
     <h1>Registrer skade</h1>
 
-    <section th:if="${car == null}">
-        <h2>Vælg en bil</h2>
-
-        <p th:if="${#lists.isEmpty(returnedCars)}">
-            Der er ingen tilbageleverede biler.
-        </p>
-
-        <ul th:unless="${#lists.isEmpty(returnedCars)}">
-            <li th:each="option : ${returnedCars}">
-                <a th:href="@{/damage-reports/review/{vehicleNumber}(vehicleNumber=${option.vehicleNumber})}"
-                   th:text="${'Bil ' + option.vehicleNumber + ' · ' + option.brand + ' ' + option.model}">
-                    Vælg bil
-                </a>
-            </li>
-        </ul>
-    </section>
-
-    <section class="stack" th:if="${car != null}">
+    <section class="stack">
         <p class="notice" th:text="${car.brand + ' ' + car.model + ' · Vognnummer ' + car.vehicleNumber}"></p>
 
-        <p class="notice" th:if="${error}" th:text="${error}" role="alert"></p>
+        <p class="notice" role="alert" th:if="${error}" th:text="${error}"></p>
 
         <p th:if="${#lists.isEmpty(agreements)}">
             Der er ingen lejeaftaler for denne bil.
