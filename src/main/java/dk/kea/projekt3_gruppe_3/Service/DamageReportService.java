@@ -101,22 +101,7 @@ public class DamageReportService {
         }
 
         DamageReport report = new DamageReport(0, agreement, LocalDate.now(), employee);
-        addDamagesFromForm(report, descriptions, prices);
-        createDamageReport(report);
-    }
 
-    // Finder den valgte lejeaftale blandt bilens aftaler.
-    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
-        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
-            if (agreement.getAgreementId() == agreementId) {
-                return agreement;
-            }
-        }
-        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
-    }
-
-    // Validerer formularens skaderækker og føjer skaderne til rapporten.
-    private void addDamagesFromForm(DamageReport report, List<String> descriptions, List<String> prices) {
         for (int i = 0; i < descriptions.size(); i++) {
             String description = descriptions.get(i).trim();
             String priceText = prices.get(i).trim();
@@ -125,8 +110,8 @@ public class DamageReportService {
             if (description.isEmpty() && priceText.isEmpty()) {
                 continue;
             }
-
             String error = "Indtast en beskrivelse og en gyldig pris for skade " + (i + 1) + ".";
+
             double price;
             try {
                 price = Double.parseDouble(priceText);
@@ -144,6 +129,18 @@ public class DamageReportService {
         if (report.getDamages().isEmpty()) {
             throw new IllegalArgumentException("Udfyld mindst én skade.");
         }
+
+        createDamageReport(report);
+    }
+
+    // Finder den valgte lejeaftale blandt bilens aftaler.
+    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            if (agreement.getAgreementId() == agreementId) {
+                return agreement;
+            }
+        }
+        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
     }
 
     // Henter bilens skadesrapporter med de nyeste først.

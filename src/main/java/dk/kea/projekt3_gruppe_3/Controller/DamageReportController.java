@@ -94,7 +94,6 @@ public class DamageReportController {
     }
 
 
-
     // Tilføjer en formularrække eller gemmer rapporten.
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
