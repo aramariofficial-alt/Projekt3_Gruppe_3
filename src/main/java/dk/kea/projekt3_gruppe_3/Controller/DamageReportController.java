@@ -55,15 +55,6 @@ public class DamageReportController {
         return "damageReportForm";
     }
 
-    // Viser formularen med de returnerede biler.
-    @GetMapping("/new")
-    public String startDamageReport(Model model) {
-        model.addAttribute("returnedCars", damageReportService.getReturnedCars());
-        return "damageReportForm";
-
-
-    }
-
     // Søger efter bilens skadesrapporter.
     @GetMapping("/search")
     public String searchDamageReports(
@@ -92,7 +83,6 @@ public class DamageReportController {
 
         return "damageReportSearch";
     }
-
 
 
     // Tilføjer en formularrække eller gemmer rapporten.
