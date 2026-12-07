@@ -58,33 +58,6 @@ public class DamageReportService {
         return reportId;
     }
 
-    // Tilføjer en skade til en eksisterende rapport for en returneret bil.
-    public void registerDamage(int reportId, Damage damage) {
-
-        // Finder lejeaftalens ID ud fra skadesrapportens ID
-        int agreementId = damageReportRepository.findAgreementIdByReportId(reportId);
-
-        // Finder lejeaftalen
-        RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
-
-        if (agreement == null) {
-            throw new RuntimeException("Lejeaftalen blev ikke fundet");
-        }
-
-        // Finder bilens aktuelle status
-        Car car = agreement.getCar();
-
-        // Kontrollerer om bilen er RETURNED
-        if (car.getStatus() != CarStatus.RETURNED) {
-            throw new IllegalStateException(
-                    "Der kan kun registreres skader på biler med status RETURNED"
-            );
-        }
-
-        // Gemmer skaden, hvis bilen har den korrekte status
-        damageReportRepository.saveDamage(reportId, damage);
-    }
-
     // Henter alle lejeaftaler for bilen.
     public List<RentalAgreement> getAgreementsForCar(int vehicleNumber) {
         return rentalAgreementRepository.findByVehicleNumber(vehicleNumber);
@@ -101,29 +74,7 @@ public class DamageReportService {
         }
 
         DamageReport report = new DamageReport(0, agreement, LocalDate.now(), employee);
-        addDamagesFromForm(report, descriptions, prices);
-        createDamageReport(report);
 
-        // Bilen er gennemgået: skadet hvis der er skader, ellers klar til transport
-        if (report.getDamages().isEmpty()) {
-            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
-        } else {
-            carRepository.updateStatus(vehicleNumber, CarStatus.DAMAGED);
-        }
-    }
-
-    // Finder den valgte lejeaftale blandt bilens aftaler.
-    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
-        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
-            if (agreement.getAgreementId() == agreementId) {
-                return agreement;
-            }
-        }
-        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
-    }
-
-    // Validerer formularens skaderækker og føjer skaderne til rapporten.
-    private void addDamagesFromForm(DamageReport report, List<String> descriptions, List<String> prices) {
         for (int i = 0; i < descriptions.size(); i++) {
             String description = descriptions.get(i).trim();
             String priceText = prices.get(i).trim();
@@ -151,6 +102,25 @@ public class DamageReportService {
         if (report.getDamages().isEmpty()) {
             throw new IllegalArgumentException("Udfyld mindst én skade.");
         }
+
+        createDamageReport(report);
+
+        // Bilen er gennemgået: skadet hvis der er skader, ellers klar til transport
+        if (report.getDamages().isEmpty()) {
+            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
+        } else {
+            carRepository.updateStatus(vehicleNumber, CarStatus.DAMAGED);
+        }
+    }
+
+    // Finder den valgte lejeaftale blandt bilens aftaler.
+    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            if (agreement.getAgreementId() == agreementId) {
+                return agreement;
+            }
+        }
+        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
     }
 
     // Henter bilens skadesrapporter med de nyeste først.
@@ -163,7 +133,7 @@ public class DamageReportService {
 
             if (report != null) {
                 reports.add(report);
-            }
+            }   
         }
 
         reports.sort(Comparator.comparing(DamageReport::getReportDate).reversed());
