@@ -124,8 +124,7 @@ public class DamageReportController {
             }
             List<String> descriptions = fields.get("description");
             List<String> prices = fields.get("price");
-            damageReportService.registerDamageReport(
-                    vehicleNumber, agreementId, descriptions, prices, employee);
+            damageReportService.registerDamageReport(vehicleNumber, agreementId, descriptions, prices, employee);
         } catch (IllegalArgumentException e) {
             keepDamageFields(model, agreementId, fields, 0);
             model.addAttribute("error", e.getMessage());
@@ -138,6 +137,7 @@ public class DamageReportController {
     // Bevarer indtastningerne, når formularen vises igen.
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
+
         List<String> descriptions = fields.getOrDefault("description", List.of());
         List<String> prices = fields.getOrDefault("price", List.of());
 

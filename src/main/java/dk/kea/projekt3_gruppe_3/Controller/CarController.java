@@ -1,4 +1,57 @@
 package dk.kea.projekt3_gruppe_3.Controller;
 
+import dk.kea.projekt3_gruppe_3.Model.Car;
+import dk.kea.projekt3_gruppe_3.Model.CarStatus;
+import dk.kea.projekt3_gruppe_3.Model.Role;
+import dk.kea.projekt3_gruppe_3.Service.CarService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+@RequestMapping("/cars")
 public class CarController {
+
+    private final CarService carService;
+
+    public CarController(CarService carService) {
+        this.carService = carService;
+    }
+
+    @GetMapping("/new")
+    public String showCreateCarForm(HttpSession httpSession) {
+        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION) {
+            return "redirect:/";
+        }
+        return "carForm";
+    }
+
+    // Opretter en ny bil ud fra formularen
+    @PostMapping
+    public String createCar(@RequestParam("chassisNumber") String chassisNumber,
+                            @RequestParam("brand") String brand,
+                            @RequestParam("model") String model,
+                            @RequestParam("color") String color,
+                            HttpSession httpSession,
+                            Model modelAttributes) {
+        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION) {
+            return "redirect:/";
+        }
+
+        // Vognnummer 0: databasen laver det rigtige (AUTO_INCREMENT)
+        Car car = new Car(0, chassisNumber, brand, model, color, CarStatus.AVAILABLE);
+
+        try {
+            carService.createCar(car);
+        } catch (IllegalArgumentException e) {
+            modelAttributes.addAttribute("error", e.getMessage());
+            return "carForm";
+        }
+
+        return "redirect:/data-registration";
+    }
 }

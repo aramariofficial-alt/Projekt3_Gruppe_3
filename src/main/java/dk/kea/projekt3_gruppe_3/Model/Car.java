@@ -61,9 +61,6 @@ public class Car {
         this.brand = brand;
     }
 
-    public void setChasisNumber(String chasisNumber) {
-        this.chassisNumber = chasisNumber;
-    }
 
     public void setModel(String model) {
         this.model = model;

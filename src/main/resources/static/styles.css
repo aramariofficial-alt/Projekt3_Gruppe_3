@@ -258,6 +258,13 @@ header a {
     width: 100%;
     margin: 0 auto;
 }
+/* Formen er 500px bred og centreret, så labels og felter starter samme sted */
+.create-box-form form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
 .create-box-form form div {
     display: flex;
     flex-direction: column;
@@ -265,7 +272,6 @@ header a {
 }
 
 .create-box-form input {
-    align-self: center;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -276,7 +282,6 @@ header a {
     margin-bottom: 10px;
 }
 .create-box-form select {
-    align-self: center;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
