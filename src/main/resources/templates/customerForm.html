@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+
+    <title>Opret lejeaftale</title>
+
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav class="row">
+            <a class="logo" th:href="@{/data-registration}">
+                Bilabonnement
+            </a>
+        </nav>
+
+        <div class="section">
+            <h1>Opret ny kunde</h1>
+            <p>Udfyld oplysningerne for den nye kunde.</p>
+        </div>
+    </div>
+</header>
+
+<main class="container section">
+
+    <div class="create-box-form">
+
+        <p class="notice" th:if="${error}" th:text="${error}"></p>
+
+        <form method="post" th:action="@{/customers}">
+
+            <div>
+                <label for="firstName">Navn</label>
+                <input id="firstName"
+                       name="firstName"
+                       type="text"
+                       required>
+            </div>
+
+            <div>
+                <label for="lastName">Efternavn</label>
+                <input id="lastName"
+                       name="lastName"
+                       type="text"
+                       required>
+            </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input id="email"
+                       name="email"
+                       type="text"
+                       required>
+            </div>
+
+            <div>
+                <label for="phone">Telefon nr.</label>
+                <input id="phone"
+                       name="phone"
+                       type="tel"
+                       required>
+            </div>
+
+            <div>
+                <label for="address">Address</label>
+                <input id="address"
+                       name="address"
+                       type="text"
+                       required>
+            </div>
+
+            <div class="button-group">
+                <button class="btn" type="submit">
+                    Opret kunde
+                </button>
+
+                <a class="btn btn-light" th:href="@{/data-registration}">
+                    Annuller
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>
+
