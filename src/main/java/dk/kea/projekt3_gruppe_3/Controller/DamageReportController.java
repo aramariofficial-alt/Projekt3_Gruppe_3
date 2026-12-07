@@ -43,6 +43,19 @@ public class DamageReportController {
         return "returned-cars";
     }
 
+    // Markerer en skadet bil som udbedret (DAMAGED -> READY_FOR_TRANSPORT).
+    @PostMapping("/repair/{vehicleNumber}")
+    public String markAsRepaired(@PathVariable int vehicleNumber, HttpSession session) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
+        }
+
+        damageReportService.markAsRepaired(vehicleNumber);
+
+        return "redirect:/damage-reports/returned-cars";
+    }
+
     // Søger efter bilens skadesrapporter.
     @GetMapping("/search")
     public String searchDamageReports(

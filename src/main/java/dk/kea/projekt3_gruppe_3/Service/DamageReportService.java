@@ -46,6 +46,16 @@ public class DamageReportService {
         return carRepository.findById(vehicleNumber);
     }
 
+    // Markerer en skadet bil som udbedret, så den er klar til transport til køberen.
+    public void markAsRepaired(int vehicleNumber) {
+        Car car = carRepository.findById(vehicleNumber);
+
+        // Kun skadede biler kan udbedres
+        if (car != null && car.getStatus() == CarStatus.DAMAGED) {
+            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
+        }
+    }
+
     // Gemmer rapporten og dens skader i samme transaktion.
     @Transactional
     public int createDamageReport(DamageReport report) {

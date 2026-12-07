@@ -68,6 +68,7 @@
                 <th>Mærke</th>
                 <th>Model</th>
                 <th>Status</th>
+                <th>Handling</th>
             </tr>
             </thead>
             <tbody>
@@ -77,6 +78,12 @@
                 <td th:text="${car.brand}"></td>
                 <td th:text="${car.model}"></td>
                 <td th:text="${car.status.displayName}"></td>
+                <!-- POST, fordi knappen ændrer bilens status -->
+                <td>
+                    <form method="post" th:action="@{/damage-reports/repair/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}">
+                        <button class="btn" type="submit">Udbedret</button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
