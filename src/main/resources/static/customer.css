@@ -1,0 +1,23 @@
+.customer-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #0002;
+}
+.customer-popup {
+    position: fixed;
+    inset: 20px 20px auto auto;
+    margin: 0;
+    border: 0;
+    z-index: 10;
+}
+
+.customer-popup form {
+    display: inline;
+    margin-left: 12px;
+
+}

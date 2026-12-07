@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class CustomerController {
@@ -26,10 +27,13 @@ public class CustomerController {
                                  @RequestParam("lastName") String lastName,
                                  @RequestParam("email") String email,
                                  @RequestParam("phone") String phone,
-                                 @RequestParam("address") String address) {
+                                 @RequestParam("address") String address,
+                                 RedirectAttributes redirectAttributes) {
         Customer customer = new Customer(0, firstName, lastName, email, phone, address);
         customerRepository.saveCustomer(customer);
 
+        redirectAttributes.addFlashAttribute("success", "Kunden er oprettet.");
         return "redirect:/data-registration";
+
     }
 }
