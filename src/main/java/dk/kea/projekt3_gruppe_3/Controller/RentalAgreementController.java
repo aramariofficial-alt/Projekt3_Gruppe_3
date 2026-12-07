@@ -117,9 +117,14 @@ public class RentalAgreementController {
     @PostMapping("/rental-agreements/return")
     public String returnCar(@RequestParam int agreementId) {
 
-        rentalAgreementService.registerReturn(agreementId);
+        rentalAgreementService.toggleReturn(agreementId);
 
         return "redirect:/data-registration";
+    }
+    @PostMapping("/rental-agreements/{id}/toggle-return")
+    public String toggleReturn(@PathVariable int id) {
+        rentalAgreementService.toggleReturn(id);
+        return "redirect:/rental-agreements/" + id + "/edit";
     }
 
     @GetMapping("/show-rental-agreements")

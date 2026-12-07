@@ -47,31 +47,22 @@ public class RentalAgreementService {
     }
 
     @Transactional
-    public void registerReturn(int agreementId) {
-
-        RentalAgreement agreement =
-                rentalAgreementRepository.findById(agreementId);
+    public void toggleReturn(int agreementId) {
+        RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
 
         if (agreement == null) {
-            throw new IllegalArgumentException(
-                    "Lejeaftalen findes ikke.");
+            throw new IllegalArgumentException("Lejeaftalen findes ikke.");
         }
 
-        int vehicleNumber =
-                agreement.getCar().getVehicleNumber();
-
-        Car car = carRepository.findById(vehicleNumber);
-
-        if (car.getStatus() == CarStatus.RETURNED) {
-            throw new IllegalStateException(
-                    "Bilen er allerede tilbageleveret.");
+        if (agreement.isReturned()) {
+            // Skift tilbage til ikke-tilbageleveret
+            carRepository.updateStatus(agreement.getCar().getVehicleNumber(), CarStatus.RENTED);
+            rentalAgreementRepository.unmarkAsReturned(agreementId);
+        } else {
+            // Sæt til tilbageleveret
+            carRepository.updateStatus(agreement.getCar().getVehicleNumber(), CarStatus.RETURNED);
+            rentalAgreementRepository.markAsReturned(agreementId);
         }
-
-        carRepository.updateStatus(
-                vehicleNumber,
-                CarStatus.RETURNED
-        );
-        rentalAgreementRepository.markAsReturned(agreementId);
     }
 
    //Sortere listen ud fra de ældste lejeaftaler først

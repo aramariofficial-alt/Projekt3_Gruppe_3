@@ -118,6 +118,20 @@ public class RentalAgreementRepository {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
+    public void unmarkAsReturned(int agreementId) {
+        String sql = "UPDATE rental_agreement SET is_returned = FALSE WHERE agreement_id = ?";
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, agreementId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Fejl ved fjernelse af tilbagelevering", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
 
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
     public List<RentalAgreement> findByEndDate(LocalDate endDate) {

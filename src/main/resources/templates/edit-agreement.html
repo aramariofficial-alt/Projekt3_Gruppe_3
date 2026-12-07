@@ -18,38 +18,48 @@
         <div class="section">
             <p class="label">Dataregistrering</p>
             <h1>Rediger lejeaftale</h1>
+            <p>Ret oplysningerne for lejeaftalen</p>
         </div>
     </div>
 </header>
 
 
-<main class="container section stack">
-
+<main class="container section">
+<div class="create-box-form">
     <form th:action="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}" method="post">
 
         <div>
-            <label>Afhentningssted</label>
-            <input type="text" name="pickupLocation" th:value="${agreement.pickupLocation}" required>
+            <label>Bil</label>
+            <input type="text" th:value="${agreement.car.brand + ' ' + agreement.car.model}" disabled>
+        </div>
+        <div>
+            <label>Kunde</label>
+            <input type="text" th:value="${agreement.customer.firstName + ' ' + agreement.customer.lastName}" disabled>
         </div>
 
         <div>
-            <label>Startdato</label>
-            <input type="date" name="startDate" th:value="${agreement.startDate}" required>
+            <label for="pickupLocation">Afhentningssted</label>
+            <input id="pickupLocation" type="text" name="pickupLocation" th:value="${agreement.pickupLocation}" required>
         </div>
 
         <div>
-            <label>Slutdato</label>
-            <input type="date" name="endDate" th:value="${agreement.endDate}" required>
+            <label for="startDate">Startdato</label>
+            <input id="startDate" type="date" name="startDate" th:value="${agreement.startDate}" required>
         </div>
 
         <div>
-            <label>Pris pr. måned</label>
-            <input type="number" name="monthlyPrice" th:value="${agreement.monthlyPrice}" step="0.01" required>
+            <label for="endDate">Slutdato</label>
+            <input id="endDate" type="date" name="endDate" th:value="${agreement.endDate}" required>
         </div>
 
         <div>
-            <label>Abonnementstype</label>
-            <select name="subscriptionType">
+            <label for="monthlyPrice">Pris pr. måned</label>
+            <input id="monthlyPrice" type="number" name="monthlyPrice" th:value="${agreement.monthlyPrice}" step="0.01" required>
+        </div>
+
+        <div>
+            <label for="subscriptionType">Abonnementstype</label>
+            <select id="subscriptionType" name="subscriptionType">
                 <option th:each="type : ${subscriptionTypes}"
                         th:value="${type}"
                         th:text="${type}"
@@ -58,11 +68,17 @@
             </select>
         </div>
 
+        <div class="button-group">
         <button class="btn" type="submit">Gem ændringer</button>
-        <a class="btn" th:href="@{/rental-agreements}">Annuller</a>
-
+        <a class="btn" th:href="@{/show-rental-agreements}">Annuller</a>
+        </div>
     </form>
-
+    <form th:action="@{/rental-agreements/{id}/toggle-return(id=${agreement.agreementId})}" method="post" style="display:inline">
+        <button class="btn" type="submit"
+                th:text="${agreement.returned ? 'Tilbageleveret ✓' : 'Ikke tilbageleveret'}">
+        </button>
+    </form>
+</div>
 </main>
 
 </body>
