@@ -31,9 +31,15 @@ public class DamageReportController {
 
     // Viser returnerede og skadede biler.
     @GetMapping("/returned-cars")
-    public String showReturnedCars(Model model) {
+    public String showReturnedCars(HttpSession session, Model model) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
+        }
+
         model.addAttribute("returnedCars", damageReportService.getReturnedCars());
         model.addAttribute("damagedCars", damageReportService.getDamagedCars());
+
         return "returned-cars";
     }
 
@@ -68,7 +74,15 @@ public class DamageReportController {
 
     // Åbner skadesformularen for den valgte bil.
     @GetMapping("/review/{vehicleNumber}")
-    public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
+    public String showDamageReportForm(
+            @PathVariable int vehicleNumber,
+            HttpSession session,
+            Model model) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
+        }
+
         Car car = damageReportService.findCar(vehicleNumber);
 
         if (car == null) {
@@ -78,6 +92,7 @@ public class DamageReportController {
         if (!model.containsAttribute("damageRowCount")) {
             model.addAttribute("damageRowCount", 2);
         }
+
         model.addAttribute("car", car);
         model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
 
@@ -100,7 +115,7 @@ public class DamageReportController {
 
         if (fields.containsKey("addDamage")) {
             keepDamageFields(model, agreementId, fields, 1);
-            return showDamageReportForm(vehicleNumber, model);
+            return showDamageReportForm(vehicleNumber, session, model);
         }
 
         try {
@@ -114,7 +129,7 @@ public class DamageReportController {
         } catch (IllegalArgumentException e) {
             keepDamageFields(model, agreementId, fields, 0);
             model.addAttribute("error", e.getMessage());
-            return showDamageReportForm(vehicleNumber, model);
+            return showDamageReportForm(vehicleNumber, session, model);
         }
 
         return "redirect:/damage-reports/returned-cars";

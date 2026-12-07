@@ -77,12 +77,23 @@ public class LoginController {
     }
 
     @GetMapping("/damage-and-repair")
-    public String damageAndRepair() {
+    public String damageAndRepair(HttpSession session) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
+        }
+
         return "damageEmployee";
     }
 
     @GetMapping("/business-developer")
     public String businessDeveloper() {
         return "redirect:/dashboard/business-developer";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/";
     }
 }
