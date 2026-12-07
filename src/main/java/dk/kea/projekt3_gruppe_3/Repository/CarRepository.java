@@ -125,7 +125,20 @@ public class CarRepository {
 
         return cars;
     }
+    public void deleteCar(int vehicleNumber) {
+        String sql = "DELETE FROM car WHERE vehicle_number = ?";
 
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, vehicleNumber);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Fejl ved sletning af bil", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+    }
 
     // Opdaterer status på en bestemt bil
     public void updateStatus(int vehicleNumber, CarStatus status) {

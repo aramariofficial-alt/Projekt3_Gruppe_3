@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Biler</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid var(--border);
+        }
+        .table th, .table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .table th {
+            background: #efece7;
+            position: sticky;
+            top: 0;
+        }
+        .table-wrapper {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav class="row">
+            <a class="logo" th:href="@{/}">Bilabonnement</a>
+        </nav>
+        <div class="section">
+            <p class="label">Dataregistrering</p>
+            <h1>Oversigt over biler</h1>
+        </div>
+    </div>
+</header>
+
+<main class="container section stack">
+
+    <section>
+        <p class="text-muted" th:if="${#lists.isEmpty(cars)}">Ingen biler fundet.</p>
+        <div class="table-wrapper">
+            <table class="table" th:unless="${#lists.isEmpty(cars)}">
+                <thead>
+                <tr>
+                    <th>Vognnummer</th>
+                    <th>Stelnummer</th>
+                    <th>Mærke</th>
+                    <th>Model</th>
+                    <th>Farve</th>
+                    <th>Status</th>
+                    <th>Handling</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="car : ${cars}">
+                    <td th:text="${car.vehicleNumber}"></td>
+                    <td th:text="${car.chassisNumber}"></td>
+                    <td th:text="${car.brand}"></td>
+                    <td th:text="${car.model}"></td>
+                    <td th:text="${car.color}"></td>
+                    <td th:text="${car.status}"></td>
+                    <td>
+                        <form th:action="@{/cars/{id}/delete(id=${car.vehicleNumber})}" method="post" style="display:inline">
+                            <button class="btn" type="submit">Slet</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
