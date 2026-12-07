@@ -1,6 +1,6 @@
 /* 1. FÆLLES FARVER */
 :root {
-    --primary: #c2285b;
+    --primary: #4A8FC1;
     --text: #29262b;
     --muted: #777069;
     --border: #e7e3df;
@@ -86,7 +86,7 @@ img {
 /* 4. HEADER, NAVIGATION OG FOOTER */
 header {
     color: white;
-    background: linear-gradient(115deg, #f4524d, #ed6345, #bb2557);
+    background: linear-gradient(115deg, #2F6EA3, #4A8FC1, #78B7E5);
 
 }
 
@@ -140,7 +140,7 @@ header a {
     padding: 12px 20px;
     border: 1px solid transparent;
     border-radius: 7px;
-    background: linear-gradient(135deg, #F4524D, #C2285B);
+    background: linear-gradient(135deg, #2F6EA3, #4A8FC1);
     color: white;
     font: inherit;
     font-size: 13px;
@@ -150,7 +150,7 @@ header a {
 .btn:hover {
     filter: brightness(.95);
     text-decoration: none;
-    background: linear-gradient(135deg, #C2285B, #F4524D);
+    background: linear-gradient(135deg, #4A8FC1, #2F6EA3);
 }
 .btn-light {
     background: white;
@@ -310,17 +310,17 @@ header a {
 }
 
 .btn-delete {
-    background-color: #dc3545;
+    background-color: #2F6EA3;
     color: white;
     border: none;
 }
 
 .btn-delete:hover {
-    background-color: #b02a37;
+    background-color: #1E5A8A;
 }
 
 .btn-light {
-    background-color: #dc3545;
+    background-color: #78B7E5;
     color: white;
     border: none;
 }
