@@ -99,10 +99,6 @@ public class DamageReportService {
             report.addDamage(new Damage(0, description, price));
         }
 
-        if (report.getDamages().isEmpty()) {
-            throw new IllegalArgumentException("Udfyld mindst én skade.");
-        }
-
         createDamageReport(report);
 
         // Bilen er gennemgået: skadet hvis der er skader, ellers klar til transport
