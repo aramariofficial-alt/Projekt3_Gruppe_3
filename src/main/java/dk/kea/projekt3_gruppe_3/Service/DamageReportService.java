@@ -103,6 +103,13 @@ public class DamageReportService {
         DamageReport report = new DamageReport(0, agreement, LocalDate.now(), employee);
         addDamagesFromForm(report, descriptions, prices);
         createDamageReport(report);
+
+        // Bilen er gennemgået: skadet hvis der er skader, ellers klar til transport
+        if (report.getDamages().isEmpty()) {
+            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
+        } else {
+            carRepository.updateStatus(vehicleNumber, CarStatus.DAMAGED);
+        }
     }
 
     // Finder den valgte lejeaftale blandt bilens aftaler.
