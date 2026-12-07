@@ -67,10 +67,10 @@
 
         <!-- BOKS 1 -->
         <article class="card">
-            <a class="text-small" href="#"> <!-- i stedet for # skal der skrives hvad den skal forbindes til men dette er ikke implementeret endnu -->
-                <img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Registrer ny bil i systemet">
+            <a class="text-small" href="#">
+                <img class="card-image"
+                     alt="Registrer bil billede"
+                     th:src="@{/img/registrer-bil.png}">
             </a>
 
             <div class="card-body">
@@ -99,9 +99,9 @@
         <!-- BOKS 3 -->
         <article class="card">
             <a class="text-small" th:href="@{/cars}">
-                <img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Oversigt over alle biler">
+                <img class="card-image"
+                     alt="Oversigt over alle biler billede"
+                     th:src="@{/img/oversigt-over-alle-biler.png}">
             </a>
 
             <div class="card-body">

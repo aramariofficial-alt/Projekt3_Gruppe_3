@@ -106,10 +106,6 @@ header a {
     top: 15px;    padding: 28px 0;
     left: 15px;    border-top: 1px solid var(--border);
 }}
-.logo-img {
-    height: 40px;
-    width: auto;
-}
 
 /* 5. GENBRUGELIGE TEKSTTYPER */
 .text-muted {
@@ -181,9 +177,9 @@ header a {
 }
 .card-image {
     width: 100%;
-    height: 190px;
-    padding: 24px;
-    object-fit: contain;
+    height: 250px;
+    object-fit: cover;
+    display: block;
 }
 .card-body {
     padding: 22px;
