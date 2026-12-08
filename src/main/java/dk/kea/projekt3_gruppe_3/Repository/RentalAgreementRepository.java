@@ -19,7 +19,11 @@ public class RentalAgreementRepository {
         this.dataSource = dataSource;
     }
 
+<<<<<<< Updated upstream
     // Ansvarlig: Owen
+=======
+    // Marcus
+>>>>>>> Stashed changes
     public List<RentalAgreement> findActive() {
         String sql = """
                 SELECT * FROM rental_agreement
@@ -49,6 +53,7 @@ public class RentalAgreementRepository {
         return activeRentalAgreements;
     }
 
+    // Marcus
     public List<RentalAgreement> findEnded() {
         String sql = """
             SELECT * FROM rental_agreement
@@ -77,6 +82,7 @@ public class RentalAgreementRepository {
 
         return endedRentalAgreements;
     }
+    // Marcus
     // Finder alle agreements
     public List<RentalAgreement> findAllAgreements() {
         String sql = """
@@ -105,6 +111,7 @@ public class RentalAgreementRepository {
         return agreements;
     }
 
+    // Marcus
     public void markAsReturned(int agreementId) {
         String sql = "UPDATE rental_agreement SET is_returned = TRUE WHERE agreement_id = ?";
 
@@ -119,6 +126,7 @@ public class RentalAgreementRepository {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
+    // Marcus
     public void unmarkAsReturned(int agreementId) {
         String sql = "UPDATE rental_agreement SET is_returned = FALSE WHERE agreement_id = ?";
 
@@ -166,6 +174,7 @@ public class RentalAgreementRepository {
         return rentalAgreements;
     }
 
+    // Marcus
     public RentalAgreement findById(int agreementId) {
         String sql = """
             SELECT * FROM rental_agreement
@@ -198,6 +207,7 @@ public class RentalAgreementRepository {
     }
 
 
+    // Marcus
     // sletter en agreement ud fra id
     public void deleteAgreement(int agreementId) {
         String sql = "DELETE FROM rental_agreement WHERE agreement_id = ?";
@@ -214,6 +224,7 @@ public class RentalAgreementRepository {
         }
     }
 
+    // Marcus
     //opdaterer en eksisterende lejeaftale i MySQL. Den bruger aftalens agreement_id til at finde rækken
     //og gemmer nyt afhentningssted, startdato, slutdato, månedspris og abonnementstype
     public void updateActiveAgreement(RentalAgreement rentalAgreement) {

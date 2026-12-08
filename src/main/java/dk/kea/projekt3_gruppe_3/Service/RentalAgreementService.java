@@ -47,6 +47,7 @@ public class RentalAgreementService {
         rentalAgreementRepository.saveRental(agreement);
     }
 
+    // Marcus
     @Transactional
     public void toggleReturn(int agreementId) {
         RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
@@ -66,23 +67,28 @@ public class RentalAgreementService {
         }
     }
 
+   // Marcus
    //Sortere listen ud fra de ældste lejeaftaler først
     public List<RentalAgreement> getEndedAgreements(){
         return rentalAgreementRepository.findEnded().stream()
                 .sorted(Comparator.comparing(RentalAgreement::getEndDate))
                 .collect(Collectors.toList());
     }
+    // Marcus
     //Sortere listen så de nyeste aktive agreements vises først
     public List<RentalAgreement> getActiveAgreements(){
         return rentalAgreementRepository.findActive().stream().sorted(Comparator.comparing
                 (RentalAgreement::getStartDate)).collect(Collectors.toList()).reversed();
     }
+    // Marcus
     public RentalAgreement getAgreementById(int agreementId){
         return rentalAgreementRepository.findById(agreementId);
     }
+    // Marcus
     public void updateAgreement(RentalAgreement agreement){
         rentalAgreementRepository.updateActiveAgreement(agreement);
     }
+    // Marcus
     public void deleteAgreement (int agreementId) {
         rentalAgreementRepository.deleteAgreement(agreementId);
     }

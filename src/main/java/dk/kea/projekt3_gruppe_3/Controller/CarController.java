@@ -28,11 +28,17 @@ public class CarController {
         return "carForm";
     }
 
+    // Marcus
     @GetMapping
-    public String showAllCars(Model model) {
-        model.addAttribute("cars", carService.getAllCars());
+    public String showAllCars(Model model, @RequestParam(required = false) String status,
+                              @RequestParam(required = false) String sort) {
+        model.addAttribute("cars", carService.getFilteredCars(status, sort));
+        model.addAttribute("statuses", CarStatus.values());
+        model.addAttribute("selectedStatus", status);
+        model.addAttribute("selectedSort", sort);
         return "show-cars";
     }
+    // Marcus
     @PostMapping("/{id}/delete")
     public String deleteCar(@PathVariable int id) {
         carService.deleteCar(id);

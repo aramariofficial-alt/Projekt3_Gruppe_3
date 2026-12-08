@@ -1,3 +1,4 @@
+<!-- Marcus -->
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -5,28 +6,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Biler</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
-    <style>
-        .table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border: 1px solid var(--border);
-        }
-        .table th, .table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        .table th {
-            background: #efece7;
-            position: sticky;
-            top: 0;
-        }
-        .table-wrapper {
-            max-height: 500px;
-            overflow-y: auto;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/show-tables.css}">
 </head>
 
 <body>
@@ -35,6 +15,7 @@
     <div class="container">
         <nav class="row">
             <a class="logo" th:href="@{/data-registration}">Bilabonnement</a>
+            <a class="btn" th:href="@{/data-registration}">← Tilbage</a>
         </nav>
         <div class="section">
             <p class="label">Dataregistrering</p>
@@ -46,8 +27,27 @@
 <main class="container section stack">
 
     <section>
+        <form method="get" th:action="@{/cars}" style="display:flex; gap:1rem; margin-bottom:1rem;">
+
+            <select name="status">
+                <option value="">Alle statuser</option>
+                <option th:each="s : ${statuses}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${s.name() == selectedStatus}">
+                </option>
+            </select>
+
+            <select name="sort">
+                <option value="">Vognnummer</option>
+                <option value="brand" th:selected="${selectedSort == 'brand'}">Mærke A-Z</option>
+            </select>
+
+            <button class="btn" type="submit">Filtrer</button>
+
+        </form>
         <p class="text-muted" th:if="${#lists.isEmpty(cars)}">Ingen biler fundet.</p>
-        <div class="table-wrapper">
+        <div class="table-wrapper table-wrapper--500">
             <table class="table" th:unless="${#lists.isEmpty(cars)}">
                 <thead>
                 <tr>

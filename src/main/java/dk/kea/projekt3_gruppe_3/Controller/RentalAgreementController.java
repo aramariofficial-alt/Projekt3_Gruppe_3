@@ -124,12 +124,14 @@ public class RentalAgreementController {
 
         return "redirect:/data-registration";
     }
+    // Marcus
     @PostMapping("/rental-agreements/{id}/toggle-return")
     public String toggleReturn(@PathVariable int id) {
         rentalAgreementService.toggleReturn(id);
         return "redirect:/rental-agreements/" + id + "/edit";
     }
 
+    // Marcus
     @GetMapping("/show-rental-agreements")
     public String showAllAgreements(Model model) {
         model.addAttribute("activeAgreements", rentalAgreementService.getActiveAgreements());
@@ -137,6 +139,7 @@ public class RentalAgreementController {
         return "show-rental-agreements";
     }
 
+    // Marcus
     @GetMapping("/rental-agreements/{id}/edit")
     public String updateAgreement(@PathVariable int id, Model model) {
         model.addAttribute("agreement", rentalAgreementService.getAgreementById(id));
@@ -144,6 +147,7 @@ public class RentalAgreementController {
         return "edit-agreement";
     }
 
+    // Marcus
     @PostMapping("/rental-agreements/{id}/edit")
     public String updateAgreement(@PathVariable int id,
                                   @RequestParam String pickupLocation,
@@ -162,6 +166,7 @@ public class RentalAgreementController {
         return "redirect:/show-rental-agreements";
     }
 
+    // Marcus
     @PostMapping("/rental-agreements/{id}/delete")
     public String deleteAgreeement(@PathVariable int id) {
         rentalAgreementService.deleteAgreement(id);
