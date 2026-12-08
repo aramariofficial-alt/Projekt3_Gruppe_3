@@ -18,12 +18,8 @@ public class RentalAgreementRepository {
     public RentalAgreementRepository(DataSource dataSource) {
         this.dataSource = dataSource;
     }
-
-<<<<<<< Updated upstream
+    
     // Ansvarlig: Owen
-=======
-    // Marcus
->>>>>>> Stashed changes
     public List<RentalAgreement> findActive() {
         String sql = """
                 SELECT * FROM rental_agreement
