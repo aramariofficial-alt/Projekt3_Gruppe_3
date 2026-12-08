@@ -20,6 +20,7 @@ public class UserRepository {
         this.dataSource = dataSource;
     }
 
+    // Ansvarlig: Owen
     // Valider en bruger og hent hele brugeren (bruges til created_by)
     public User findByUsernameAndPassword(String username, String password) {
 

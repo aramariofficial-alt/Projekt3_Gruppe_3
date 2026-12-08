@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.time.LocalDate;
 import java.util.Map;
 
+// Ansvarlig: Owen
 @Controller
 @RequestMapping("/dashboard")
 public class DashboardController {

@@ -14,6 +14,7 @@ public class CarService {
         this.carRepository = carRepository;
     }
 
+    // Ansvarlig: Owen
     // Opretter en bil, hvis stelnummeret ikke findes i forvejen
     public void createCar(Car car) {
         if (carRepository.existsByChassisNumber(car.getChassisNumber())) {

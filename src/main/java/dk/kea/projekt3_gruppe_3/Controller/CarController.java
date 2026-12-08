@@ -19,6 +19,7 @@ public class CarController {
         this.carService = carService;
     }
 
+    // Ansvarlig: Owen
     @GetMapping("/new")
     public String showCreateCarForm(HttpSession httpSession) {
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
@@ -37,6 +38,7 @@ public class CarController {
         carService.deleteCar(id);
         return "redirect:/cars";
     }
+    // Ansvarlig: Owen
     // Opretter en ny bil ud fra formularen
     @PostMapping
     public String createCar(@RequestParam("chassisNumber") String chassisNumber,

@@ -19,6 +19,7 @@ public class RentalAgreementRepository {
         this.dataSource = dataSource;
     }
 
+    // Ansvarlig: Owen
     public List<RentalAgreement> findActive() {
         String sql = """
                 SELECT * FROM rental_agreement
@@ -133,6 +134,7 @@ public class RentalAgreementRepository {
         }
     }
 
+    // Ansvarlig: Owen
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
     public List<RentalAgreement> findByEndDate(LocalDate endDate) {
         String sql = """
@@ -297,6 +299,7 @@ public class RentalAgreementRepository {
     }
 
 
+    // Ansvarlig: Owen
     private RentalAgreement mapRowToRentalAgreement(ResultSet resultSet) throws SQLException {
 
         RentalAgreement agreement = new RentalAgreement(

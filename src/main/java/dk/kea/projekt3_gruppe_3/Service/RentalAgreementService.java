@@ -87,6 +87,7 @@ public class RentalAgreementService {
     }
 
 
+    // Ansvarlig: Owen
     @Transactional
     public void updateRentedCarStatuses(){
         List<RentalAgreement> rentalAgreements = rentalAgreementRepository.findActive();

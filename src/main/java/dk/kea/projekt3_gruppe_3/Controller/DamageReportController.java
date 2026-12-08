@@ -43,6 +43,7 @@ public class DamageReportController {
         return "returned-cars";
     }
 
+    // Ansvarlig: Owen
     // Markerer en skadet bil som udbedret (DAMAGED -> READY_FOR_TRANSPORT).
     @PostMapping("/repair/{vehicleNumber}")
     public String markAsRepaired(@PathVariable int vehicleNumber, HttpSession session) {
