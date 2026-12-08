@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Ansvarlig: Owen
 // Unit tests af beregningen af den månedlige indtægt (US13, T5).
 // Kører uden Spring og uden database.
 class DashboardServiceCalculationTest {

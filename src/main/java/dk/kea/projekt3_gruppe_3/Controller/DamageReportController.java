@@ -31,47 +31,41 @@ public class DamageReportController {
 
     // Viser returnerede og skadede biler.
     @GetMapping("/returned-cars")
-    public String showReturnedCars(Model model) {
+    public String showReturnedCars(HttpSession session, Model model) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
+            return "redirect:/";
+        }
+
         model.addAttribute("returnedCars", damageReportService.getReturnedCars());
         model.addAttribute("damagedCars", damageReportService.getDamagedCars());
+
         return "returned-cars";
     }
 
-    // Åbner skadesformularen for den valgte bil.
-    @GetMapping("/review/{vehicleNumber}")
-    public String showDamageReportForm(@PathVariable int vehicleNumber, Model model) {
-        Car car = damageReportService.findCar(vehicleNumber);
+    // Ansvarlig: Owen
+    // Markerer en skadet bil som udbedret (DAMAGED -> READY_FOR_TRANSPORT).
+    @PostMapping("/repair/{vehicleNumber}")
+    public String markAsRepaired(@PathVariable int vehicleNumber, HttpSession session) {
 
-        if (car == null) {
-            return "redirect:/damage-reports/returned-cars";
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+            return "redirect:/";
         }
 
-        if (!model.containsAttribute("damageRowCount")) {
-            model.addAttribute("damageRowCount", 2);
-        }
-        model.addAttribute("car", car);
-        model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
+        damageReportService.markAsRepaired(vehicleNumber);
 
-        return "damageReportForm";
-    }
-
-    // Viser formularen med de returnerede biler.
-    @GetMapping("/new")
-    public String startDamageReport(Model model) {
-        model.addAttribute("returnedCars", damageReportService.getReturnedCars());
-        return "damageReportForm";
-
-
+        return "redirect:/damage-reports/returned-cars";
     }
 
     // Søger efter bilens skadesrapporter.
+    // Ansvarlig: Johan
     @GetMapping("/search")
     public String searchDamageReports(
             @RequestParam(value = "vehicleNumber", required = false) Integer vehicleNumber,
             HttpSession session,
             Model model) {
 
-        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -93,8 +87,36 @@ public class DamageReportController {
         return "damageReportSearch";
     }
 
+    // Åbner skadesformularen for den valgte bil.
+    // Ansvarlig: Johan
+    @GetMapping("/review/{vehicleNumber}")
+    public String showDamageReportForm(
+            @PathVariable int vehicleNumber,
+            HttpSession session,
+            Model model) {
+
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
+            return "redirect:/";
+        }
+
+        Car car = damageReportService.findCar(vehicleNumber);
+
+        if (car == null) {
+            return "redirect:/damage-reports/returned-cars";
+        }
+
+        if (!model.containsAttribute("damageRowCount")) {
+            model.addAttribute("damageRowCount", 2);
+        }
+
+        model.addAttribute("car", car);
+        model.addAttribute("agreements", damageReportService.getAgreementsForCar(vehicleNumber));
+
+        return "damageReportForm";
+    }
 
     // Tilføjer en formularrække eller gemmer rapporten.
+    // Ansvarlig: Johan
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable int vehicleNumber,
@@ -104,13 +126,13 @@ public class DamageReportController {
             Model model) {
 
         User employee = (User) session.getAttribute("loggedInUser");
-        if (employee == null || employee.getRole() != Role.DAMAGE_AND_REPAIR) {
+        if (employee == null || employee.getRole() != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
         if (fields.containsKey("addDamage")) {
             keepDamageFields(model, agreementId, fields, 1);
-            return showDamageReportForm(vehicleNumber, model);
+            return showDamageReportForm(vehicleNumber, session, model);
         }
 
         try {
@@ -119,20 +141,21 @@ public class DamageReportController {
             }
             List<String> descriptions = fields.get("description");
             List<String> prices = fields.get("price");
-            damageReportService.registerDamageReport(
-                    vehicleNumber, agreementId, descriptions, prices, employee);
+            damageReportService.registerDamageReport(vehicleNumber, agreementId, descriptions, prices, employee);
         } catch (IllegalArgumentException e) {
             keepDamageFields(model, agreementId, fields, 0);
             model.addAttribute("error", e.getMessage());
-            return showDamageReportForm(vehicleNumber, model);
+            return showDamageReportForm(vehicleNumber, session, model);
         }
 
         return "redirect:/damage-reports/returned-cars";
     }
 
     // Bevarer indtastningerne, når formularen vises igen.
+    // Ansvarlig: Johan
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
+
         List<String> descriptions = fields.getOrDefault("description", List.of());
         List<String> prices = fields.getOrDefault("price", List.of());
 

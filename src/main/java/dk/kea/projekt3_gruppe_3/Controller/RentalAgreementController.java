@@ -32,6 +32,7 @@ public class RentalAgreementController {
         this.rentalAgreementService = rentalAgreementService;
     }
 
+    // Ansvarlig: Johan
     @GetMapping("/rental-agreements/new")
     public String showCreateForm(Model model) {
 
@@ -53,15 +54,17 @@ public class RentalAgreementController {
         return "rentalForm";
     }
 
+    // Ansvarlig: Owen
     @PostMapping("/rental-agreements/update-statuses")
     public String updateStatuses(HttpSession session) {
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
         rentalAgreementService.updateRentedCarStatuses();
         return "redirect:/data-registration?updated";
     }
 
+    // Ansvarlig: Johan
     @PostMapping("/rental-agreements")
     public String createAgreement(
             @RequestParam int vehicleNumber,
@@ -117,11 +120,18 @@ public class RentalAgreementController {
     @PostMapping("/rental-agreements/return")
     public String returnCar(@RequestParam int agreementId) {
 
-        rentalAgreementService.registerReturn(agreementId);
+        rentalAgreementService.toggleReturn(agreementId);
 
         return "redirect:/data-registration";
     }
+    // Marcus
+    @PostMapping("/rental-agreements/{id}/toggle-return")
+    public String toggleReturn(@PathVariable int id) {
+        rentalAgreementService.toggleReturn(id);
+        return "redirect:/rental-agreements/" + id + "/edit";
+    }
 
+    // Marcus
     @GetMapping("/show-rental-agreements")
     public String showAllAgreements(Model model) {
         model.addAttribute("activeAgreements", rentalAgreementService.getActiveAgreements());
@@ -129,6 +139,7 @@ public class RentalAgreementController {
         return "show-rental-agreements";
     }
 
+    // Marcus
     @GetMapping("/rental-agreements/{id}/edit")
     public String updateAgreement(@PathVariable int id, Model model) {
         model.addAttribute("agreement", rentalAgreementService.getAgreementById(id));
@@ -136,6 +147,7 @@ public class RentalAgreementController {
         return "edit-agreement";
     }
 
+    // Marcus
     @PostMapping("/rental-agreements/{id}/edit")
     public String updateAgreement(@PathVariable int id,
                                   @RequestParam String pickupLocation,
@@ -154,6 +166,7 @@ public class RentalAgreementController {
         return "redirect:/show-rental-agreements";
     }
 
+    // Marcus
     @PostMapping("/rental-agreements/{id}/delete")
     public String deleteAgreeement(@PathVariable int id) {
         rentalAgreementService.deleteAgreement(id);

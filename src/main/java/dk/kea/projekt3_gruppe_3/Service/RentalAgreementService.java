@@ -26,6 +26,7 @@ public class RentalAgreementService {
         this.rentalAgreementRepository = rentalAgreementRepository;
     }
 
+    // Ansvarlig: Johan
     @Transactional
     public void createRentalAgreement(RentalAgreement agreement) {
 
@@ -46,56 +47,54 @@ public class RentalAgreementService {
         rentalAgreementRepository.saveRental(agreement);
     }
 
+    // Marcus
     @Transactional
-    public void registerReturn(int agreementId) {
-
-        RentalAgreement agreement =
-                rentalAgreementRepository.findById(agreementId);
+    public void toggleReturn(int agreementId) {
+        RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
 
         if (agreement == null) {
-            throw new IllegalArgumentException(
-                    "Lejeaftalen findes ikke.");
+            throw new IllegalArgumentException("Lejeaftalen findes ikke.");
         }
 
-        int vehicleNumber =
-                agreement.getCar().getVehicleNumber();
-
-        Car car = carRepository.findById(vehicleNumber);
-
-        if (car.getStatus() == CarStatus.RETURNED) {
-            throw new IllegalStateException(
-                    "Bilen er allerede tilbageleveret.");
+        if (agreement.isReturned()) {
+            // Skift tilbage til ikke-tilbageleveret
+            carRepository.updateStatus(agreement.getCar().getVehicleNumber(), CarStatus.RENTED);
+            rentalAgreementRepository.unmarkAsReturned(agreementId);
+        } else {
+            // Sæt til tilbageleveret
+            carRepository.updateStatus(agreement.getCar().getVehicleNumber(), CarStatus.RETURNED);
+            rentalAgreementRepository.markAsReturned(agreementId);
         }
-
-        carRepository.updateStatus(
-                vehicleNumber,
-                CarStatus.RETURNED
-        );
-        rentalAgreementRepository.markAsReturned(agreementId);
     }
 
+   // Marcus
    //Sortere listen ud fra de ældste lejeaftaler først
     public List<RentalAgreement> getEndedAgreements(){
         return rentalAgreementRepository.findEnded().stream()
                 .sorted(Comparator.comparing(RentalAgreement::getEndDate))
                 .collect(Collectors.toList());
     }
+    // Marcus
     //Sortere listen så de nyeste aktive agreements vises først
     public List<RentalAgreement> getActiveAgreements(){
         return rentalAgreementRepository.findActive().stream().sorted(Comparator.comparing
                 (RentalAgreement::getStartDate)).collect(Collectors.toList()).reversed();
     }
+    // Marcus
     public RentalAgreement getAgreementById(int agreementId){
         return rentalAgreementRepository.findById(agreementId);
     }
+    // Marcus
     public void updateAgreement(RentalAgreement agreement){
         rentalAgreementRepository.updateActiveAgreement(agreement);
     }
+    // Marcus
     public void deleteAgreement (int agreementId) {
         rentalAgreementRepository.deleteAgreement(agreementId);
     }
 
 
+    // Ansvarlig: Owen
     @Transactional
     public void updateRentedCarStatuses(){
         List<RentalAgreement> rentalAgreements = rentalAgreementRepository.findActive();

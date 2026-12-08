@@ -5,6 +5,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Biler der mangler håndtering</title>
     <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Ansvarlig: Johan -->
     <link href="/returned-cars.css" rel="stylesheet" th:href="@{/returned-cars.css}">
 </head>
 
@@ -68,6 +69,7 @@
                 <th>Mærke</th>
                 <th>Model</th>
                 <th>Status</th>
+                <th>Handling</th>
             </tr>
             </thead>
             <tbody>
@@ -77,6 +79,12 @@
                 <td th:text="${car.brand}"></td>
                 <td th:text="${car.model}"></td>
                 <td th:text="${car.status.displayName}"></td>
+                <!-- POST, fordi knappen ændrer bilens status -->
+                <td>
+                    <form method="post" th:action="@{/damage-reports/repair/{vehicleNumber}(vehicleNumber=${car.vehicleNumber})}">
+                        <button class="btn" type="submit">Udbedret</button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>

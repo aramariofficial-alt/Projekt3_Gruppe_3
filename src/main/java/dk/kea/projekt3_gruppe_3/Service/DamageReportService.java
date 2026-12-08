@@ -42,11 +42,24 @@ public class DamageReportService {
     }
 
     // Finder en bil ud fra dens vognnummer.
+    // Ansvarlig: Johan
     public Car findCar(int vehicleNumber) {
         return carRepository.findById(vehicleNumber);
     }
 
+    // Ansvarlig: Owen
+    // Markerer en skadet bil som udbedret, så den er klar til transport til køberen.
+    public void markAsRepaired(int vehicleNumber) {
+        Car car = carRepository.findById(vehicleNumber);
+
+        // Kun skadede biler kan udbedres
+        if (car != null && car.getStatus() == CarStatus.DAMAGED) {
+            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
+        }
+    }
+
     // Gemmer rapporten og dens skader i samme transaktion.
+    // Ansvarlig: Johan
     @Transactional
     public int createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
@@ -58,39 +71,14 @@ public class DamageReportService {
         return reportId;
     }
 
-    // Tilføjer en skade til en eksisterende rapport for en returneret bil.
-    public void registerDamage(int reportId, Damage damage) {
-
-        // Finder lejeaftalens ID ud fra skadesrapportens ID
-        int agreementId = damageReportRepository.findAgreementIdByReportId(reportId);
-
-        // Finder lejeaftalen
-        RentalAgreement agreement = rentalAgreementRepository.findById(agreementId);
-
-        if (agreement == null) {
-            throw new RuntimeException("Lejeaftalen blev ikke fundet");
-        }
-
-        // Finder bilens aktuelle status
-        Car car = agreement.getCar();
-
-        // Kontrollerer om bilen er RETURNED
-        if (car.getStatus() != CarStatus.RETURNED) {
-            throw new IllegalStateException(
-                    "Der kan kun registreres skader på biler med status RETURNED"
-            );
-        }
-
-        // Gemmer skaden, hvis bilen har den korrekte status
-        damageReportRepository.saveDamage(reportId, damage);
-    }
-
     // Henter alle lejeaftaler for bilen.
+    // Ansvarlig: Johan
     public List<RentalAgreement> getAgreementsForCar(int vehicleNumber) {
         return rentalAgreementRepository.findByVehicleNumber(vehicleNumber);
     }
 
     // Validerer formularen og gemmer en ny skadesrapport.
+    // Ansvarlig: Johan
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
 
@@ -126,8 +114,14 @@ public class DamageReportService {
             report.addDamage(new Damage(0, description, price));
         }
 
+        createDamageReport(report);
+
+        // Ansvarlig: Owen
+        // Bilen er gennemgået: skadet hvis der er skader, ellers klar til transport
         if (report.getDamages().isEmpty()) {
-            throw new IllegalArgumentException("Udfyld mindst én skade.");
+            carRepository.updateStatus(vehicleNumber, CarStatus.READY_FOR_TRANSPORT);
+        } else {
+            carRepository.updateStatus(vehicleNumber, CarStatus.DAMAGED);
         }
 
         createDamageReport(report);
@@ -143,7 +137,19 @@ public class DamageReportService {
         throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
     }
 
+    // Finder den valgte lejeaftale blandt bilens aftaler.
+    // Ansvarlig: Johan
+    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
+        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
+            if (agreement.getAgreementId() == agreementId) {
+                return agreement;
+            }
+        }
+        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
+    }
+
     // Henter bilens skadesrapporter med de nyeste først.
+    // Ansvarlig: Johan
     public List<DamageReport> getReportsForCar(int vehicleNumber) {
         List<DamageReport> reports = new ArrayList<>();
 
@@ -153,7 +159,7 @@ public class DamageReportService {
 
             if (report != null) {
                 reports.add(report);
-            }
+            }   
         }
 
         reports.sort(Comparator.comparing(DamageReport::getReportDate).reversed());

@@ -1,6 +1,6 @@
 /* 1. FÆLLES FARVER */
 :root {
-    --primary: #c2285b;
+    --primary: #4A8FC1;
     --text: #29262b;
     --muted: #777069;
     --border: #e7e3df;
@@ -86,7 +86,7 @@ img {
 /* 4. HEADER, NAVIGATION OG FOOTER */
 header {
     color: white;
-    background: linear-gradient(115deg, #f4524d, #ed6345, #bb2557);
+    background: linear-gradient(115deg, #2F6EA3, #4A8FC1, #78B7E5);
 
 }
 
@@ -106,10 +106,6 @@ header a {
     top: 15px;    padding: 28px 0;
     left: 15px;    border-top: 1px solid var(--border);
 }}
-.logo-img {
-    height: 40px;
-    width: auto;
-}
 
 /* 5. GENBRUGELIGE TEKSTTYPER */
 .text-muted {
@@ -140,7 +136,7 @@ header a {
     padding: 12px 20px;
     border: 1px solid transparent;
     border-radius: 7px;
-    background: linear-gradient(135deg, #F4524D, #C2285B);
+    background: linear-gradient(135deg, #2F6EA3, #4A8FC1);
     color: white;
     font: inherit;
     font-size: 13px;
@@ -150,7 +146,7 @@ header a {
 .btn:hover {
     filter: brightness(.95);
     text-decoration: none;
-    background: linear-gradient(135deg, #C2285B, #F4524D);
+    background: linear-gradient(135deg, #4A8FC1, #2F6EA3);
 }
 .btn-light {
     background: white;
@@ -181,9 +177,9 @@ header a {
 }
 .card-image {
     width: 100%;
-    height: 190px;
-    padding: 24px;
-    object-fit: contain;
+    height: 250px;
+    object-fit: cover;
+    display: block;
 }
 .card-body {
     padding: 22px;
@@ -258,6 +254,13 @@ header a {
     width: 100%;
     margin: 0 auto;
 }
+/* Formen er 500px bred og centreret, så labels og felter starter samme sted */
+.create-box-form form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
 .create-box-form form div {
     display: flex;
     flex-direction: column;
@@ -265,7 +268,6 @@ header a {
 }
 
 .create-box-form input {
-    align-self: center;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -276,7 +278,6 @@ header a {
     margin-bottom: 10px;
 }
 .create-box-form select {
-    align-self: center;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -310,17 +311,17 @@ header a {
 }
 
 .btn-delete {
-    background-color: #dc3545;
+    background-color: #2F6EA3;
     color: white;
     border: none;
 }
 
 .btn-delete:hover {
-    background-color: #b02a37;
+    background-color: #1E5A8A;
 }
 
 .btn-light {
-    background-color: #dc3545;
+    background-color: #78B7E5;
     color: white;
     border: none;
 }
@@ -361,3 +362,4 @@ footer {
     padding: 6px;
     font: inherit;
 }
+

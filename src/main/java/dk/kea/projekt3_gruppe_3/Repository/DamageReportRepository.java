@@ -22,6 +22,7 @@ public class DamageReportRepository {
     }
 
     // Gemmer rapporten og returnerer dens nye ID.
+    // Ansvarlig: Johan
     public int saveReport(DamageReport damageReport) {
         String sql = "INSERT INTO damage_report (agreement_id, created_by, report_date) VALUES (?, ?, ?)";
 
@@ -66,6 +67,7 @@ public class DamageReportRepository {
     }
 
     // Henter rapporten og dens skader ud fra lejeaftalens ID.
+    // Ansvarlig: Johan
     public DamageReport findByAgreementId(int agreementId) {
         String sql = "SELECT report_id, report_date FROM damage_report WHERE agreement_id = ?";
         Connection connection = DataSourceUtils.getConnection(dataSource);
@@ -100,6 +102,7 @@ public class DamageReportRepository {
     }
 
     // Finder lejeaftalens ID ud fra rapportens ID.
+    // Ansvarlig: Johan
     public int findAgreementIdByReportId(int reportId) {
         String sql = "SELECT agreement_id FROM damage_report WHERE report_id = ?";
 
@@ -122,6 +125,7 @@ public class DamageReportRepository {
     }
 
     // Henter rapportens skader og føjer dem til rapporten.
+    // Ansvarlig: Johan
     private void loadDamages(Connection connection, DamageReport report) throws SQLException {
         String sql = """
             SELECT damage_id, description, price

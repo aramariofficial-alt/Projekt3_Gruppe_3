@@ -8,34 +8,23 @@
     <title>Medarbejderportal</title>
 
     <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/customer.css}">
 </head>
 
 <body>
 
-<!-- OK er et link til siden uden ?success/?updated, så popup'en ikke vises igen -->
-<div th:if="${success}" class="success-popup">
-    <div class="success-popup-content">
-        <h2>✓ Lejeaftale oprettet!</h2>
-        <p>Lejeaftalen er blevet gemt</p>
-        <a class="btn" th:href="@{/data-registration}">OK</a>
-    </div>
-</div>
-
-<div th:if="${updated}" class="success-popup">
-    <div class="success-popup-content">
-        <h2>✓ Bilstatus opdateret!</h2>
-        <p>Biler med en aktiv lejeaftale står nu som udlejet</p>
-        <a class="btn" th:href="@{/data-registration}">OK</a>
-    </div>
-</div>
 <!-- HEADER -->
 <header>
     <div class="container">
 
         <nav class="row">
-            <a class="logo" href="index.html" th:href="@{/}">
+            <a class="logo" th:href="@{/data-registration}">
+                Bilabonnement
             </a>
-            <span class="logo"></span>
+
+            <a class="btn" th:href="@{/logout}">
+                Log ud
+            </a>
         </nav>
 
         <div class="section">
@@ -55,6 +44,15 @@
 
 <!-- HOVEDINDHOLD -->
 <main class="container section stack">
+    <!-- Ansvarlig: Johan -->
+    <dialog th:if="${success}" open class="notice customer-popup"
+            aria-label="Bekræftelse">
+        <span role="status">✓ Kunden er oprettet.</span>
+
+        <form method="dialog">
+            <button type="submit" aria-label="Luk beskeden">×</button>
+        </form>
+    </dialog>
 
     <div class="row">
         <div>
@@ -70,15 +68,18 @@
 
         <!-- BOKS 1 -->
         <article class="card">
-            <a class="text-small" href="#"> <!-- i stedet for # skal der skrives hvad den skal forbindes til men dette er ikke implementeret endnu -->
-                <img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Registrer ny bil i systemet">
+            <a class="text-small" href="#">
+                <img class="card-image"
+                     alt="Registrer bil billede"
+                     th:src="@{/img/registrer-bil.png}">
             </a>
 
             <div class="card-body">
                 <!-- <h3 th:text=""></h3> -->
-                <h3>Registrer ny bil</h3>
+                <h3>Registrer ny bil i systemet</h3>
+                <a class="btn" th:href="@{/cars/new}">
+                   Registrer ny bil
+                </a>
             </div>
         </article>
 
@@ -98,10 +99,10 @@
 
         <!-- BOKS 3 -->
         <article class="card">
-            <a class="text-small" href="#">
-                <img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Oversigt over alle biler">
+            <a class="text-small" th:href="@{/cars}">
+                <img class="card-image"
+                     alt="Oversigt over alle biler billede"
+                     th:src="@{/img/oversigt-over-alle-biler.png}">
             </a>
 
             <div class="card-body">
@@ -123,8 +124,20 @@
         </article>
 
 
-    </div>
 
+        <!-- BOKS 2 -->
+        <article class="card">
+            <div class="card-body">
+                <!-- Ansvarlig: Johan -->
+                <h3>Opret ny kunde</h3>
+
+                <a class="btn" th:href="@{/customers/new}">
+                    Opret ny kunde
+                </a>
+            </div>
+        </article>
+
+    </div>
 
 </main>
 
