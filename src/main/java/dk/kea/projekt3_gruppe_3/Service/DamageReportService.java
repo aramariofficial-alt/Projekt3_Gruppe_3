@@ -42,6 +42,7 @@ public class DamageReportService {
     }
 
     // Finder en bil ud fra dens vognnummer.
+    // Ansvarlig: Johan
     public Car findCar(int vehicleNumber) {
         return carRepository.findById(vehicleNumber);
     }
@@ -58,6 +59,7 @@ public class DamageReportService {
     }
 
     // Gemmer rapporten og dens skader i samme transaktion.
+    // Ansvarlig: Johan
     @Transactional
     public int createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
@@ -70,11 +72,13 @@ public class DamageReportService {
     }
 
     // Henter alle lejeaftaler for bilen.
+    // Ansvarlig: Johan
     public List<RentalAgreement> getAgreementsForCar(int vehicleNumber) {
         return rentalAgreementRepository.findByVehicleNumber(vehicleNumber);
     }
 
     // Validerer formularen og gemmer en ny skadesrapport.
+    // Ansvarlig: Johan
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
 
@@ -122,6 +126,7 @@ public class DamageReportService {
     }
 
     // Finder den valgte lejeaftale blandt bilens aftaler.
+    // Ansvarlig: Johan
     private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
         for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
             if (agreement.getAgreementId() == agreementId) {
@@ -132,6 +137,7 @@ public class DamageReportService {
     }
 
     // Henter bilens skadesrapporter med de nyeste først.
+    // Ansvarlig: Johan
     public List<DamageReport> getReportsForCar(int vehicleNumber) {
         List<DamageReport> reports = new ArrayList<>();
 

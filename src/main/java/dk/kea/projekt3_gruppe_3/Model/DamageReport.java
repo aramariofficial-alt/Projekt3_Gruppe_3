@@ -8,6 +8,7 @@ public class DamageReport {
     private int reportId;
     private RentalAgreement rentalAgreement;
     private LocalDate reportDate;
+    // Ansvarlig: Johan
     private List<Damage> damages = new ArrayList<>();
     private User createdBy;
 
@@ -18,6 +19,7 @@ public class DamageReport {
         this.createdBy = createdBy;
     }
 
+    // Ansvarlig: Johan
     public void addDamage(Damage damage) {
         damages.add(damage);
     }

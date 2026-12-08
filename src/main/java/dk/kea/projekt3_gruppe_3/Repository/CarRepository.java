@@ -24,6 +24,7 @@ public class CarRepository {
     }
 
     // Henter alle biler
+    // Ansvarlig: Johan
     public List<Car> findAll() {
         String sql = "SELECT * FROM car";
         List<Car> cars = new ArrayList<>();
@@ -48,6 +49,7 @@ public class CarRepository {
 
 
     // Henter en bestemt bil ud fra vognnummer
+    // Ansvarlig: Johan
     public Car findById(int vehicleNumber) {
         String sql = "SELECT * FROM car WHERE vehicle_number = ?";
         Car car = null;
@@ -75,6 +77,7 @@ public class CarRepository {
 
 
     // Gemmer en ny bil i databasen
+    // Ansvarlig: Johan
     public void saveCar(Car car) {
         String sql = "INSERT INTO car (vehicle_number, chassis_number, brand, model, color, status) VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -100,6 +103,7 @@ public class CarRepository {
 
 
     // Henter alle biler med en bestemt status
+    // Ansvarlig: Johan
     public List<Car> findByStatus(CarStatus status) {
         String sql = "SELECT * FROM car WHERE status = ?";
         List<Car> cars = new ArrayList<>();
@@ -141,6 +145,7 @@ public class CarRepository {
     }
 
     // Opdaterer status på en bestemt bil
+    // Ansvarlig: Johan
     public void updateStatus(int vehicleNumber, CarStatus status) {
         String sql = "UPDATE car SET status = ? WHERE vehicle_number = ?";
 
@@ -162,6 +167,7 @@ public class CarRepository {
 
 
     // Undersøger om vognnummeret allerede eksisterer
+    // Ansvarlig: Johan
     public boolean existsByVehicleNumber(int vehicleNumber) {
         String sql = "SELECT 1 FROM car WHERE vehicle_number = ?";
 
@@ -184,6 +190,7 @@ public class CarRepository {
 
 
     // Undersøger om stelnummeret allerede eksisterer
+    // Ansvarlig: Johan
     public boolean existsByChassisNumber(String chassisNumber) {
         String sql = "SELECT 1 FROM car WHERE chassis_number = ?";
 
@@ -206,6 +213,7 @@ public class CarRepository {
 
 
     // Ændrer kun status til RENTED, hvis bilen er AVAILABLE
+    // Ansvarlig: Johan
     public boolean updateStatusIfAvailable(int vehicleNumber) {
         String sql = "UPDATE car SET status = 'RENTED' WHERE vehicle_number = ? AND status = 'AVAILABLE'";
 
@@ -228,6 +236,7 @@ public class CarRepository {
 
 
     // Hjælpemetode til at oprette et Car-objekt fra databasen
+    // Ansvarlig: Johan
     private Car mapRowToCar(ResultSet resultSet) throws SQLException {
 
         return new Car(

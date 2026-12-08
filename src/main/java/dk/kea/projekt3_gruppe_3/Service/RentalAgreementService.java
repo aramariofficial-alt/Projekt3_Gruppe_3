@@ -26,6 +26,7 @@ public class RentalAgreementService {
         this.rentalAgreementRepository = rentalAgreementRepository;
     }
 
+    // Ansvarlig: Johan
     @Transactional
     public void createRentalAgreement(RentalAgreement agreement) {
 

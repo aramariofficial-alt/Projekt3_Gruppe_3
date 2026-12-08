@@ -17,6 +17,7 @@ public class Car {
         this.status = status;
     }
 
+    // Ansvarlig: Johan
     public Car() {
 
     }
@@ -66,6 +67,7 @@ public class Car {
         this.model = model;
     }
 
+    // Ansvarlig: Johan
     public boolean isAvailable() {
         return status == CarStatus.AVAILABLE;
     }

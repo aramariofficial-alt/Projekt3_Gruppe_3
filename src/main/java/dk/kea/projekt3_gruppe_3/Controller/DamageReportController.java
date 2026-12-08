@@ -58,6 +58,7 @@ public class DamageReportController {
     }
 
     // Søger efter bilens skadesrapporter.
+    // Ansvarlig: Johan
     @GetMapping("/search")
     public String searchDamageReports(
             @RequestParam(value = "vehicleNumber", required = false) Integer vehicleNumber,
@@ -87,6 +88,7 @@ public class DamageReportController {
     }
 
     // Åbner skadesformularen for den valgte bil.
+    // Ansvarlig: Johan
     @GetMapping("/review/{vehicleNumber}")
     public String showDamageReportForm(
             @PathVariable int vehicleNumber,
@@ -114,6 +116,7 @@ public class DamageReportController {
     }
 
     // Tilføjer en formularrække eller gemmer rapporten.
+    // Ansvarlig: Johan
     @PostMapping("/review/{vehicleNumber}")
     public String saveDamageReport(
             @PathVariable int vehicleNumber,
@@ -149,6 +152,7 @@ public class DamageReportController {
     }
 
     // Bevarer indtastningerne, når formularen vises igen.
+    // Ansvarlig: Johan
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
 

@@ -238,6 +238,7 @@ public class RentalAgreementRepository {
         }
     }
 
+    // Ansvarlig: Johan
     public void saveRental(RentalAgreement agreement) {
         String sql = """
                     INSERT INTO rental_agreement ( vehicle_number, customer_id, created_by, pickup_location,
@@ -267,6 +268,7 @@ public class RentalAgreementRepository {
     }
 
 
+    // Ansvarlig: Johan
     public List<RentalAgreement> findByVehicleNumber(int vehicleNumber) {
         String sql = """
             SELECT *

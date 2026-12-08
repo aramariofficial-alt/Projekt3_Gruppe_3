@@ -32,6 +32,7 @@ public class RentalAgreementController {
         this.rentalAgreementService = rentalAgreementService;
     }
 
+    // Ansvarlig: Johan
     @GetMapping("/rental-agreements/new")
     public String showCreateForm(Model model) {
 
@@ -63,6 +64,7 @@ public class RentalAgreementController {
         return "redirect:/data-registration?updated";
     }
 
+    // Ansvarlig: Johan
     @PostMapping("/rental-agreements")
     public String createAgreement(
             @RequestParam int vehicleNumber,
