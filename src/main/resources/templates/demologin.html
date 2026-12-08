@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+
+    <title>Medarbejderportal</title>
+
+    <link href="/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/customer.css}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+
+        <nav class="row">
+            <a class="logo" th:href="@{/data-registration}">
+                Bilabonnement
+            </a>
+
+            <a class="btn" th:href="@{/logout}">
+                Log ud
+            </a>
+        </nav>
+
+        <div class="section">
+            <p class="label"></p>
+
+            <h1>
+                Dataregistreringsmedarbejder
+            </h1>
+
+            <p>
+                Velkommen. God arbejdslyst
+            </p>
+        </div>
+
+    </div>
+</header>
+
+<!-- HOVEDINDHOLD -->
+<main class="container section stack">
+    <dialog th:if="${success}" open class="notice customer-popup"
+            aria-label="Bekræftelse">
+        <span role="status">✓ Kunden er oprettet.</span>
+
+        <form method="dialog">
+            <button type="submit" aria-label="Luk beskeden">×</button>
+        </form>
+    </dialog>
+
+    <div class="row">
+        <div>
+        </div>
+
+        <!-- Opdaterer bilstatus: biler med en aktiv lejeaftale sættes til RENTED -->
+        <form method="post" th:action="@{/rental-agreements/update-statuses}">
+            <button type="submit" class="btn btn-icon" title="Opdater bilstatus" aria-label="Opdater bilstatus">↻</button>
+        </form>
+    </div>
+
+    <div class="grid-3">
+
+        <!-- BOKS 1 -->
+        <article class="card">
+            <a class="text-small" th:href="@{/dashboard/dataregistration}">
+                <img class="card-image"
+                     alt="Dataregistreringsmedarbejder"
+                     th:src="@{/img/oversigt-over-alle-biler.png}">
+            </a>
+
+            <div class="card-body">
+                <h3>Dataregistreringsmedarbejder</h3>
+            </div>
+        </article>
+
+        <!-- BOKS 2 -->
+        <article class="card">
+            <a class="text-small" th:href="@{/damage-and-repair}">
+                <img class="card-image"
+                     alt=" Skade- og udbedringsmedarbejder"
+                     th:src="@{/img/oversigt-over-alle-biler.png}">
+            </a>
+
+            <div class="card-body">
+                <h3> Skade- og udbedringsmedarbejder</h3>
+            </div>
+        </article>
+
+
+
+
+        <!-- BOKS 3 -->
+        <article class="card">
+            <a class="text-small" th:href="@{/dashboard/business-developer}">
+                <img class="card-image"
+                     alt="Forretningsudvikler"
+                     th:src="@{/img/oversigt-over-alle-biler.png}">
+            </a>
+
+            <div class="card-body">
+                <h3>Forretningsudvikler</h3>
+            </div>
+        </article>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
+

@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class LoginController {
@@ -52,6 +51,10 @@ public class LoginController {
             return "redirect:/business-developer";
         }
 
+        if (role == Role.DEMO) {
+            return "redirect:/demo";
+        }
+
         return "redirect:/";
     }
 
@@ -62,7 +65,7 @@ public class LoginController {
             Model model,
             HttpSession session) {
 
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION  && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -79,7 +82,7 @@ public class LoginController {
     @GetMapping("/damage-and-repair")
     public String damageAndRepair(HttpSession session) {
 
-        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR  && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -96,4 +99,15 @@ public class LoginController {
         session.invalidate();
         return "redirect:/";
     }
+
+    @GetMapping("/demo")
+    public String demo(HttpSession session) {
+
+        if (session.getAttribute("role") != Role.DEMO) {
+            return "redirect:/";
+        }
+
+        return "demologin";
+    }
+
 }

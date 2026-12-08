@@ -21,7 +21,7 @@ public class CarController {
 
     @GetMapping("/new")
     public String showCreateCarForm(HttpSession httpSession) {
-        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION) {
+        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
         return "carForm";
@@ -45,7 +45,7 @@ public class CarController {
                             @RequestParam("color") String color,
                             HttpSession httpSession,
                             Model modelAttributes) {
-        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION) {
+        if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 

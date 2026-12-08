@@ -55,7 +55,7 @@ public class RentalAgreementController {
 
     @PostMapping("/rental-agreements/update-statuses")
     public String updateStatuses(HttpSession session) {
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
         rentalAgreementService.updateRentedCarStatuses();
