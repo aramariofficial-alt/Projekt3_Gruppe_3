@@ -6,89 +6,93 @@ CREATE DATABASE projekt3_gruppe_3_db;
 USE projekt3_gruppe_3_db;
 
 
-CREATE TABLE car (
-                     vehicle_number INT AUTO_INCREMENT PRIMARY KEY,
-                     chassis_number VARCHAR(17) NOT NULL UNIQUE,
-                     brand VARCHAR(50) NOT NULL,
-                     model VARCHAR(50) NOT NULL,
-                     color VARCHAR(50) NOT NULL,
+CREATE TABLE car
+(
+    vehicle_number INT AUTO_INCREMENT PRIMARY KEY,
+    chassis_number VARCHAR(17) NOT NULL UNIQUE,
+    brand          VARCHAR(50) NOT NULL,
+    model          VARCHAR(50) NOT NULL,
+    color          VARCHAR(50) NOT NULL,
 
-                     status ENUM(
-                     'AVAILABLE',
-                     'RENTED',
-                     'RETURNED',
-                     'DAMAGED',
-                     'READY_FOR_TRANSPORT'
-                     )NOT NULL
-
-
-);
-
-
-CREATE TABLE customer (
-                          customer_id INT AUTO_INCREMENT PRIMARY KEY,
-                          first_name VARCHAR(50) NOT NULL,
-                          last_name VARCHAR(50) NOT NULL,
-                          email VARCHAR(100) NOT NULL,
-                          phone VARCHAR(20),
-                          address VARCHAR(100)
+    status         ENUM (
+        'AVAILABLE',
+        'RENTED',
+        'RETURNED',
+        'DAMAGED',
+        'READY_FOR_TRANSPORT'
+        )                      NOT NULL
 
 
 );
-CREATE TABLE user (
-                      user_id INT AUTO_INCREMENT PRIMARY KEY,
-                      username VARCHAR(50) NOT NULL UNIQUE,
-                      password VARCHAR(255) NOT NULL,
-                      name VARCHAR(100) NOT NULL,
 
-                      role ENUM(
-                     'DATA_REGISTRATION',
-                     'DAMAGE_AND_REPAIR',
-                     'BUSINESS_DEVELOPER'
-                     ) NOT NULL
 
+CREATE TABLE customer
+(
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name  VARCHAR(50)  NOT NULL,
+    last_name   VARCHAR(50)  NOT NULL,
+    email       VARCHAR(100) NOT NULL,
+    phone       VARCHAR(20),
+    address     VARCHAR(100)
 
 
 );
-CREATE TABLE rental_agreement (
-                                  agreement_id INT AUTO_INCREMENT PRIMARY KEY,
-                                  vehicle_number int NOT NULL,
-                                  customer_id int NOT NULL,
-                                  created_by int NOT NULL,
-                                  pickup_location VARCHAR(100) NOT NULL,
-                                  start_date DATE NOT NULL,
-                                  end_date DATE NOT NULL,
-                                  monthly_price DECIMAL (10, 2) NOT NULL,
-                                  is_returned BOOLEAN NOT NULL DEFAULT FALSE,
-                                  subscription_type ENUM(
-                     'LIMITED',
-                     'UNLIMITED'
-                     ) NOT NULL,
+CREATE TABLE user
+(
+    user_id  INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50)  NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    name     VARCHAR(100) NOT NULL,
 
-                                  FOREIGN KEY (vehicle_number)
-                                      REFERENCES car(vehicle_number),
+    role     ENUM (
+        'DATA_REGISTRATION',
+        'DAMAGE_AND_REPAIR',
+        'BUSINESS_DEVELOPER',
+        'DEMO'
 
-                                  FOREIGN KEY (customer_id)
-                                      REFERENCES customer(customer_id),
-
-                                  FOREIGN KEY (created_by)
-                                      REFERENCES user(user_id)
-
+        )                 NOT NULL
 
 
 );
-CREATE TABLE damage_report (
-                               report_id INT AUTO_INCREMENT PRIMARY KEY,
-                               agreement_id INT NOT NULL UNIQUE,
-                               created_by INT NOT NULL,
-                               report_date DATE NOT NULL,
+CREATE TABLE rental_agreement
+(
+    agreement_id      INT AUTO_INCREMENT PRIMARY KEY,
+    vehicle_number    int            NOT NULL,
+    customer_id       int            NOT NULL,
+    created_by        int            NOT NULL,
+    pickup_location   VARCHAR(100)   NOT NULL,
+    start_date        DATE           NOT NULL,
+    end_date          DATE           NOT NULL,
+    monthly_price     DECIMAL(10, 2) NOT NULL,
+    is_returned       BOOLEAN        NOT NULL DEFAULT FALSE,
+    subscription_type ENUM (
+        'LIMITED',
+        'UNLIMITED'
+        )                            NOT NULL,
 
-                               FOREIGN KEY (agreement_id)
-                                   REFERENCES rental_agreement (agreement_id),
+    FOREIGN KEY (vehicle_number)
+        REFERENCES car (vehicle_number),
 
-                               FOREIGN KEY (created_by)
-                                   REFERENCES user (user_id)
+    FOREIGN KEY (customer_id)
+        REFERENCES customer (customer_id),
 
+    FOREIGN KEY (created_by)
+        REFERENCES user (user_id)
+
+
+);
+CREATE TABLE damage_report
+(
+    report_id    INT AUTO_INCREMENT PRIMARY KEY,
+    agreement_id INT  NOT NULL UNIQUE,
+    created_by   INT  NOT NULL,
+    report_date  DATE NOT NULL,
+
+    FOREIGN KEY (agreement_id)
+        REFERENCES rental_agreement (agreement_id),
+
+    FOREIGN KEY (created_by)
+        REFERENCES user (user_id)
 
 
 );
@@ -101,7 +105,6 @@ CREATE TABLE damage
 
     FOREIGN KEY (report_id)
         REFERENCES damage_report (report_id)
-
 
 
 );
