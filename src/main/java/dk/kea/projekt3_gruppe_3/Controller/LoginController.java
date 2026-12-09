@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
+// Ansvarlig Philip
 @Controller
 public class LoginController {
 
@@ -61,7 +62,6 @@ public class LoginController {
     @GetMapping("/data-registration")
     public String dataRegistration(
             @RequestParam(required = false) String success,
-            @RequestParam(required = false) String updated,
             Model model,
             HttpSession session) {
 
@@ -73,9 +73,6 @@ public class LoginController {
             model.addAttribute("success", true);
         }
 
-        if (updated != null) {
-            model.addAttribute("updated", true);
-        }
         return "dataEmployee";
     }
 

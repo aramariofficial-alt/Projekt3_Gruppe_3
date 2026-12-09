@@ -22,6 +22,7 @@ public class CarController {
     // Ansvarlig: Owen
     @GetMapping("/new")
     public String showCreateCarForm(HttpSession httpSession) {
+        // Ansvarlig Philip
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -53,6 +54,7 @@ public class CarController {
                             @RequestParam("color") String color,
                             HttpSession httpSession,
                             Model modelAttributes) {
+        // Ansvarlig Philip
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }

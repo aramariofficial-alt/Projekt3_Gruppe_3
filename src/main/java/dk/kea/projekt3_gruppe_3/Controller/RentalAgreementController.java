@@ -22,6 +22,7 @@ public class RentalAgreementController {
     private final CustomerRepository customerRepository;
     private final RentalAgreementService rentalAgreementService;
 
+    // Ansvarlig Philip
     public RentalAgreementController(
             CarRepository carRepository,
             CustomerRepository customerRepository,
@@ -33,6 +34,7 @@ public class RentalAgreementController {
     }
 
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @GetMapping("/rental-agreements/new")
     public String showCreateForm(Model model) {
 
@@ -54,17 +56,8 @@ public class RentalAgreementController {
         return "rentalForm";
     }
 
-    // Ansvarlig: Owen
-    @PostMapping("/rental-agreements/update-statuses")
-    public String updateStatuses(HttpSession session) {
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
-            return "redirect:/";
-        }
-        rentalAgreementService.updateRentedCarStatuses();
-        return "redirect:/data-registration?updated";
-    }
-
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @PostMapping("/rental-agreements")
     public String createAgreement(
             @RequestParam int vehicleNumber,
@@ -117,6 +110,7 @@ public class RentalAgreementController {
         return "redirect:/data-registration?success";
     }
 
+    // Ansvarlig Philip
     @PostMapping("/rental-agreements/return")
     public String returnCar(@RequestParam int agreementId) {
 

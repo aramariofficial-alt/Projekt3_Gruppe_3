@@ -18,6 +18,7 @@ public class RentalAgreementService {
     private final CarRepository carRepository;
     private final RentalAgreementRepository rentalAgreementRepository;
 
+    // Ansvarlig Philip
     public RentalAgreementService(CarRepository carRepository,
                                   RentalAgreementRepository rentalAgreementRepository) {
         this.carRepository = carRepository;
@@ -25,6 +26,7 @@ public class RentalAgreementService {
     }
 
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @Transactional
     public void createRentalAgreement(RentalAgreement agreement) {
 
@@ -91,14 +93,4 @@ public class RentalAgreementService {
         rentalAgreementRepository.deleteAgreement(agreementId);
     }
 
-
-    // Ansvarlig: Owen
-    @Transactional
-    public void updateRentedCarStatuses(){
-        List<RentalAgreement> rentalAgreements = rentalAgreementRepository.findActive();
-
-        for (RentalAgreement rentalAgreement : rentalAgreements){
-            carRepository.updateStatusIfAvailable(rentalAgreement.getCar().getVehicleNumber());
-        }
-    }
 }

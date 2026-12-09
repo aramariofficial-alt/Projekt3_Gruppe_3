@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Ansvarlig Philip -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -52,16 +53,6 @@
             <button type="submit" aria-label="Luk beskeden">×</button>
         </form>
     </dialog>
-
-    <div class="row">
-        <div>
-        </div>
-
-        <!-- Opdaterer bilstatus: biler med en aktiv lejeaftale sættes til RENTED -->
-        <form method="post" th:action="@{/rental-agreements/update-statuses}">
-            <button type="submit" class="btn btn-icon" title="Opdater bilstatus" aria-label="Opdater bilstatus">↻</button>
-        </form>
-    </div>
 
     <div class="grid-3">
 
