@@ -49,7 +49,7 @@ public class DamageReportController {
     @PostMapping("/repair/{vehicleNumber}")
     public String markAsRepaired(@PathVariable int vehicleNumber, HttpSession session) {
 
-        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
