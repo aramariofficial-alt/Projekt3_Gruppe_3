@@ -277,7 +277,7 @@ public class RentalAgreementRepository {
     }
 
 
-    // Ansvarlig: Johan
+    // Ansvarlig: Nico
     public List<RentalAgreement> findByVehicleNumber(int vehicleNumber) {
         String sql = """
             SELECT *
@@ -337,6 +337,7 @@ public class RentalAgreementRepository {
                 SubscriptionType.valueOf(resultSet.getString("subscription_type")),
                 new User(
                         resultSet.getInt("created_by"),
+                        resultSet.getString("username"),
                         resultSet.getString("password"),
                         resultSet.getString("name"),
                         Role.valueOf(resultSet.getString("role"))
