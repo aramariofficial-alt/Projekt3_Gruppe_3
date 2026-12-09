@@ -76,9 +76,11 @@
         </div>
     </form>
     <form th:action="@{/rental-agreements/{id}/toggle-return(id=${agreement.agreementId})}" method="post" style="display:inline">
+        <div class="button-group">
         <button class="btn" type="submit"
-                th:text="${agreement.returned ? 'Tilbageleveret ✓' : 'Ikke tilbageleveret'}">
+                th:text="${agreement.returned ? 'Registrer som ikke-tilbageleveret' : 'Registrer som tilbageleveret'}">
         </button>
+        </div>
     </form>
 </div>
 </main>

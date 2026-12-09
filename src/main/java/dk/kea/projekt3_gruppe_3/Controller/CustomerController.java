@@ -33,7 +33,7 @@ public class CustomerController {
         Customer customer = new Customer(0, firstName, lastName, email, phone, address);
         customerRepository.saveCustomer(customer);
 
-        redirectAttributes.addFlashAttribute("success", "Kunden er oprettet.");
+        redirectAttributes.addFlashAttribute("successCustomer", "Kunden er oprettet.");
         return "redirect:/data-registration";
 
     }

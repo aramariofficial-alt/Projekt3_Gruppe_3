@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/cars")
@@ -53,8 +54,13 @@ public class CarController {
                             @RequestParam("model") String model,
                             @RequestParam("color") String color,
                             HttpSession httpSession,
+<<<<<<< Updated upstream
                             Model modelAttributes) {
         // Ansvarlig Philip
+=======
+                            Model modelAttributes,
+                            RedirectAttributes redirectAttributes) {
+>>>>>>> Stashed changes
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -68,7 +74,7 @@ public class CarController {
             modelAttributes.addAttribute("error", e.getMessage());
             return "carForm";
         }
-
+        redirectAttributes.addFlashAttribute("successCar", "Bilen er oprettet.");
         return "redirect:/data-registration";
     }
 }
