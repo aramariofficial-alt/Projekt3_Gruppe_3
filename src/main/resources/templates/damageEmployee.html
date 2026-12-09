@@ -24,6 +24,8 @@
             <a class="btn" th:href="@{/logout}">
                 Log ud
             </a>
+            <a class="btn" th:if="${session.role == T(dk.kea.projekt3_gruppe_3.Model.Role).DEMO}"
+               th:href="@{/demo}">← Tilbage</a>
         </nav>
 
         <div class="section">
@@ -60,11 +62,12 @@
             <img class="card-image"
                  alt="Oversigt over alle biler billede"
                  th:src="@{/img/biler-der-mangler-at-blive-håndteret.png}">
-            <a class="text-small" th:href="@{/damage-reports/returned-cars}">
-            </a>
-
             <div class="card-body">
                 <h3>Oversigt over biler der mangler at blive håndteret</h3>
+            <a class="btn" th:href="@{/damage-reports/returned-cars}">
+                Se oversigt
+            </a>
+
             </div>
         </article>
 
@@ -72,16 +75,15 @@
 
         <!-- BOKS 2 -->
         <article class="card">
-            <a class="text-small" th:href="@{/damage-reports/search}">
                 <img class="card-image"
                      alt="Oversigt over alle biler billede"
                      th:src="@{/img/find-skadesrapporter.png}">
-            </a>
-
             <div class="card-body">
-                <!-- Ansvarlig: Johan -->
-                <h3>Find skadesrapporter</h3>
+                <h3>Find skadesrapporter ud fra vognnummer</h3>
 
+            <a class="btn" th:href="@{/damage-reports/search}">
+                    Find skadesraport
+            </a>
             </div>
         </article>
 
