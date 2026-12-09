@@ -54,13 +54,9 @@ public class CarController {
                             @RequestParam("model") String model,
                             @RequestParam("color") String color,
                             HttpSession httpSession,
-<<<<<<< Updated upstream
-                            Model modelAttributes) {
-        // Ansvarlig Philip
-=======
                             Model modelAttributes,
                             RedirectAttributes redirectAttributes) {
->>>>>>> Stashed changes
+        // Ansvarlig Philip
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }

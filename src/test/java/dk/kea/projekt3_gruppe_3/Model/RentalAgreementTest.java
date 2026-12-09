@@ -49,7 +49,7 @@ class RentalAgreementTest {
     private RentalAgreement createAgreement(LocalDate startDate, LocalDate endDate) {
         Car car = new Car(1, "WVWZZZAUZPW100001", "Volkswagen", "Golf", "Hvid", CarStatus.RENTED);
         Customer customer = new Customer(1, "Anders", "Jensen", "anders.jensen@example.dk", "20123456", "Testvej 1, 2605 Brøndby");
-        User createdBy = new User(2, "datareg", "1234", "Sofie Dataregistrering", Role.DATA_REGISTRATION);
+        User createdBy = new User(2, "1234", "Sofie Dataregistrering", Role.DATA_REGISTRATION);
 
         return new RentalAgreement(
                 1,
