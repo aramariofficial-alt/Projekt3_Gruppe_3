@@ -96,6 +96,7 @@ CREATE TABLE damage_report
 
 
 );
+-- Ansvarlig Philip
 CREATE TABLE damage
 (
     damage_id   INT AUTO_INCREMENT PRIMARY KEY,

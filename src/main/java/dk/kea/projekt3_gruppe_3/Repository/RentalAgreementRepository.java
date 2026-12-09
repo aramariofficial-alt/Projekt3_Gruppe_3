@@ -50,6 +50,7 @@ public class RentalAgreementRepository {
     }
 
     // Marcus
+    // Ansvarlig Philip
     public List<RentalAgreement> findEnded() {
         String sql = """
             SELECT * FROM rental_agreement
@@ -171,6 +172,7 @@ public class RentalAgreementRepository {
     }
 
     // Marcus
+    // Ansvarlig Philip
     public RentalAgreement findById(int agreementId) {
         String sql = """
             SELECT * FROM rental_agreement
