@@ -68,11 +68,9 @@
 
         <!-- BOKS 1 -->
         <article class="card">
-            <a class="text-small" href="#">
                 <img class="card-image"
                      alt="Registrer bil billede"
                      th:src="@{/img/registrer-bil.png}">
-            </a>
 
             <div class="card-body">
                 <!-- <h3 th:text=""></h3> -->
@@ -88,6 +86,7 @@
             <img class="card-image"
                  alt="Registrer bil billede"
                  th:src="@{/img/registrer-ny-lejeaftale.png}">
+
             <div class="card-body">
                 <h3>Registrer ny lejeaftale</h3>
 
@@ -102,15 +101,17 @@
 
         <!-- BOKS 3 -->
         <article class="card">
-            <a class="text-small" th:href="@{/cars}">
                 <img class="card-image"
                      alt="Oversigt over alle biler billede"
                      th:src="@{/img/oversigt-over-alle-biler.png}">
-            </a>
 
             <div class="card-body">
                 <h3>Oversigt over alle biler</h3>
-            </div>
+
+            <a class="btn" th:href="@{/cars}">
+                Vis biler
+                </a>
+             </div>
         </article>
 
 
