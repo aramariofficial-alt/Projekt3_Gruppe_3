@@ -104,6 +104,7 @@ public class CarRepository {
 
     // Henter alle biler med en bestemt status
     // Ansvarlig: Johan
+    // Ansvarlig: Nico
     public List<Car> findByStatus(CarStatus status) {
         String sql = "SELECT * FROM car WHERE status = ?";
         List<Car> cars = new ArrayList<>();

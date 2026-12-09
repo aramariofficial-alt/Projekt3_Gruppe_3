@@ -24,7 +24,7 @@ public class DamageReportController {
 
     private final DamageReportService damageReportService;
 
-    // Ansvalig: Nico
+    // Ansvarlig: Nico
     // Modtager servicen til skadesrapporter.
     public DamageReportController(DamageReportService damageReportService) {
         this.damageReportService = damageReportService;
@@ -93,6 +93,7 @@ public class DamageReportController {
 
     // Åbner skadesformularen for den valgte bil.
     // Ansvarlig: Johan
+    // Ansvarlig: Nico
     @GetMapping("/review/{vehicleNumber}")
     public String showDamageReportForm(
             @PathVariable int vehicleNumber,

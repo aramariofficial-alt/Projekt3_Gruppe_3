@@ -103,6 +103,7 @@ public class DamageReportRepository {
 
     // Finder lejeaftalens ID ud fra rapportens ID.
     // Ansvarlig: Johan
+    // Ansvarlig: Nico
     public int findAgreementIdByReportId(int reportId) {
         String sql = "SELECT agreement_id FROM damage_report WHERE report_id = ?";
 

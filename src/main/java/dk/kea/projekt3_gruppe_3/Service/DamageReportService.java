@@ -32,11 +32,13 @@ public class DamageReportService {
     }
 
     // Henter returnerede biler, der venter på gennemgang.
+    // Ansvarlig: Nico
     public List<Car> getReturnedCars() {
         return carRepository.findByStatus(CarStatus.RETURNED);
     }
 
     // Henter skadede biler, der venter på reparation.
+    // Ansvarlig: Nico
     public List<Car> getDamagedCars() {
         return carRepository.findByStatus(CarStatus.DAMAGED);
     }
@@ -79,6 +81,7 @@ public class DamageReportService {
 
     // Validerer formularen og gemmer en ny skadesrapport.
     // Ansvarlig: Johan
+    // Ansvarlig: Nico
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
 

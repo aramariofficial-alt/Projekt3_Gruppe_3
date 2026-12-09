@@ -59,6 +59,7 @@ public class LoginController {
         return "redirect:/";
     }
 
+    // Ansvarlig: Nico
     @GetMapping("/data-registration")
     public String dataRegistration(
             @RequestParam(required = false) String success,
@@ -75,7 +76,7 @@ public class LoginController {
 
         return "dataEmployee";
     }
-
+    // Ansvarlig: Nico
     @GetMapping("/damage-and-repair")
     public String damageAndRepair(HttpSession session) {
 
@@ -91,6 +92,7 @@ public class LoginController {
         return "redirect:/dashboard/business-developer";
     }
 
+    // Ansvarlig: Nico
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
