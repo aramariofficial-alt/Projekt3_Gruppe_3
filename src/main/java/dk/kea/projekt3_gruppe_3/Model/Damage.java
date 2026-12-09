@@ -5,6 +5,7 @@ public class Damage {
     private String description;
     private double price;
 
+    // Ansvarlig Nico
     public Damage(int damageId, String description, double price) {
         this.damageId = damageId;
         this.description = description;

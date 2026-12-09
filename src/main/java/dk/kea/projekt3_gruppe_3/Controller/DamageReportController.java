@@ -24,11 +24,13 @@ public class DamageReportController {
 
     private final DamageReportService damageReportService;
 
+    // Ansvalig: Nico
     // Modtager servicen til skadesrapporter.
     public DamageReportController(DamageReportService damageReportService) {
         this.damageReportService = damageReportService;
     }
 
+    // Ansvarlig Nico:
     // Viser returnerede og skadede biler.
     @GetMapping("/returned-cars")
     public String showReturnedCars(HttpSession session, Model model) {
