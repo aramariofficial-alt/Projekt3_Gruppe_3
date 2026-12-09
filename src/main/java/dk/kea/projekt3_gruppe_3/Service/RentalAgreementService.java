@@ -93,14 +93,4 @@ public class RentalAgreementService {
         rentalAgreementRepository.deleteAgreement(agreementId);
     }
 
-
-    // Ansvarlig: Owen
-    @Transactional
-    public void updateRentedCarStatuses(){
-        List<RentalAgreement> rentalAgreements = rentalAgreementRepository.findActive();
-
-        for (RentalAgreement rentalAgreement : rentalAgreements){
-            carRepository.updateStatusIfAvailable(rentalAgreement.getCar().getVehicleNumber());
-        }
-    }
 }

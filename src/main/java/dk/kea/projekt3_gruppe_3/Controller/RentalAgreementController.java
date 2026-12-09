@@ -54,16 +54,6 @@ public class RentalAgreementController {
         return "rentalForm";
     }
 
-    // Ansvarlig: Owen
-    @PostMapping("/rental-agreements/update-statuses")
-    public String updateStatuses(HttpSession session) {
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
-            return "redirect:/";
-        }
-        rentalAgreementService.updateRentedCarStatuses();
-        return "redirect:/data-registration?updated";
-    }
-
     // Ansvarlig: Johan
     @PostMapping("/rental-agreements")
     public String createAgreement(
