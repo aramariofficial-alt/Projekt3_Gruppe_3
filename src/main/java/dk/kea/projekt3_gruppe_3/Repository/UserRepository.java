@@ -37,7 +37,6 @@ public class UserRepository {
                 if (resultSet.next()) {
                     return new User(
                             resultSet.getInt("user_id"),
-                            resultSet.getString("username"),
                             resultSet.getString("password"),
                             resultSet.getString("name"),
                             Role.valueOf(resultSet.getString("role"))

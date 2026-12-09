@@ -42,10 +42,6 @@ public class Car {
         return this.status;
     }
 
-    public void setChassisNumber(String chassisNumber) {
-        this.chassisNumber = chassisNumber;
-    }
-
     public String getColor() {
         return color;
     }
@@ -65,11 +61,6 @@ public class Car {
 
     public void setModel(String model) {
         this.model = model;
-    }
-
-    // Ansvarlig: Johan
-    public boolean isAvailable() {
-        return status == CarStatus.AVAILABLE;
     }
 
     public void setStatus(CarStatus status) {

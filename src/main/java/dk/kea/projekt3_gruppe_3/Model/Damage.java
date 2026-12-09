@@ -11,27 +11,11 @@ public class Damage {
         this.price = price;
     }
 
-    public int getDamageId() {
-        return damageId;
-    }
-
     public String getDescription() {
         return description;
     }
 
     public double getPrice() {
         return price;
-    }
-
-    public void setDamageId(int damageId) {
-        this.damageId = damageId;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
     }
 }

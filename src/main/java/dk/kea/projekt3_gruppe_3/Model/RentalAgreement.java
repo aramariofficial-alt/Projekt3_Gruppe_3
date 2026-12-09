@@ -34,18 +34,6 @@ public class RentalAgreement {
         return !today.isBefore(startDate) && !today.isAfter(endDate);
     }
 
-    public boolean hasEnded() {
-        return LocalDate.now().isAfter(endDate);
-    }
-
-    public int getDurationInMonths() {
-        return (int) ChronoUnit.MONTHS.between(startDate, endDate);
-    }
-
-    public double getTotalPrice() {
-        return monthlyPrice * getDurationInMonths();
-    }
-
     public int getAgreementId() {
         return agreementId;
     }
@@ -82,10 +70,6 @@ public class RentalAgreement {
         return createdBy;
     }
 
-    public void setAgreementId(int agreementId) {
-        this.agreementId = agreementId;
-    }
-
     public void setCar(Car car) {
         this.car = car;
     }
@@ -117,10 +101,6 @@ public class RentalAgreement {
         return returned;
     }
 
-
-    public void setCreatedBy(User createdBy) {
-        this.createdBy = createdBy;
-    }
     public void setReturned(boolean returned) {
         this.returned = returned;
 

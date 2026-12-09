@@ -1,6 +1,5 @@
 package dk.kea.projekt3_gruppe_3.Service;
 
-import dk.kea.projekt3_gruppe_3.Model.Car;
 import dk.kea.projekt3_gruppe_3.Model.CarStatus;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
@@ -12,7 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static java.util.Arrays.stream;
 
 @Service
 public class RentalAgreementService {
