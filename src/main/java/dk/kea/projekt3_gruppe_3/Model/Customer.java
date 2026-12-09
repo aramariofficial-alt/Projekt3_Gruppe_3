@@ -8,6 +8,7 @@ public class Customer {
     private String phone;
     private String address;
 
+    // Ansvarlig Nico
     public Customer(int customerId, String firstName, String lastName, String email, String phone, String address) {
         this.customerId = customerId;
         this.firstName = firstName;

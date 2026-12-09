@@ -15,6 +15,7 @@ public class RentalAgreement {
     private SubscriptionType subscriptionType;
     private User createdBy;
 
+    // Ansvarlig Nico
     public RentalAgreement(int agreementId, Car car, Customer customer, String pickupLocation,
                            LocalDate startDate, LocalDate endDate, double monthlyPrice,
                            SubscriptionType subscriptionType, User createdBy) {
@@ -28,7 +29,7 @@ public class RentalAgreement {
         this.subscriptionType = subscriptionType;
         this.createdBy = createdBy;
     }
-
+    // Ansvarlig Nico
     public boolean isActive() {
         LocalDate today = LocalDate.now();
         return !today.isBefore(startDate) && !today.isAfter(endDate);

@@ -7,6 +7,7 @@ public class User {
     private String name;
     private Role role;
 
+    // Ansvarlig Nico
     public User(int userId, String username, String password, String name, Role role) {
         this.userId = userId;
         this.username = username;
