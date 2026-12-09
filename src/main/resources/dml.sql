@@ -13,7 +13,7 @@ USE projekt3_gruppe_3_db;
 -- Brugere (én pr. rolle + demo/demo, som opgaven kræver)
 -- ---------------------------------------------------------------------
 INSERT INTO user (user_id, username, password, name, role) VALUES
-    (1, 'demo',       'demo', 'Demo Bruger',          'BUSINESS_DEVELOPER'),
+    (1, 'demo',       'demo', 'Demo Bruger',          'DEMO'),
     (2, 'datareg',    '1234', 'Sofie Dataregistrering', 'DATA_REGISTRATION'),
     (3, 'skade',      '1234', 'Mads Skadesgennemgang',  'DAMAGE_AND_REPAIR'),
     (4, 'forretning', '1234', 'Laura Forretning',       'BUSINESS_DEVELOPER');

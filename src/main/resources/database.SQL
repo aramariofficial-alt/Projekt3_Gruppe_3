@@ -44,7 +44,8 @@ CREATE TABLE user (
                       role ENUM(
                      'DATA_REGISTRATION',
                      'DAMAGE_AND_REPAIR',
-                     'BUSINESS_DEVELOPER'
+                     'BUSINESS_DEVELOPER',
+                     'DEMO'
                      ) NOT NULL
 
 
