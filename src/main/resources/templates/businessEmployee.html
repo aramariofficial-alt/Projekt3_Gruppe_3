@@ -25,6 +25,8 @@
             <a class="btn" th:href="@{/logout}">
                 Log ud
             </a>
+            <a class="btn" th:if="${session.role == T(dk.kea.projekt3_gruppe_3.Model.Role).DEMO}"
+               th:href="@{/demo}">← Tilbage</a>
         </nav>
 
         <div class="section">
