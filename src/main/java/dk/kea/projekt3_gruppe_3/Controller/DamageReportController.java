@@ -33,6 +33,7 @@ public class DamageReportController {
     @GetMapping("/returned-cars")
     public String showReturnedCars(HttpSession session, Model model) {
 
+        // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -65,6 +66,7 @@ public class DamageReportController {
             HttpSession session,
             Model model) {
 
+        // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -95,6 +97,7 @@ public class DamageReportController {
             HttpSession session,
             Model model) {
 
+        // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -126,6 +129,7 @@ public class DamageReportController {
             Model model) {
 
         User employee = (User) session.getAttribute("loggedInUser");
+        // Ansvarlig Philip
         if (employee == null || employee.getRole() != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }

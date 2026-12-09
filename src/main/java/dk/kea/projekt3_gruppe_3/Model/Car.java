@@ -1,6 +1,7 @@
 package dk.kea.projekt3_gruppe_3.Model;
 
 public class Car {
+    // Ansvarlig Philip
     private int vehicleNumber;
     private String chassisNumber;
     private String brand;
@@ -8,6 +9,7 @@ public class Car {
     private String color;
     private CarStatus status;
 
+    // Ansvarlig Philip
     public Car(int vehicleNumber, String chassisNumber, String brand, String model, String color, CarStatus status){
         this.vehicleNumber = vehicleNumber;
         this.chassisNumber = chassisNumber;
@@ -54,15 +56,18 @@ public class Car {
         this.color = color;
     }
 
+    // Ansvarlig Philip
     public void setVehicleNumber(int vehicleNumber) {
         this.vehicleNumber = vehicleNumber;
     }
 
+    // Ansvarlig Philip
     public void setBrand(String brand) {
         this.brand = brand;
     }
 
 
+    // Ansvarlig Philip
     public void setModel(String model) {
         this.model = model;
     }
@@ -72,6 +77,7 @@ public class Car {
         return status == CarStatus.AVAILABLE;
     }
 
+    // Ansvarlig Philip
     public void setStatus(CarStatus status) {
         this.status = status;
     }

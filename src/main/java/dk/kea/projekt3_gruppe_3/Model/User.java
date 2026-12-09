@@ -15,6 +15,7 @@ public class User {
         this.role = role;
     }
 
+    // Ansvarlig Philip
     public User() {
 
     }

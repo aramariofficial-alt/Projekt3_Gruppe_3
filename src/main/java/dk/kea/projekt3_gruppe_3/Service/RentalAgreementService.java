@@ -20,6 +20,7 @@ public class RentalAgreementService {
     private final CarRepository carRepository;
     private final RentalAgreementRepository rentalAgreementRepository;
 
+    // Ansvarlig Philip
     public RentalAgreementService(CarRepository carRepository,
                                   RentalAgreementRepository rentalAgreementRepository) {
         this.carRepository = carRepository;
@@ -27,6 +28,7 @@ public class RentalAgreementService {
     }
 
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @Transactional
     public void createRentalAgreement(RentalAgreement agreement) {
 
