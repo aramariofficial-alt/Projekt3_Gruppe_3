@@ -80,6 +80,7 @@ public class RentalAgreementRepository {
         return endedRentalAgreements;
     }
     // Marcus
+    // Nico
     // Finder alle agreements
     public List<RentalAgreement> findAllAgreements() {
         String sql = """
