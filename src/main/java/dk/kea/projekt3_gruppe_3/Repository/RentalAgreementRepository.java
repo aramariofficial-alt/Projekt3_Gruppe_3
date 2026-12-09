@@ -18,7 +18,7 @@ public class RentalAgreementRepository {
     public RentalAgreementRepository(DataSource dataSource) {
         this.dataSource = dataSource;
     }
-    
+
     // Ansvarlig: Owen
     public List<RentalAgreement> findActive() {
         String sql = """
