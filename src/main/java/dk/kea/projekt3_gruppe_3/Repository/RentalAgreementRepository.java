@@ -1,6 +1,5 @@
 package dk.kea.projekt3_gruppe_3.Repository;
 
-
 import dk.kea.projekt3_gruppe_3.Model.*;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.stereotype.Repository;
@@ -28,14 +27,11 @@ public class RentalAgreementRepository {
                 JOIN `user` ON rental_agreement.created_by = `user`.user_id
                 WHERE CURDATE() BETWEEN rental_agreement.start_date AND rental_agreement.end_date""";
 
-
         List<RentalAgreement> activeRentalAgreements = new ArrayList<>();
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
-
-
             while (resultSet.next()) {
                 activeRentalAgreements.add(mapRowToRentalAgreement(resultSet));
             }
@@ -66,7 +62,6 @@ public class RentalAgreementRepository {
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
-
             while (resultSet.next()) {
                 endedRentalAgreements.add(mapRowToRentalAgreement(resultSet));
             }
@@ -78,35 +73,6 @@ public class RentalAgreementRepository {
         }
 
         return endedRentalAgreements;
-    }
-    // Marcus
-    // Nico
-    // Finder alle agreements
-    public List<RentalAgreement> findAllAgreements() {
-        String sql = """
-                SELECT * FROM rental_agreement
-                JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
-                JOIN customer ON rental_agreement.customer_id = customer.customer_id
-                JOIN `user` ON rental_agreement.created_by = `user`.user_id
-                """;
-
-        List<RentalAgreement> agreements = new ArrayList<>();
-        Connection connection = DataSourceUtils.getConnection(dataSource);
-
-        try (PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
-
-            while (resultSet.next()) {
-                agreements.add(mapRowToRentalAgreement(resultSet));
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error finding all rental agreements", e);
-        } finally {
-            DataSourceUtils.releaseConnection(connection, dataSource);
-        }
-
-        return agreements;
     }
 
     // Marcus
@@ -124,6 +90,7 @@ public class RentalAgreementRepository {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
+
     // Marcus
     public void unmarkAsReturned(int agreementId) {
         String sql = "UPDATE rental_agreement SET is_returned = FALSE WHERE agreement_id = ?";
@@ -154,7 +121,6 @@ public class RentalAgreementRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setDate(1, Date.valueOf(endDate));
 
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -186,11 +152,9 @@ public class RentalAgreementRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setInt(1, agreementId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-
                 if (resultSet.next()) {
                     return mapRowToRentalAgreement(resultSet);
                 }
@@ -204,7 +168,6 @@ public class RentalAgreementRepository {
 
         return null;
     }
-
 
     // Marcus
     // sletter en agreement ud fra id
@@ -224,8 +187,8 @@ public class RentalAgreementRepository {
     }
 
     // Marcus
-    //opdaterer en eksisterende lejeaftale i MySQL. Den bruger aftalens agreement_id til at finde rækken
-    //og gemmer nyt afhentningssted, startdato, slutdato, månedspris og abonnementstype
+    // Opdaterer en eksisterende lejeaftale i MySQL. Den bruger aftalens agreement_id til at finde rækken
+    // og gemmer nyt afhentningssted, startdato, slutdato, månedspris og abonnementstype
     public void updateActiveAgreement(RentalAgreement rentalAgreement) {
         String sql = """
                 UPDATE rental_agreement SET pickup_location = ?, start_date = ?, end_date = ?,
@@ -277,7 +240,6 @@ public class RentalAgreementRepository {
         }
     }
 
-
     // Ansvarlig: Nico
     public List<RentalAgreement> findByVehicleNumber(int vehicleNumber) {
         String sql = """
@@ -310,10 +272,8 @@ public class RentalAgreementRepository {
         return agreements;
     }
 
-
     // Ansvarlig: Owen
     private RentalAgreement mapRowToRentalAgreement(ResultSet resultSet) throws SQLException {
-
         RentalAgreement agreement = new RentalAgreement(
                 resultSet.getInt("agreement_id"),
                 new Car(

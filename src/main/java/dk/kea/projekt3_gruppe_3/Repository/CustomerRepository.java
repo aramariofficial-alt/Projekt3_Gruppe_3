@@ -73,7 +73,6 @@ public class CustomerRepository {
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
-
             while (resultSet.next()) {
                 customers.add(mapRowToCustomer(resultSet));
             }

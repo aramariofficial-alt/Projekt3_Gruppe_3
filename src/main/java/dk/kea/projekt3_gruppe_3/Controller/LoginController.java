@@ -27,7 +27,6 @@ public class LoginController {
     public String getRole(@RequestParam String username,
                           @RequestParam String password,
                           HttpSession session) {
-
         session.removeAttribute("role");
         session.removeAttribute("loggedInUser");
         User user = userRepository.findByUsernameAndPassword(username, password);
@@ -65,8 +64,7 @@ public class LoginController {
             @RequestParam(required = false) String success,
             Model model,
             HttpSession session) {
-
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION  && session.getAttribute("role") != Role.DEMO) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -76,11 +74,11 @@ public class LoginController {
 
         return "dataEmployee";
     }
+
     // Ansvarlig: Nico
     @GetMapping("/damage-and-repair")
     public String damageAndRepair(HttpSession session) {
-
-        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR  && session.getAttribute("role") != Role.DEMO) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -101,12 +99,10 @@ public class LoginController {
 
     @GetMapping("/demo")
     public String demo(HttpSession session) {
-
         if (session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
         return "demologin";
     }
-
 }

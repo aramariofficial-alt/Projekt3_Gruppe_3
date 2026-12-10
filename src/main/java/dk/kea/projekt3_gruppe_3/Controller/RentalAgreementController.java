@@ -27,7 +27,6 @@ public class RentalAgreementController {
             CarRepository carRepository,
             CustomerRepository customerRepository,
             RentalAgreementService rentalAgreementService) {
-
         this.carRepository = carRepository;
         this.customerRepository = customerRepository;
         this.rentalAgreementService = rentalAgreementService;
@@ -37,7 +36,6 @@ public class RentalAgreementController {
     // Ansvarlig Philip
     @GetMapping("/rental-agreements/new")
     public String showCreateForm(Model model) {
-
         model.addAttribute(
                 "availableCars",
                 carRepository.findByStatus(CarStatus.AVAILABLE)
@@ -73,7 +71,6 @@ public class RentalAgreementController {
             @RequestParam SubscriptionType subscriptionType,
             HttpSession session,
             Model model) {
-
         // Den indloggede medarbejder bliver gemt som created_by
         User employee = (User) session.getAttribute("loggedInUser");
         if (employee == null) {
@@ -113,11 +110,11 @@ public class RentalAgreementController {
     // Ansvarlig Philip
     @PostMapping("/rental-agreements/return")
     public String returnCar(@RequestParam int agreementId) {
-
         rentalAgreementService.toggleReturn(agreementId);
 
         return "redirect:/data-registration";
     }
+
     // Marcus
     @PostMapping("/rental-agreements/{id}/toggle-return")
     public String toggleReturn(@PathVariable int id) {
@@ -149,7 +146,6 @@ public class RentalAgreementController {
                                   @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
                                   @RequestParam double monthlyPrice,
                                   @RequestParam SubscriptionType subscriptionType) {
-
         RentalAgreement agreement = rentalAgreementService.getAgreementById(id);
         agreement.setPickupLocation(pickupLocation);
         agreement.setStartDate(startDate);

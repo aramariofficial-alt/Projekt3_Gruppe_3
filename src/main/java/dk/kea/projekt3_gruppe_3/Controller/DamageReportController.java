@@ -16,9 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@Controller
-
 // Samler ruterne til skadesrapporter.
+@Controller
 @RequestMapping("/damage-reports")
 public class DamageReportController {
 
@@ -34,7 +33,6 @@ public class DamageReportController {
     // Viser returnerede og skadede biler.
     @GetMapping("/returned-cars")
     public String showReturnedCars(HttpSession session, Model model) {
-
         // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
@@ -50,7 +48,6 @@ public class DamageReportController {
     // Markerer en skadet bil som udbedret (DAMAGED -> READY_FOR_TRANSPORT).
     @PostMapping("/repair/{vehicleNumber}")
     public String markAsRepaired(@PathVariable int vehicleNumber, HttpSession session) {
-
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -67,7 +64,6 @@ public class DamageReportController {
             @RequestParam(value = "vehicleNumber", required = false) Integer vehicleNumber,
             HttpSession session,
             Model model) {
-
         // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
@@ -99,7 +95,6 @@ public class DamageReportController {
             @PathVariable int vehicleNumber,
             HttpSession session,
             Model model) {
-
         // Ansvarlig Philip
         if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
@@ -130,7 +125,6 @@ public class DamageReportController {
             @RequestParam MultiValueMap<String, String> fields,
             HttpSession session,
             Model model) {
-
         User employee = (User) session.getAttribute("loggedInUser");
         // Ansvarlig Philip
         if (employee == null || employee.getRole() != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
@@ -162,7 +156,6 @@ public class DamageReportController {
     // Ansvarlig: Johan
     private void keepDamageFields(Model model, Integer agreementId,
                                   MultiValueMap<String, String> fields, int extraRows) {
-
         List<String> descriptions = fields.getOrDefault("description", List.of());
         List<String> prices = fields.getOrDefault("price", List.of());
 
@@ -172,5 +165,4 @@ public class DamageReportController {
         model.addAttribute("damageRowCount",
                 Math.max(2, Math.max(descriptions.size(), prices.size())) + extraRows);
     }
-
 }

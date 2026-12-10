@@ -48,15 +48,15 @@ public class DashboardService {
         return sumMonthlyPrices(activeRentalAgreements);
     }
 
-    public double sumMonthlyPrices(List<RentalAgreement> agreements){
+    public double sumMonthlyPrices(List<RentalAgreement> agreements) {
         double sum = 0;
-        for (RentalAgreement agreement : agreements){
+        for (RentalAgreement agreement : agreements) {
             sum += agreement.getMonthlyPrice();
         }
         return sum;
     }
 
-    public int countExpectedReturns(LocalDate localDate){
+    public int countExpectedReturns(LocalDate localDate) {
         return rentalAgreementRepository.findByEndDate(localDate).size();
     }
 }

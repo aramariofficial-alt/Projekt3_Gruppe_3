@@ -8,6 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 // Ansvarlig: Owen
 @SpringBootTest
 class DashboardServiceTest {
@@ -15,13 +16,12 @@ class DashboardServiceTest {
     private DashboardService dashboardService;
 
     @Test
-    public void sumOfStatusCountsEqualsTotalCars(){
+    public void sumOfStatusCountsEqualsTotalCars() {
         Map<CarStatus, Integer> carCountByStatus = dashboardService.countCarsByStatus();
         int sum = 0;
-        for (int count : carCountByStatus.values()){
+        for (int count : carCountByStatus.values()) {
             sum += count;
         }
         assertEquals(dashboardService.countTotalCars(),sum);
     }
-
 }

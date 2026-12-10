@@ -14,11 +14,6 @@ public class User {
         this.role = role;
     }
 
-    // Ansvarlig Philip
-    public User() {
-
-    }
-
     public int getUserId() {
         return userId;
     }
@@ -33,17 +28,5 @@ public class User {
 
     public Role getRole() {
         return role;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
     }
 }

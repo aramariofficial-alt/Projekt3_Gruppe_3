@@ -101,30 +101,6 @@ public class DamageReportRepository {
         }
     }
 
-    // Finder lejeaftalens ID ud fra rapportens ID.
-    // Ansvarlig: Johan
-    // Ansvarlig: Nico
-    public int findAgreementIdByReportId(int reportId) {
-        String sql = "SELECT agreement_id FROM damage_report WHERE report_id = ?";
-
-        Connection connection = DataSourceUtils.getConnection(dataSource);
-
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, reportId);
-
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (resultSet.next()) {
-                    return resultSet.getInt("agreement_id");
-                }
-                throw new RuntimeException("Skadesrapport blev ikke fundet");
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Fejl ved søgning efter lejeaftale", e);
-        } finally {
-            DataSourceUtils.releaseConnection(connection, dataSource);
-        }
-    }
-
     // Henter rapportens skader og føjer dem til rapporten.
     // Ansvarlig: Johan
     private void loadDamages(Connection connection, DamageReport report) throws SQLException {

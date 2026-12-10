@@ -34,7 +34,6 @@ public class DashboardController {
             Model model,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
             HttpSession session) {
-
         // Ansvarlig Philip
         if (session.getAttribute("role") != Role.BUSINESS_DEVELOPER && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";

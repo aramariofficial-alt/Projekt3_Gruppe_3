@@ -35,6 +35,5 @@ public class CustomerController {
 
         redirectAttributes.addFlashAttribute("successCustomer", "Kunden er oprettet.");
         return "redirect:/data-registration";
-
     }
 }

@@ -24,8 +24,8 @@ class CarServiceTest {
     @InjectMocks
     private CarService carService;
 
+    // Tester at en bil bliver gemt, når stelnummeret ikke findes i forvejen
     @Test
-        // Tester at en bil bliver gemt, når stelnummeret ikke findes i forvejen
     void createCar_happyFlow() {
         // Arrange
         Car car = new Car(0, "WVWZZZ1JZ3W386752", "Volkswagen", "Golf", "Blå", CarStatus.AVAILABLE);
@@ -38,8 +38,8 @@ class CarServiceTest {
         verify(carRepository, times(1)).saveCar(car);
     }
 
+    // Tester at der kastes en IllegalArgumentException, når stelnummeret allerede eksisterer i systemet
     @Test
-        // Tester at der kastes en IllegalArgumentException, når stelnummeret allerede eksisterer i systemet
     void createCar_exceptionFlow() {
         // Arrange
         Car car = new Car(0, "WVWZZZ1JZ3W386752", "Volkswagen", "Golf", "Blå", CarStatus.AVAILABLE);

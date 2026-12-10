@@ -40,12 +40,14 @@ public class CarController {
         model.addAttribute("selectedSort", sort);
         return "show-cars";
     }
+
     // Marcus
     @PostMapping("/{id}/delete")
     public String deleteCar(@PathVariable int id) {
         carService.deleteCar(id);
         return "redirect:/cars";
     }
+
     // Ansvarlig: Owen
     // Opretter en ny bil ud fra formularen
     @PostMapping

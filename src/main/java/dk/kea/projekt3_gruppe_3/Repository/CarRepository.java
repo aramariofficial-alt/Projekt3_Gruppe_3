@@ -1,4 +1,3 @@
-
 package dk.kea.projekt3_gruppe_3.Repository;
 
 import dk.kea.projekt3_gruppe_3.Model.Car;
@@ -33,7 +32,6 @@ public class CarRepository {
 
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
-
             while (resultSet.next()) {
                 cars.add(mapRowToCar(resultSet));
             }
@@ -47,7 +45,6 @@ public class CarRepository {
         return cars;
     }
 
-
     // Henter en bestemt bil ud fra vognnummer
     // Ansvarlig: Johan
     public Car findById(int vehicleNumber) {
@@ -57,7 +54,6 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setInt(1, vehicleNumber);
 
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -75,7 +71,6 @@ public class CarRepository {
         return car;
     }
 
-
     // Gemmer en ny bil i databasen
     // Ansvarlig: Johan
     public void saveCar(Car car) {
@@ -84,12 +79,11 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setInt(1, car.getVehicleNumber());
             statement.setString(2, car.getChassisNumber());
             statement.setString(3, car.getBrand());
             statement.setString(4, car.getModel());
-            statement.setString(5,car.getColor());
+            statement.setString(5, car.getColor());
             statement.setString(6, car.getStatus().name());
 
             statement.executeUpdate();
@@ -101,7 +95,6 @@ public class CarRepository {
         }
     }
 
-
     // Henter alle biler med en bestemt status
     // Ansvarlig: Johan
     // Ansvarlig: Nico
@@ -112,11 +105,9 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setString(1, status.name());
 
             try (ResultSet resultSet = statement.executeQuery()) {
-
                 while (resultSet.next()) {
                     cars.add(mapRowToCar(resultSet));
                 }
@@ -130,6 +121,7 @@ public class CarRepository {
 
         return cars;
     }
+
     public void deleteCar(int vehicleNumber) {
         String sql = "DELETE FROM car WHERE vehicle_number = ?";
 
@@ -153,7 +145,6 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setString(1, status.name());
             statement.setInt(2, vehicleNumber);
 
@@ -166,30 +157,6 @@ public class CarRepository {
         }
     }
 
-
-    // Undersøger om vognnummeret allerede eksisterer
-    // Ansvarlig: Johan
-    public boolean existsByVehicleNumber(int vehicleNumber) {
-        String sql = "SELECT 1 FROM car WHERE vehicle_number = ?";
-
-        Connection connection = DataSourceUtils.getConnection(dataSource);
-
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
-            statement.setInt(1, vehicleNumber);
-
-            try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next();
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Error checking vehicle number", e);
-        } finally {
-            DataSourceUtils.releaseConnection(connection, dataSource);
-        }
-    }
-
-
     // Undersøger om stelnummeret allerede eksisterer
     // Ansvarlig: Johan
     public boolean existsByChassisNumber(String chassisNumber) {
@@ -198,7 +165,6 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setString(1, chassisNumber);
 
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -212,7 +178,6 @@ public class CarRepository {
         }
     }
 
-
     // Ændrer kun status til RENTED, hvis bilen er AVAILABLE
     // Ansvarlig: Johan
     public boolean updateStatusIfAvailable(int vehicleNumber) {
@@ -221,7 +186,6 @@ public class CarRepository {
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setInt(1, vehicleNumber);
 
             int rowsUpdated = statement.executeUpdate();
@@ -235,11 +199,9 @@ public class CarRepository {
         }
     }
 
-
     // Hjælpemetode til at oprette et Car-objekt fra databasen
     // Ansvarlig: Johan
     private Car mapRowToCar(ResultSet resultSet) throws SQLException {
-
         return new Car(
                 resultSet.getInt("vehicle_number"),
                 resultSet.getString("chassis_number"),

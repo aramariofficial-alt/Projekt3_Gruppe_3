@@ -29,6 +29,7 @@ public class RentalAgreement {
         this.subscriptionType = subscriptionType;
         this.createdBy = createdBy;
     }
+
     // Ansvarlig Nico
     public boolean isActive() {
         LocalDate today = LocalDate.now();
@@ -71,14 +72,6 @@ public class RentalAgreement {
         return createdBy;
     }
 
-    public void setCar(Car car) {
-        this.car = car;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
     public void setPickupLocation(String pickupLocation) {
         this.pickupLocation = pickupLocation;
     }
@@ -98,12 +91,12 @@ public class RentalAgreement {
     public void setSubscriptionType(SubscriptionType subscriptionType) {
         this.subscriptionType = subscriptionType;
     }
+
     public boolean isReturned() {
         return returned;
     }
 
     public void setReturned(boolean returned) {
         this.returned = returned;
-
     }
 }

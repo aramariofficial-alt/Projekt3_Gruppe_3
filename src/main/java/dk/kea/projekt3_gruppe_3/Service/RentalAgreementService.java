@@ -11,7 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 @Service
 public class RentalAgreementService {
 
@@ -29,7 +28,6 @@ public class RentalAgreementService {
     // Ansvarlig Philip
     @Transactional
     public void createRentalAgreement(RentalAgreement agreement) {
-
         if (agreement.getEndDate().isBefore(agreement.getStartDate())) {
             throw new IllegalArgumentException(
                     "Slutdatoen må ikke ligge før startdatoen.");
@@ -67,30 +65,33 @@ public class RentalAgreementService {
         }
     }
 
-   // Marcus
-   //Sortere listen ud fra de ældste lejeaftaler først
-    public List<RentalAgreement> getEndedAgreements(){
+    // Marcus
+    // Sortere listen ud fra de ældste lejeaftaler først
+    public List<RentalAgreement> getEndedAgreements() {
         return rentalAgreementRepository.findEnded().stream()
                 .sorted(Comparator.comparing(RentalAgreement::getEndDate))
                 .collect(Collectors.toList());
     }
+
     // Marcus
-    //Sortere listen så de nyeste aktive agreements vises først
-    public List<RentalAgreement> getActiveAgreements(){
+    // Sortere listen så de nyeste aktive agreements vises først
+    public List<RentalAgreement> getActiveAgreements() {
         return rentalAgreementRepository.findActive().stream().sorted(Comparator.comparing
                 (RentalAgreement::getStartDate)).collect(Collectors.toList()).reversed();
     }
+
     // Marcus
-    public RentalAgreement getAgreementById(int agreementId){
+    public RentalAgreement getAgreementById(int agreementId) {
         return rentalAgreementRepository.findById(agreementId);
     }
+
     // Marcus
-    public void updateAgreement(RentalAgreement agreement){
+    public void updateAgreement(RentalAgreement agreement) {
         rentalAgreementRepository.updateActiveAgreement(agreement);
     }
+
     // Marcus
-    public void deleteAgreement (int agreementId) {
+    public void deleteAgreement(int agreementId) {
         rentalAgreementRepository.deleteAgreement(agreementId);
     }
-
 }

@@ -84,10 +84,8 @@ public class DamageReportService {
     // Ansvarlig: Nico
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
-
         RentalAgreement agreement = findAgreementForCar(vehicleNumber, agreementId);
         if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
-
             throw new IllegalArgumentException("Udfyld beskrivelse og pris for hver skade.");
         }
 
@@ -150,7 +148,7 @@ public class DamageReportService {
 
             if (report != null) {
                 reports.add(report);
-            }   
+            }
         }
 
         reports.sort(Comparator.comparing(DamageReport::getReportDate).reversed());
