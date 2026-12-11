@@ -8,6 +8,7 @@ public class Customer {
     private String phone;
     private String address;
 
+    // Ansvarlig Nico
     public Customer(int customerId, String firstName, String lastName, String email, String phone, String address) {
         this.customerId = customerId;
         this.firstName = firstName;
@@ -39,29 +40,5 @@ public class Customer {
 
     public String getAddress() {
         return address;
-    }
-
-    public void setCustomerId(int customerId) {
-        this.customerId = customerId;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
     }
 }

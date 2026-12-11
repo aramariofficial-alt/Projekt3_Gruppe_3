@@ -52,24 +52,4 @@ public class DamageReport {
     public User getCreatedBy() {
         return createdBy;
     }
-
-    public void setReportId(int reportId) {
-        this.reportId = reportId;
-    }
-
-    public void setRentalAgreement(RentalAgreement rentalAgreement) {
-        this.rentalAgreement = rentalAgreement;
-    }
-
-    public void setReportDate(LocalDate reportDate) {
-        this.reportDate = reportDate;
-    }
-
-    public void setDamages(List<Damage> damages) {
-        this.damages = damages;
-    }
-
-    public void setCreatedBy(User createdBy) {
-        this.createdBy = createdBy;
-    }
 }

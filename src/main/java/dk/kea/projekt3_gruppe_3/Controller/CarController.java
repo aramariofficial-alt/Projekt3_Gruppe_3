@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/cars")
@@ -22,6 +23,7 @@ public class CarController {
     // Ansvarlig: Owen
     @GetMapping("/new")
     public String showCreateCarForm(HttpSession httpSession) {
+        // Ansvarlig Philip
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -38,12 +40,14 @@ public class CarController {
         model.addAttribute("selectedSort", sort);
         return "show-cars";
     }
+
     // Marcus
     @PostMapping("/{id}/delete")
     public String deleteCar(@PathVariable int id) {
         carService.deleteCar(id);
         return "redirect:/cars";
     }
+
     // Ansvarlig: Owen
     // Opretter en ny bil ud fra formularen
     @PostMapping
@@ -52,7 +56,9 @@ public class CarController {
                             @RequestParam("model") String model,
                             @RequestParam("color") String color,
                             HttpSession httpSession,
-                            Model modelAttributes) {
+                            Model modelAttributes,
+                            RedirectAttributes redirectAttributes) {
+        // Ansvarlig Philip
         if (httpSession.getAttribute("role") != Role.DATA_REGISTRATION && httpSession.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
@@ -66,7 +72,7 @@ public class CarController {
             modelAttributes.addAttribute("error", e.getMessage());
             return "carForm";
         }
-
+        redirectAttributes.addFlashAttribute("successCar", "Bilen er oprettet.");
         return "redirect:/data-registration";
     }
 }

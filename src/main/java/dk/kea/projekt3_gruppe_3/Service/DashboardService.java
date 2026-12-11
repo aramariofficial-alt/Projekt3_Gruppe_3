@@ -5,7 +5,6 @@ import dk.kea.projekt3_gruppe_3.Model.CarStatus;
 import dk.kea.projekt3_gruppe_3.Model.RentalAgreement;
 import dk.kea.projekt3_gruppe_3.Repository.CarRepository;
 import dk.kea.projekt3_gruppe_3.Repository.RentalAgreementRepository;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -49,15 +48,15 @@ public class DashboardService {
         return sumMonthlyPrices(activeRentalAgreements);
     }
 
-    public double sumMonthlyPrices(List<RentalAgreement> agreements){
+    public double sumMonthlyPrices(List<RentalAgreement> agreements) {
         double sum = 0;
-        for (RentalAgreement agreement : agreements){
+        for (RentalAgreement agreement : agreements) {
             sum += agreement.getMonthlyPrice();
         }
         return sum;
     }
 
-    public int countExpectedReturns(LocalDate localDate){
+    public int countExpectedReturns(LocalDate localDate) {
         return rentalAgreementRepository.findByEndDate(localDate).size();
     }
 }

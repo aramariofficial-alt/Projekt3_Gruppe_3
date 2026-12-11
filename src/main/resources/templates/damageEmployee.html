@@ -13,6 +13,7 @@
 <body>
 
 <!-- HEADER -->
+<!-- Ansvarlig Philip -->
 <header>
     <div class="container">
 
@@ -24,6 +25,8 @@
             <a class="btn" th:href="@{/logout}">
                 Log ud
             </a>
+            <a class="btn" th:if="${session.role == T(dk.kea.projekt3_gruppe_3.Model.Role).DEMO}"
+               th:href="@{/demo}">← Tilbage</a>
         </nav>
 
         <div class="section">
@@ -55,32 +58,35 @@
 
     <div class="grid-3">
 
-        <!-- BOKS 2 -->
+        <!-- BOKS 1 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
-            <a class="text-small" th:href="@{/damage-reports/returned-cars}"><img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Oversigt over biler der mangler at blive håndteret">
-            </a>
-
+            <img class="card-image"
+                 alt="Oversigt over alle biler billede"
+                 th:src="@{/img/biler-der-mangler-at-blive-håndteret.png}">
             <div class="card-body">
                 <h3>Oversigt over biler der mangler at blive håndteret</h3>
+            <a class="btn" th:href="@{/damage-reports/returned-cars}">
+                Se oversigt
+            </a>
+
             </div>
         </article>
 
 
 
-        <!-- BOKS 3 -->
+        <!-- BOKS 2 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
-            <a class="text-small" th:href="@{/damage-reports/search}">
-                <img class="card-image bg-peach"
-                     src="/img/#"
-                     alt="Yderligere information">
-            </a>
-
+                <img class="card-image"
+                     alt="Oversigt over alle biler billede"
+                     th:src="@{/img/find-skadesrapporter.png}">
             <div class="card-body">
-                <!-- Ansvarlig: Johan -->
-                <h3>Find skadesrapporter</h3>
+                <h3>Find skadesrapporter ud fra vognnummer</h3>
 
+            <a class="btn" th:href="@{/damage-reports/search}">
+                    Find skadesraport
+            </a>
             </div>
         </article>
 
@@ -92,6 +98,7 @@
 
 </body>
 
+<!-- Ansvarlig Philip -->
 <footer>
     <div class="container">
         <div class="row">

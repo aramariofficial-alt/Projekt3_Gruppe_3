@@ -14,6 +14,7 @@
 <body>
 
 <!-- HEADER -->
+<!-- Ansvarlig Philip -->
 <header>
     <div class="container">
 
@@ -25,6 +26,8 @@
             <a class="btn" th:href="@{/logout}">
                 Log ud
             </a>
+            <a class="btn" th:if="${session.role == T(dk.kea.projekt3_gruppe_3.Model.Role).DEMO}"
+               th:href="@{/demo}">← Tilbage</a>
         </nav>
 
         <div class="section">
@@ -45,7 +48,7 @@
 <!-- HOVEDINDHOLD -->
 <main class="container section stack">
     <!-- Ansvarlig: Johan -->
-    <dialog th:if="${success}" open class="notice customer-popup"
+    <dialog th:if="${successCustomer}" open class="notice customer-popup"
             aria-label="Bekræftelse">
         <span role="status">✓ Kunden er oprettet.</span>
 
@@ -54,25 +57,23 @@
         </form>
     </dialog>
 
-    <div class="row">
-        <div>
-        </div>
+    <dialog th:if="${successCar}" open class="notice customer-popup"
+            aria-label="Bekræftelse">
+        <span role="status">✓ Bilen er oprettet.</span>
 
-        <!-- Opdaterer bilstatus: biler med en aktiv lejeaftale sættes til RENTED -->
-        <form method="post" th:action="@{/rental-agreements/update-statuses}">
-            <button type="submit" class="btn btn-icon" title="Opdater bilstatus" aria-label="Opdater bilstatus">↻</button>
+        <form method="dialog">
+            <button type="submit" aria-label="Luk beskeden">×</button>
         </form>
-    </div>
+    </dialog>
 
     <div class="grid-3">
 
         <!-- BOKS 1 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
-            <a class="text-small" href="#">
                 <img class="card-image"
                      alt="Registrer bil billede"
                      th:src="@{/img/registrer-bil.png}">
-            </a>
 
             <div class="card-body">
                 <!-- <h3 th:text=""></h3> -->
@@ -84,7 +85,12 @@
         </article>
 
         <!-- BOKS 2 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
+            <img class="card-image"
+                 alt="Registrer bil billede"
+                 th:src="@{/img/registrer-ny-lejeaftale.png}">
+
             <div class="card-body">
                 <h3>Registrer ny lejeaftale</h3>
 
@@ -98,22 +104,29 @@
 
 
         <!-- BOKS 3 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
-            <a class="text-small" th:href="@{/cars}">
                 <img class="card-image"
                      alt="Oversigt over alle biler billede"
                      th:src="@{/img/oversigt-over-alle-biler.png}">
-            </a>
 
             <div class="card-body">
                 <h3>Oversigt over alle biler</h3>
-            </div>
+
+            <a class="btn" th:href="@{/cars}">
+                Vis biler
+                </a>
+             </div>
         </article>
 
 
 
         <!-- BOKS 4 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
+            <img class="card-image"
+                 alt="Oversigt over alle biler billede"
+                 th:src="@{/img/oversigt-over-alle-lejeaftaler.png}">
             <div class="card-body">
                 <h3>Oversigt over alle lejeaftaler</h3>
 
@@ -125,8 +138,12 @@
 
 
 
-        <!-- BOKS 2 -->
+        <!-- BOKS 5 -->
+        <!-- Ansvarlig Philip -->
         <article class="card">
+            <img class="card-image"
+                 alt="Oversigt over alle biler billede"
+                 th:src="@{/img/opret-ny-kunde.png}">
             <div class="card-body">
                 <!-- Ansvarlig: Johan -->
                 <h3>Opret ny kunde</h3>
@@ -143,6 +160,7 @@
 
 </body>
 
+<!-- Ansvarlig Philip -->
 <footer>
     <div class="container">
         <div class="row">

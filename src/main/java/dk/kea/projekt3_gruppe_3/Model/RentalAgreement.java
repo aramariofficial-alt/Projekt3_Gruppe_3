@@ -15,6 +15,7 @@ public class RentalAgreement {
     private SubscriptionType subscriptionType;
     private User createdBy;
 
+    // Ansvarlig Nico
     public RentalAgreement(int agreementId, Car car, Customer customer, String pickupLocation,
                            LocalDate startDate, LocalDate endDate, double monthlyPrice,
                            SubscriptionType subscriptionType, User createdBy) {
@@ -29,21 +30,10 @@ public class RentalAgreement {
         this.createdBy = createdBy;
     }
 
+    // Ansvarlig Nico
     public boolean isActive() {
         LocalDate today = LocalDate.now();
         return !today.isBefore(startDate) && !today.isAfter(endDate);
-    }
-
-    public boolean hasEnded() {
-        return LocalDate.now().isAfter(endDate);
-    }
-
-    public int getDurationInMonths() {
-        return (int) ChronoUnit.MONTHS.between(startDate, endDate);
-    }
-
-    public double getTotalPrice() {
-        return monthlyPrice * getDurationInMonths();
     }
 
     public int getAgreementId() {
@@ -82,18 +72,6 @@ public class RentalAgreement {
         return createdBy;
     }
 
-    public void setAgreementId(int agreementId) {
-        this.agreementId = agreementId;
-    }
-
-    public void setCar(Car car) {
-        this.car = car;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
     public void setPickupLocation(String pickupLocation) {
         this.pickupLocation = pickupLocation;
     }
@@ -113,16 +91,12 @@ public class RentalAgreement {
     public void setSubscriptionType(SubscriptionType subscriptionType) {
         this.subscriptionType = subscriptionType;
     }
+
     public boolean isReturned() {
         return returned;
     }
 
-
-    public void setCreatedBy(User createdBy) {
-        this.createdBy = createdBy;
-    }
     public void setReturned(boolean returned) {
         this.returned = returned;
-
     }
 }

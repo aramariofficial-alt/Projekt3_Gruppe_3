@@ -9,5 +9,4 @@ class Projekt3Gruppe3ApplicationTests {
     @Test
     void contextLoads() {
     }
-
 }

@@ -11,6 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+// Ansvarlig Philip
 @Repository
 public class UserRepository {
 
@@ -23,13 +24,11 @@ public class UserRepository {
     // Ansvarlig: Owen
     // Valider en bruger og hent hele brugeren (bruges til created_by)
     public User findByUsernameAndPassword(String username, String password) {
-
         String sql = "SELECT user_id, username, password, name, role FROM user WHERE username = ? AND password = ?";
 
         Connection connection = DataSourceUtils.getConnection(dataSource);
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-
             statement.setString(1, username);
             statement.setString(2, password);
 
@@ -37,7 +36,6 @@ public class UserRepository {
                 if (resultSet.next()) {
                     return new User(
                             resultSet.getInt("user_id"),
-                            resultSet.getString("username"),
                             resultSet.getString("password"),
                             resultSet.getString("name"),
                             Role.valueOf(resultSet.getString("role"))
@@ -52,6 +50,5 @@ public class UserRepository {
         }
 
         return null;
-
-        }
     }
+}

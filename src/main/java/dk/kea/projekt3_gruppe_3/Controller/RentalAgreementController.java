@@ -22,20 +22,20 @@ public class RentalAgreementController {
     private final CustomerRepository customerRepository;
     private final RentalAgreementService rentalAgreementService;
 
+    // Ansvarlig Philip
     public RentalAgreementController(
             CarRepository carRepository,
             CustomerRepository customerRepository,
             RentalAgreementService rentalAgreementService) {
-
         this.carRepository = carRepository;
         this.customerRepository = customerRepository;
         this.rentalAgreementService = rentalAgreementService;
     }
 
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @GetMapping("/rental-agreements/new")
     public String showCreateForm(Model model) {
-
         model.addAttribute(
                 "availableCars",
                 carRepository.findByStatus(CarStatus.AVAILABLE)
@@ -54,17 +54,8 @@ public class RentalAgreementController {
         return "rentalForm";
     }
 
-    // Ansvarlig: Owen
-    @PostMapping("/rental-agreements/update-statuses")
-    public String updateStatuses(HttpSession session) {
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
-            return "redirect:/";
-        }
-        rentalAgreementService.updateRentedCarStatuses();
-        return "redirect:/data-registration?updated";
-    }
-
     // Ansvarlig: Johan
+    // Ansvarlig Philip
     @PostMapping("/rental-agreements")
     public String createAgreement(
             @RequestParam int vehicleNumber,
@@ -80,7 +71,6 @@ public class RentalAgreementController {
             @RequestParam SubscriptionType subscriptionType,
             HttpSession session,
             Model model) {
-
         // Den indloggede medarbejder bliver gemt som created_by
         User employee = (User) session.getAttribute("loggedInUser");
         if (employee == null) {
@@ -117,13 +107,14 @@ public class RentalAgreementController {
         return "redirect:/data-registration?success";
     }
 
+    // Ansvarlig Philip
     @PostMapping("/rental-agreements/return")
     public String returnCar(@RequestParam int agreementId) {
-
         rentalAgreementService.toggleReturn(agreementId);
 
         return "redirect:/data-registration";
     }
+
     // Marcus
     @PostMapping("/rental-agreements/{id}/toggle-return")
     public String toggleReturn(@PathVariable int id) {
@@ -155,7 +146,6 @@ public class RentalAgreementController {
                                   @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
                                   @RequestParam double monthlyPrice,
                                   @RequestParam SubscriptionType subscriptionType) {
-
         RentalAgreement agreement = rentalAgreementService.getAgreementById(id);
         agreement.setPickupLocation(pickupLocation);
         agreement.setStartDate(startDate);

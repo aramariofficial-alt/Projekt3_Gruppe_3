@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
+// Ansvarlig Philip
 @Controller
 public class LoginController {
 
@@ -26,7 +27,6 @@ public class LoginController {
     public String getRole(@RequestParam String username,
                           @RequestParam String password,
                           HttpSession session) {
-
         session.removeAttribute("role");
         session.removeAttribute("loggedInUser");
         User user = userRepository.findByUsernameAndPassword(username, password);
@@ -58,14 +58,13 @@ public class LoginController {
         return "redirect:/";
     }
 
+    // Ansvarlig: Nico
     @GetMapping("/data-registration")
     public String dataRegistration(
             @RequestParam(required = false) String success,
-            @RequestParam(required = false) String updated,
             Model model,
             HttpSession session) {
-
-        if (session.getAttribute("role") != Role.DATA_REGISTRATION  && session.getAttribute("role") != Role.DEMO) {
+        if (session.getAttribute("role") != Role.DATA_REGISTRATION && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -73,16 +72,13 @@ public class LoginController {
             model.addAttribute("success", true);
         }
 
-        if (updated != null) {
-            model.addAttribute("updated", true);
-        }
         return "dataEmployee";
     }
 
+    // Ansvarlig: Nico
     @GetMapping("/damage-and-repair")
     public String damageAndRepair(HttpSession session) {
-
-        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR  && session.getAttribute("role") != Role.DEMO) {
+        if (session.getAttribute("role") != Role.DAMAGE_AND_REPAIR && session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
@@ -94,6 +90,7 @@ public class LoginController {
         return "redirect:/dashboard/business-developer";
     }
 
+    // Ansvarlig: Nico
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
@@ -102,12 +99,10 @@ public class LoginController {
 
     @GetMapping("/demo")
     public String demo(HttpSession session) {
-
         if (session.getAttribute("role") != Role.DEMO) {
             return "redirect:/";
         }
 
         return "demologin";
     }
-
 }

@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 public class CarService {
     private final CarRepository carRepository;
 
-    public CarService(CarRepository carRepository){
+    public CarService(CarRepository carRepository) {
         this.carRepository = carRepository;
     }
 
@@ -25,14 +25,12 @@ public class CarService {
         }
         carRepository.saveCar(car);
     }
-    // Marcus
-    public List<Car> getAllCars() {
-        return carRepository.findAll();
-    }
+
     // Marcus
     public void deleteCar(int vehicleNumber) {
         carRepository.deleteCar(vehicleNumber);
     }
+
     // Marcus
     public List<Car> getFilteredCars(String status, String sort) {
         List<Car> cars;
