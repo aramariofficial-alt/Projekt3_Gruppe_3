@@ -81,6 +81,14 @@ public class RentalAgreementService {
     }
 
     // Marcus
+    // Sortere kommende aftaler så den nærmeste startdato vises først
+    public List<RentalAgreement> getUpcomingAgreements() {
+        return rentalAgreementRepository.findUpcoming().stream()
+                .sorted(Comparator.comparing(RentalAgreement::getStartDate))
+                .collect(Collectors.toList());
+    }
+
+    // Marcus
     public RentalAgreement getAgreementById(int agreementId) {
         return rentalAgreementRepository.findById(agreementId);
     }

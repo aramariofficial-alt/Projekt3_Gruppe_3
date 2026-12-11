@@ -107,6 +107,37 @@ public class RentalAgreementRepository {
         }
     }
 
+    // Marcus
+    // Finder kommende aftaler, som endnu ikke er startet
+    public List<RentalAgreement> findUpcoming() {
+        String sql = """
+            SELECT * FROM rental_agreement
+            JOIN car ON rental_agreement.vehicle_number = car.vehicle_number
+            JOIN customer ON rental_agreement.customer_id = customer.customer_id
+            JOIN `user` ON rental_agreement.created_by = `user`.user_id
+            WHERE rental_agreement.start_date > CURDATE()
+            """;
+
+        List<RentalAgreement> upcomingRentalAgreements = new ArrayList<>();
+
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                upcomingRentalAgreements.add(mapRowToRentalAgreement(resultSet));
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding upcoming rental agreements", e);
+        } finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+
+        return upcomingRentalAgreements;
+    }
+
     // Ansvarlig: Owen
     // Henter de lejeaftaler, der slutter på en bestemt dato (forventede tilbageleveringer)
     public List<RentalAgreement> findByEndDate(LocalDate endDate) {
