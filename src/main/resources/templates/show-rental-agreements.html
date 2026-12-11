@@ -69,7 +69,48 @@
         </div>
     </section>
 
-    <!-- UDLØBNE AFTALER DER IKKE ER TILBAGELEVERET -->
+    <!-- KOMMENDE AFTALER -->
+    <section>
+        <h2>Kommende lejeaftaler</h2>
+        <p class="text-muted" th:if="${#lists.isEmpty(upcomingAgreements)}">Ingen kommende lejeaftaler.</p>
+        <div class="table-wrapper table-wrapper--400">
+        <table class="table" th:unless="${#lists.isEmpty(upcomingAgreements)}">
+            <thead>
+            <tr>
+                <th>Aftale ID</th>
+                <th>Kunde</th>
+                <th>Bil</th>
+                <th>Startdato</th>
+                <th>Slutdato</th>
+                <th>Pris/md</th>
+                <th>Abonnement</th>
+                <th>Handling</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="agreement : ${upcomingAgreements}">
+                <td th:text="${agreement.agreementId}"></td>
+                <td th:text="${agreement.customer.firstName + ' ' + agreement.customer.lastName}"></td>
+                <td th:text="${agreement.car.brand + ' ' + agreement.car.model}"></td>
+                <td th:text="${agreement.startDate}"></td>
+                <td th:text="${agreement.endDate}"></td>
+                <td th:text="${agreement.monthlyPrice}"></td>
+                <td th:text="${agreement.subscriptionType}"></td>
+                <td>
+                    <div style="display:flex; gap:8px;">
+                        <a class="btn" th:href="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}">Rediger</a>
+                        <form th:action="@{/rental-agreements/{id}/delete(id=${agreement.agreementId})}" method="post">
+                            <button class="btn" type="submit">Slet</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- UDLØBNE AFTALER -->
     <section>
         <h2>Afsluttede Lejeaftaler</h2>
         <div class="table-wrapper table-wrapper--400">
