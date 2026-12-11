@@ -24,11 +24,6 @@ public class DashboardController {
         this.dashboardService = dashboardService;
     }
 
-    @GetMapping("/dataregistration")
-    public String showDataRegistration() {
-        return "dataEmployee";
-    }
-
     @GetMapping("/business-developer")
     public String showDashboard(
             Model model,
