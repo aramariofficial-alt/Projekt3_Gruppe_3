@@ -40,7 +40,7 @@ public class DashboardController {
         int totalCars = dashboardService.countTotalCars();
         model.addAttribute("totalCars", totalCars);
 
-        int rentedCars = dashboardService.countRentedCars();
+        int rentedCars = dashboardService.countActiveRentalAgreements();
         model.addAttribute("rentedCars", rentedCars);
 
         double monthlyRevenue = dashboardService.sumMonthlyPriceOfRentedCars();
