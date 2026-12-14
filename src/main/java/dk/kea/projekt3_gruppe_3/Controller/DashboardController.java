@@ -24,11 +24,6 @@ public class DashboardController {
         this.dashboardService = dashboardService;
     }
 
-    @GetMapping("/dataregistration")
-    public String showDataRegistration() {
-        return "dataEmployee";
-    }
-
     @GetMapping("/business-developer")
     public String showDashboard(
             Model model,
@@ -45,7 +40,7 @@ public class DashboardController {
         int totalCars = dashboardService.countTotalCars();
         model.addAttribute("totalCars", totalCars);
 
-        int rentedCars = dashboardService.countRentedCars();
+        int rentedCars = dashboardService.countActiveRentalAgreements();
         model.addAttribute("rentedCars", rentedCars);
 
         double monthlyRevenue = dashboardService.sumMonthlyPriceOfRentedCars();

@@ -39,13 +39,8 @@ public class DashboardService {
         return carRepository.findAll().size();
     }
 
-    public int countRentedCars() {
+    public int countActiveRentalAgreements() {
         return rentalAgreementRepository.findActive().size();
-    }
-
-    public double sumMonthlyPriceOfRentedCars() {
-        List<RentalAgreement> activeRentalAgreements = rentalAgreementRepository.findActive();
-        return sumMonthlyPrices(activeRentalAgreements);
     }
 
     public double sumMonthlyPrices(List<RentalAgreement> agreements) {
@@ -54,6 +49,11 @@ public class DashboardService {
             sum += agreement.getMonthlyPrice();
         }
         return sum;
+    }
+
+    public double sumMonthlyPriceOfRentedCars() {
+        List<RentalAgreement> activeRentalAgreements = rentalAgreementRepository.findActive();
+        return sumMonthlyPrices(activeRentalAgreements);
     }
 
     public int countExpectedReturns(LocalDate localDate) {
