@@ -129,16 +129,6 @@ public class DamageReportService {
     }
 
     // Finder den valgte lejeaftale blandt bilens aftaler.
-    private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
-        for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
-            if (agreement.getAgreementId() == agreementId) {
-                return agreement;
-            }
-        }
-        throw new IllegalArgumentException("Vælg en lejeaftale for denne bil.");
-    }
-
-    // Finder den valgte lejeaftale blandt bilens aftaler.
     // Ansvarlig: Johan
     private RentalAgreement findAgreementForCar(int vehicleNumber, int agreementId) {
         for (RentalAgreement agreement : getAgreementsForCar(vehicleNumber)) {
