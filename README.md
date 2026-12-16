@@ -1,52 +1,56 @@
 # Projekt3_Gruppe_3 – Bilabonnement
 
-Internt webbaseret administrationssystem til Bilabonnement A/S. Systemet understøtter tre brugergrupper: dataregistrering, skade og udbedring samt forretningsudviklere.
+Internt webbaseret system til Bilabonnement A/S. Systemet understøtter tre brugergrupper: dataregistrering, skade og udbedring samt forretningsudviklere.
 
 Teknologi: Java 21, Spring Boot, Thymeleaf, JDBC og MySQL.
 
 ## Forudsætninger
 
-- MySQL Server 8 eller nyere, der kører på `localhost:3306`
-- MySQL Workbench (eller en anden SQL-klient, fx DBeaver)
+- MySQL Server, der kører på `localhost:3306`
+- MySQL Workbench
 - IntelliJ IDEA med Java 21
 
 ## 1. Gendan databasen
 
-Begge scripts ligger i `src/main/resources/` og skal køres **som root**, i denne rækkefølge:
+Begge scripts ligger i `src/main/resources/`. Kør dem som **root** i denne rækkefølge:
 
-1. **`database.SQL`** (DDL): opretter databasen `projekt3_gruppe_3_db` med tabeller. Scriptet sørger også for, at brugeren `F26A` (password `1234`) har adgang til databasen. En eksisterende F26A-bruger bliver ikke slettet eller ændret.
-2. **`dml.sql`** (DML): indsætter testdata (brugere, biler, kunder, lejeaftaler, skadesrapporter og skader).
+1. `database.SQL` (DDL): opretter databasen `projekt3_gruppe_3_db` og dens tabeller og giver brugeren `F26A` (password `1234`) adgang til databasen.
+2. `dml.sql` (DML): indsætter testdata.
 
-I MySQL Workbench: log ind som root, åbn scriptet via *File → Open SQL Script*, og kør hele scriptet med lyn-ikonet (*Execute*).
+Sådan gør du i MySQL Workbench:
 
-Advarsel: `database.SQL` starter med `DROP DATABASE IF EXISTS projekt3_gruppe_3_db`. Vil du nulstille data, så kør begge scripts igen i samme rækkefølge.
+1. Log ind på din lokale MySQL-forbindelse som root.
+2. Vælg *File → Open SQL Script…* og åbn `database.SQL`.
+3. Kør hele scriptet med lyn-ikonet (*Execute*).
+4. Gentag trin 2–3 med `dml.sql`.
+
+Bemærk: `database.SQL` sletter og genopretter databasen. Vil du nulstille data, så kør begge scripts igen i samme rækkefølge.
 
 ## 2. Start applikationen
 
-1. Klon projektet fra GitHub, og åbn mappen i IntelliJ.
-2. Vent, til Maven har hentet afhængighederne.
-3. Kør `Projekt3Gruppe3Application` (`src/main/java/dk/kea/projekt3_gruppe_3/`).
+1. Klon projektet fra GitHub: `https://github.com/aramariofficial-alt/Projekt3_Gruppe_3.git`
+2. Åbn projektmappen i IntelliJ, og vent, til Maven har hentet afhængighederne.
+3. Kør `Projekt3Gruppe3Application` (i `src/main/java/dk/kea/projekt3_gruppe_3/`).
 4. Åbn http://localhost:8080 i browseren.
 
-Databaseforbindelsen er sat op i `src/main/resources/application.properties` (bruger `F26A`, password `1234`). Der anvendes ikke miljøvariabler.
+Databaseforbindelsen står i `src/main/resources/application.properties` (bruger `F26A`, password `1234`). 
 
 ## 3. Log ind
 
-| Brugernavn | Password | Rolle |
+| Brugernavn | Password | Adgang |
 |---|---|---|
-| `demo` | `demo` | Forretningsudvikler |
+| `demo` | `demo` | Demobruger med adgang til alle tre områder |
 | `datareg` | `1234` | Dataregistrering |
 | `skade` | `1234` | Skade og udbedring |
 | `forretning` | `1234` | Forretningsudvikler |
 
-## Sider
+## 4. Kør testene
 
-| Adresse | Indhold |
-|---|---|
-| `/dashboard/business-developer` | Forretningsudviklernes forside med bilbestanden fordelt på status |
+Højreklik på `src/test/java` i IntelliJ, og vælg *Run 'All Tests'*. Nogle tests bruger databasen, så den skal være gendannet først (trin 1).
 
 ## Fejlfinding
 
 - **`Unknown database 'projekt3_gruppe_3_db'`**: `database.SQL` er ikke kørt.
-- **`SELECT command denied to user 'F26A'@'localhost'`**: F26A mangler adgang til databasen. Kør `database.SQL` igen som root.
-- **`Access denied for user 'F26A'`**: F26A findes med et andet password end `1234`.
+- **`command denied to user 'F26A'`**: F26A mangler adgang til databasen. Kør `database.SQL` igen som root.
+- **`Access denied for user 'F26A'`**: brugeren F26A findes med et andet password end `1234`.
+- **`Port 8080 was already in use`**: en anden kopi af applikationen kører allerede. Stop den, og start igen.
