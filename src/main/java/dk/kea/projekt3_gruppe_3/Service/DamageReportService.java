@@ -62,8 +62,7 @@ public class DamageReportService {
 
     // Gemmer rapporten og dens skader i samme transaktion.
     // Ansvarlig: Johan
-    @Transactional
-    public int createDamageReport(DamageReport report) {
+    private int createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
 
         for (Damage damage : report.getDamages()) {
@@ -85,9 +84,6 @@ public class DamageReportService {
     @Transactional
     public void registerDamageReport(int vehicleNumber, int agreementId, List<String> descriptions, List<String> prices, User employee) {
         RentalAgreement agreement = findAgreementForCar(vehicleNumber, agreementId);
-        if (descriptions == null || prices == null || descriptions.size() != prices.size()) {
-            throw new IllegalArgumentException("Udfyld beskrivelse og pris for hver skade.");
-        }
 
         DamageReport report = new DamageReport(0, agreement, LocalDate.now(), employee);
 
@@ -125,7 +121,6 @@ public class DamageReportService {
             carRepository.updateStatus(vehicleNumber, CarStatus.DAMAGED);
         }
 
-        createDamageReport(report);
     }
 
     // Finder den valgte lejeaftale blandt bilens aftaler.
