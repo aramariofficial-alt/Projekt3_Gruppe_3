@@ -62,14 +62,13 @@ public class DamageReportService {
 
     // Gemmer rapporten og dens skader i samme transaktion.
     // Ansvarlig: Johan
-    private int createDamageReport(DamageReport report) {
+    private void createDamageReport(DamageReport report) {
         int reportId = damageReportRepository.saveReport(report);
 
         for (Damage damage : report.getDamages()) {
             damageReportRepository.saveDamage(reportId, damage);
         }
 
-        return reportId;
     }
 
     // Henter alle lejeaftaler for bilen.
