@@ -33,7 +33,13 @@ public class CarController {
     // Marcus
     @GetMapping
     public String showAllCars(Model model, @RequestParam(required = false) String status,
-                              @RequestParam(required = false) String sort) {
+                              @RequestParam(required = false) String sort,
+                              HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         model.addAttribute("cars", carService.getFilteredCars(status, sort));
         model.addAttribute("statuses", CarStatus.values());
         model.addAttribute("selectedStatus", status);
@@ -43,7 +49,12 @@ public class CarController {
 
     // Marcus
     @PostMapping("/{id}/delete")
-    public String deleteCar(@PathVariable int id) {
+    public String deleteCar(@PathVariable int id, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         carService.deleteCar(id);
         return "redirect:/cars";
     }

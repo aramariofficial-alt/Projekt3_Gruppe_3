@@ -2,6 +2,8 @@ package dk.kea.projekt3_gruppe_3.Controller;
 
 import dk.kea.projekt3_gruppe_3.Model.Customer;
 import dk.kea.projekt3_gruppe_3.Repository.CustomerRepository;
+import dk.kea.projekt3_gruppe_3.Model.Role;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +21,12 @@ public class CustomerController {
     }
 
     @GetMapping("/customers/new")
-    public String showCustomerForm() {
+    public String showCustomerForm(HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         return "customerForm";
     }
 
@@ -29,7 +36,13 @@ public class CustomerController {
                                  @RequestParam("email") String email,
                                  @RequestParam("phone") String phone,
                                  @RequestParam("address") String address,
-                                 RedirectAttributes redirectAttributes) {
+                                 RedirectAttributes redirectAttributes,
+                                 HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         Customer customer = new Customer(0, firstName, lastName, email, phone, address);
         customerRepository.saveCustomer(customer);
 

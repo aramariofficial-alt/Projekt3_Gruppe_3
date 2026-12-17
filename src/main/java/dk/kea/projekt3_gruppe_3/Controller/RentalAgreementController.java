@@ -6,6 +6,7 @@ import dk.kea.projekt3_gruppe_3.Repository.CustomerRepository;
 import dk.kea.projekt3_gruppe_3.Service.RentalAgreementService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.format.annotation.DateTimeFormat;
+import dk.kea.projekt3_gruppe_3.Model.Role;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +36,12 @@ public class RentalAgreementController {
     // Ansvarlig: Johan
     // Ansvarlig Philip
     @GetMapping("/rental-agreements/new")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(Model model, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         model.addAttribute(
                 "availableCars",
                 carRepository.findByStatus(CarStatus.AVAILABLE)
@@ -71,6 +77,11 @@ public class RentalAgreementController {
             @RequestParam SubscriptionType subscriptionType,
             HttpSession session,
             Model model) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         // Den indloggede medarbejder bliver gemt som created_by
         User employee = (User) session.getAttribute("loggedInUser");
         if (employee == null) {
@@ -82,7 +93,7 @@ public class RentalAgreementController {
 
         if (car == null || customer == null) {
             model.addAttribute("error", "Bil eller kunde findes ikke");
-            return showCreateForm(model);
+            return showCreateForm(model, session);
         }
 
         RentalAgreement agreement = new RentalAgreement(
@@ -101,7 +112,7 @@ public class RentalAgreementController {
             rentalAgreementService.createRentalAgreement(agreement);
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return showCreateForm(model);
+            return showCreateForm(model, session);
         }
 
         return "redirect:/data-registration?success";
@@ -109,7 +120,12 @@ public class RentalAgreementController {
 
     // Ansvarlig Philip
     @PostMapping("/rental-agreements/return")
-    public String returnCar(@RequestParam int agreementId) {
+    public String returnCar(@RequestParam int agreementId, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         rentalAgreementService.toggleReturn(agreementId);
 
         return "redirect:/data-registration";
@@ -117,14 +133,24 @@ public class RentalAgreementController {
 
     // Marcus
     @PostMapping("/rental-agreements/{id}/toggle-return")
-    public String toggleReturn(@PathVariable int id) {
+    public String toggleReturn(@PathVariable int id, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         rentalAgreementService.toggleReturn(id);
         return "redirect:/rental-agreements/" + id + "/edit";
     }
 
     // Marcus
     @GetMapping("/show-rental-agreements")
-    public String showAllAgreements(Model model) {
+    public String showAllAgreements(Model model, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         model.addAttribute("activeAgreements", rentalAgreementService.getActiveAgreements());
         model.addAttribute("upcomingAgreements", rentalAgreementService.getUpcomingAgreements());
         model.addAttribute("endedAgreements", rentalAgreementService.getEndedAgreements());
@@ -133,7 +159,12 @@ public class RentalAgreementController {
 
     // Marcus
     @GetMapping("/rental-agreements/{id}/edit")
-    public String updateAgreement(@PathVariable int id, Model model) {
+    public String updateAgreement(@PathVariable int id, Model model, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         model.addAttribute("agreement", rentalAgreementService.getAgreementById(id));
         model.addAttribute("subscriptionTypes", SubscriptionType.values());
         return "edit-agreement";
@@ -146,7 +177,13 @@ public class RentalAgreementController {
                                   @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
                                   @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
                                   @RequestParam double monthlyPrice,
-                                  @RequestParam SubscriptionType subscriptionType) {
+                                  @RequestParam SubscriptionType subscriptionType,
+                                  HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         RentalAgreement agreement = rentalAgreementService.getAgreementById(id);
         agreement.setPickupLocation(pickupLocation);
         agreement.setStartDate(startDate);
@@ -159,7 +196,12 @@ public class RentalAgreementController {
 
     // Marcus
     @PostMapping("/rental-agreements/{id}/delete")
-    public String deleteAgreeement(@PathVariable int id) {
+    public String deleteAgreeement(@PathVariable int id, HttpSession session) {
+        Object role = session.getAttribute("role");
+        if (role != Role.DATA_REGISTRATION && role != Role.DEMO) {
+            return "redirect:/";
+        }
+
         rentalAgreementService.deleteAgreement(id);
 
         return "redirect:/show-rental-agreements";
