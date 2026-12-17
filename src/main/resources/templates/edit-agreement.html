@@ -27,62 +27,66 @@
 
 
 <main class="container section">
-<div class="create-box-form">
-    <form th:action="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}" method="post">
+    <div class="create-box-form">
+        <form th:action="@{/rental-agreements/{id}/edit(id=${agreement.agreementId})}" method="post">
 
-        <div>
-            <label>Bil</label>
-            <input type="text" th:value="${agreement.car.brand + ' ' + agreement.car.model}" disabled>
-        </div>
-        <div>
-            <label>Kunde</label>
-            <input type="text" th:value="${agreement.customer.firstName + ' ' + agreement.customer.lastName}" disabled>
-        </div>
+            <div>
+                <label>Bil</label>
+                <input type="text" th:value="${agreement.car.brand + ' ' + agreement.car.model}" disabled>
+            </div>
+            <div>
+                <label>Kunde</label>
+                <input type="text" th:value="${agreement.customer.firstName + ' ' + agreement.customer.lastName}"
+                       disabled>
+            </div>
 
-        <div>
-            <label for="pickupLocation">Afhentningssted</label>
-            <input id="pickupLocation" type="text" name="pickupLocation" th:value="${agreement.pickupLocation}" required>
-        </div>
+            <div>
+                <label for="pickupLocation">Afhentningssted</label>
+                <input id="pickupLocation" type="text" name="pickupLocation" th:value="${agreement.pickupLocation}"
+                       required>
+            </div>
 
-        <div>
-            <label for="startDate">Startdato</label>
-            <input id="startDate" type="date" name="startDate" th:value="${agreement.startDate}" required>
-        </div>
+            <div>
+                <label for="startDate">Startdato</label>
+                <input id="startDate" type="date" name="startDate" th:value="${agreement.startDate}" required>
+            </div>
 
-        <div>
-            <label for="endDate">Slutdato</label>
-            <input id="endDate" type="date" name="endDate" th:value="${agreement.endDate}" required>
-        </div>
+            <div>
+                <label for="endDate">Slutdato</label>
+                <input id="endDate" type="date" name="endDate" th:value="${agreement.endDate}" required>
+            </div>
 
-        <div>
-            <label for="monthlyPrice">Pris pr. måned</label>
-            <input id="monthlyPrice" type="number" name="monthlyPrice" th:value="${agreement.monthlyPrice}" step="0.01" required>
-        </div>
+            <div>
+                <label for="monthlyPrice">Pris pr. måned</label>
+                <input id="monthlyPrice" type="number" name="monthlyPrice" th:value="${agreement.monthlyPrice}"
+                       step="0.01" required>
+            </div>
 
-        <div>
-            <label for="subscriptionType">Abonnementstype</label>
-            <select id="subscriptionType" name="subscriptionType">
-                <option th:each="type : ${subscriptionTypes}"
-                        th:value="${type}"
-                        th:text="${type}"
-                        th:selected="${type == agreement.subscriptionType}">
-                </option>
-            </select>
-        </div>
+            <div>
+                <label for="subscriptionType">Abonnementstype</label>
+                <select id="subscriptionType" name="subscriptionType">
+                    <option th:each="type : ${subscriptionTypes}"
+                            th:value="${type}"
+                            th:text="${type}"
+                            th:selected="${type == agreement.subscriptionType}">
+                    </option>
+                </select>
+            </div>
 
-        <div class="button-group">
-        <button class="btn" type="submit">Gem ændringer</button>
-        <a class="btn" th:href="@{/show-rental-agreements}">Annuller</a>
-        </div>
-    </form>
-    <form th:action="@{/rental-agreements/{id}/toggle-return(id=${agreement.agreementId})}" method="post" style="display:inline">
-        <div class="button-group">
-        <button class="btn" type="submit"
-                th:text="${agreement.returned ? 'Registrer som ikke-tilbageleveret' : 'Registrer som tilbageleveret'}">
-        </button>
-        </div>
-    </form>
-</div>
+            <div class="button-group">
+                <button class="btn" type="submit">Gem ændringer</button>
+                <a class="btn" th:href="@{/show-rental-agreements}">Annuller</a>
+            </div>
+        </form>
+        <form th:action="@{/rental-agreements/{id}/toggle-return(id=${agreement.agreementId})}" method="post"
+              style="display:inline">
+            <div class="button-group">
+                <button class="btn" type="submit"
+                        th:text="${agreement.returned ? 'Registrer som ikke-tilbageleveret' : 'Registrer som tilbageleveret'}">
+                </button>
+            </div>
+        </form>
+    </div>
 </main>
 
 </body>

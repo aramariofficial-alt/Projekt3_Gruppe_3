@@ -41,7 +41,7 @@ VALUES (1, 'demo', 'demo', 'Demo Bruger', 'DEMO'),
 -- ---------------------------------------------------------------------
 
 INSERT INTO car (vehicle_number, chassis_number, brand, model, color, status)
-VALUES (1, 'WVWZZZAUZPW100001', 'Volkswagen', 'Golf', 'Hvid', 'AVAILABLE'),
+VALUES (1, 'WVWZZZAUZPW100001', 'Volkswagen', 'Golf', 'Hvid', 'READY_FOR_TRANSPORT'),
 
        (2, 'VF1RJA00068100002', 'Renault', 'Clio', 'Rød', 'AVAILABLE'),
 
@@ -90,7 +90,9 @@ VALUES (1, 'Anders', 'Jensen', 'anders.jensen@example.dk', '20123456', 'Testvej 
 
 --  4-6: AFSLUTTEDE (slutdato før i dag)          -> RETURNED, DAMAGED, READY_FOR_TRANSPORT
 
---  7:   Gammel afsluttet aftale på en bil, der nu er ledig igen (historik)
+--  7:   Gammel afsluttet aftale; bilen er solgt og klar til transport
+
+--  1-3 er ikke tilbageleveret (is_returned FALSE), 4-7 er tilbageleveret (TRUE)
 
 -- Alle oprettet af dataregistrering (user_id 2)
 
@@ -99,27 +101,27 @@ VALUES (1, 'Anders', 'Jensen', 'anders.jensen@example.dk', '20123456', 'Testvej 
 INSERT INTO rental_agreement
 
 (agreement_id, vehicle_number, customer_id, created_by, pickup_location,
- start_date, end_date, monthly_price, subscription_type)
+ start_date, end_date, monthly_price, subscription_type, is_returned)
 VALUES (1, 5, 1, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
-        DATE_SUB(CURDATE(), INTERVAL 2 MONTH), DATE_ADD(CURDATE(), INTERVAL 10 MONTH), 5499.00, 'UNLIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 2 MONTH), DATE_ADD(CURDATE(), INTERVAL 10 MONTH), 5499.00, 'UNLIMITED', FALSE),
 
        (2, 6, 2, 2, 'FDM Roskilde',
-        DATE_SUB(CURDATE(), INTERVAL 5 MONTH), DATE_ADD(CURDATE(), INTERVAL 1 MONTH), 6999.00, 'LIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 5 MONTH), DATE_ADD(CURDATE(), INTERVAL 1 MONTH), 6999.00, 'LIMITED', FALSE),
 
        (3, 7, 3, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
-        DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_ADD(CURDATE(), INTERVAL 3 MONTH), 2999.00, 'LIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_ADD(CURDATE(), INTERVAL 3 MONTH), 2999.00, 'LIMITED', FALSE),
 
        (4, 8, 4, 2, 'FDM Aarhus',
-        DATE_SUB(CURDATE(), INTERVAL 6 MONTH), DATE_SUB(CURDATE(), INTERVAL 2 DAY), 3299.00, 'LIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 6 MONTH), DATE_SUB(CURDATE(), INTERVAL 2 DAY), 3299.00, 'LIMITED', TRUE),
 
        (5, 9, 5, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
-        DATE_SUB(CURDATE(), INTERVAL 12 MONTH), DATE_SUB(CURDATE(), INTERVAL 7 DAY), 4199.00, 'UNLIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 12 MONTH), DATE_SUB(CURDATE(), INTERVAL 7 DAY), 4199.00, 'UNLIMITED', TRUE),
 
        (6, 10, 6, 2, 'FDM Odense',
-        DATE_SUB(CURDATE(), INTERVAL 4 MONTH), DATE_SUB(CURDATE(), INTERVAL 14 DAY), 5999.00, 'UNLIMITED'),
+        DATE_SUB(CURDATE(), INTERVAL 4 MONTH), DATE_SUB(CURDATE(), INTERVAL 14 DAY), 5999.00, 'UNLIMITED', TRUE),
 
        (7, 1, 2, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
-        DATE_SUB(CURDATE(), INTERVAL 15 MONTH), DATE_SUB(CURDATE(), INTERVAL 3 MONTH), 3499.00, 'LIMITED');
+        DATE_SUB(CURDATE(), INTERVAL 15 MONTH), DATE_SUB(CURDATE(), INTERVAL 3 MONTH), 3499.00, 'LIMITED', TRUE);
 
 
 -- ---------------------------------------------------------------------
@@ -132,7 +134,7 @@ VALUES (1, 5, 1, 2, 'Bilabonnement, Vibeholmsvej 31, Brøndby',
 
 --  Aftale 6 (bil 10, READY_FOR_TRANSPORT): rapport med en enkelt mindre skade.
 
---  Aftale 7 (bil 1, AVAILABLE igen):       gammel rapport uden skader.
+--  Aftale 7 (bil 1, READY_FOR_TRANSPORT):  gammel rapport uden skader.
 
 -- ---------------------------------------------------------------------
 

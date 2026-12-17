@@ -35,8 +35,7 @@ public class RentalAgreementService {
 
         int vehicleNumber = agreement.getCar().getVehicleNumber();
 
-        boolean carMarkedAsRented =
-                carRepository.updateStatusIfAvailable(vehicleNumber);
+        boolean carMarkedAsRented = carRepository.updateStatusIfAvailable(vehicleNumber);
 
         if (!carMarkedAsRented) {
             throw new IllegalStateException("Bilen er ikke ledig.");
